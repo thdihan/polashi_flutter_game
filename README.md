@@ -26,12 +26,16 @@ A new Flutter project.
 # Steps
 
 - Assign a card to each player
+    - Card distribution:
+      ![Card distribution](https://github.com/thdihan/polashi_flutter_game/blob/main/assets/NoOfPlayers.png)
 - only show the red team players who they are
   - all other read team players except **Umichad** will know who the others are
 - **Mir Madan** will be shown who the red team players except **Ray Durlov** are
 - **Mohonlal** will be shown either **Ghosheti Begum** or **Mir madan** is Mir madan
 - then the team building phase will begin
 - a random player will get to choose the team (how many will form the team is mentioned in the rulebook)
+    -Team distribution:
+    ![Team distribution](https://github.com/thdihan/polashi_flutter_game/blob/main/assets/NoOfTeamMembers.png)
 - other players will chat to decide whether the team should be formed
 - then they will get to vote whether the team should be built or not
 - if the team is formed then the team members will get to vote either green or red.(the rule for # of cards needed to win is in the rulebook)
