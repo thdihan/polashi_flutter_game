@@ -1,6 +1,33 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+import 'auth/login_screen.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // if (kIsWeb) {
+  //   await Firebase.initializeApp(
+  //       options: const FirebaseOptions(
+  //           apiKey: "AIzaSyA22pEicq86EeGSVfrwCs2c0eL5Q64TfMc",
+  //           authDomain: "polashi-bli.firebaseapp.com",
+  //           projectId: "polashi-bli",
+  //           storageBucket: "polashi-bli.appspot.com",
+  //           messagingSenderId: "1093883538672",
+  //           appId: "1:1093883538672:web:342e69f8e54b9c7a46a635"));
+  // } else {
+  //   await Firebase.initializeApp();
+  // }
+
+  await Firebase.initializeApp(
+      options: const FirebaseOptions(
+          apiKey: "AIzaSyA22pEicq86EeGSVfrwCs2c0eL5Q64TfMc",
+          authDomain: "polashi-bli.firebaseapp.com",
+          projectId: "polashi-bli",
+          storageBucket: "polashi-bli.appspot.com",
+          messagingSenderId: "1093883538672",
+          appId: "1:1093883538672:web:342e69f8e54b9c7a46a635"));
+
   runApp(const MainApp());
 }
 
@@ -10,11 +37,6 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
-    );
+        debugShowCheckedModeBanner: false, home: LoginScreen());
   }
 }
