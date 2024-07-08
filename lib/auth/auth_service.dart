@@ -5,7 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 class AuthService {
   final _auth = FirebaseAuth.instance;
 
-  get currentUser => null;
+  User? get currentUser => _auth.currentUser;
 
   Future<User?> createUserWithEmailAndPassword(
       String name, String email, String password) async {

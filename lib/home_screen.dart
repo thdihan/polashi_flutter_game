@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 
 import 'auth/auth_service.dart';
@@ -11,6 +13,8 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = AuthService();
     // var username = auth.currentUser.displayname;
+    var username = auth.currentUser?.displayName;
+    print(auth.currentUser?.displayName ?? "No User");
     return Scaffold(
       body: Align(
         alignment: Alignment.center,
@@ -18,7 +22,7 @@ class HomeScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Welcome User",
+              "Welcome $username",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w400),
             ),
             const SizedBox(height: 20),
