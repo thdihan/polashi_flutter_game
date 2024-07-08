@@ -85,17 +85,9 @@ class _SignupScreenState extends State<SignupScreen> {
         MaterialPageRoute(builder: (context) => const LoginScreen()),
       );
 
-  goToHome(BuildContext context) => Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => const HomeScreen()),
-      );
-
   _signup() async {
-    final user = await _auth.createUserWithEmailAndPassword(
+    await _auth.createUserWithEmailAndPassword(
         _name.text, _email.text, _password.text);
-    if (user != null) {
-      log("User Created Succesfully");
-      goToHome(context);
-    }
+    Navigator.pop(context);
   }
 }
