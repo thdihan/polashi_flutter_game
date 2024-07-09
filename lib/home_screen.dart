@@ -1,6 +1,8 @@
 import 'dart:developer';
 
+import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
+import 'package:polashi_flutter_game/image_upload.dart';
 
 import 'auth/auth_service.dart';
 import 'auth/login_screen.dart';
@@ -14,7 +16,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = AuthService();
     final database = DatabaseService();
-    // var username = auth.currentUser.displayname;
+
     var username = auth.currentUser?.displayName;
     print(auth.currentUser?.displayName ?? "No User");
     return Scaffold(
@@ -29,9 +31,16 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             CustomButton(
+              label: "Image",
+              onPressed: () {
+                goToImageUploader(context);
+              },
+            ),
+            const SizedBox(height: 20),
+            CustomButton(
               label: "Create Game",
               onPressed: () async {
-                await database.createGame("1234", "dihan");
+                await database.rtCreate("Dihan", "Hello");
               },
             ),
             const SizedBox(height: 20),
@@ -46,4 +55,9 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+
+  goToImageUploader(BuildContext context) => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const ImageUpload()),
+      );
 }
