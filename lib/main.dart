@@ -11,6 +11,8 @@ void main() async {
   //   await Firebase.initializeApp(
   //       options: const FirebaseOptions(
   //           apiKey: "AIzaSyA22pEicq86EeGSVfrwCs2c0eL5Q64TfMc",
+  //           databaseURL:
+  //               "https://polashi-bli-default-rtdb.asia-southeast1.firebasedatabase.app",
   //           authDomain: "polashi-bli.firebaseapp.com",
   //           projectId: "polashi-bli",
   //           storageBucket: "polashi-bli.appspot.com",
@@ -23,6 +25,8 @@ void main() async {
   await Firebase.initializeApp(
       options: const FirebaseOptions(
           apiKey: "AIzaSyA22pEicq86EeGSVfrwCs2c0eL5Q64TfMc",
+          databaseURL:
+              "https://polashi-bli-default-rtdb.asia-southeast1.firebasedatabase.app",
           authDomain: "polashi-bli.firebaseapp.com",
           projectId: "polashi-bli",
           storageBucket: "polashi-bli.appspot.com",
