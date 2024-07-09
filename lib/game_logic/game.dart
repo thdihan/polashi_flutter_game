@@ -41,15 +41,15 @@ class Game {
       case 'Mohonlal':
         return ['Ghosheti Begum', 'Mir Madan'];
       case 'Mir Zafar':
-        return ['Mir Madan'];
+        return ['Ghosheti Begum'];
       case 'Ghosheti Begum':
-        return ['Mohonlal'];
+        return ['Mir Zafar'];
       case 'Ray Durlov':
-        return ['Mir Madan'];
+        return [];
       case 'Umichad':
-        return ['Mir Madan'];
+        return [];
       case 'Mir Madan':
-        return ['Ray Durlov', 'Umichad'];
+        return ['Mir Zafar', 'Ghosheti Begum'];
       case 'Saint Frey':
         return [];
       case 'Shirazuddoula':

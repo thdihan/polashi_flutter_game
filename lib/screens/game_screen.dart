@@ -16,6 +16,11 @@ class _GameScreenState extends State<GameScreen> {
   var currentPhase = 0;
   final game = Game();
   late PlayerCard card;
+  late int teamVote = 0;
+  late int greenCount = 0;
+  late int redCount = 0;
+  late List<String> currentRoundWinner = [];
+  late int currentRound = 0;
   @override
   void initState() {
     super.initState();
@@ -135,7 +140,151 @@ class _GameScreenState extends State<GameScreen> {
             ],
           ),
         );
+      case 3:
+        return Container(
+          alignment: Alignment.center,
+          height: 700, // Adjust this height based on your needs
+          child: Column(
+            children: [
+              Flexible(
+                child: ListView(
+                  children: selectedPlayers.map((player) {
+                    return ListTile(
+                      title: Text(player),
+                    );
+                  }).toList(),
+                ),
+              ),
+              Row(
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        teamVote++;
+                        currentPhase = 4;
+                      });
+                    },
+                    child: Text("Yes"),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        teamVote--;
+                        currentPhase = 4;
+                      });
+                    },
+                    child: Text("No"),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      case 4:
+        bool isSelected = selectedPlayers.contains(card.name);
+        return Container(
+          alignment: Alignment.center,
+          height: 200, // Adjust the height as per your UI needs
+          child: isSelected
+              ? Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    ElevatedButton(
+                      onPressed: () {
+                        setState(() {
+                          // Handle action for 'Yes'
+                          greenCount++;
+                          currentPhase = 5;
+                        });
+                      },
+                      style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.green),
+                      child: Text("Yes"),
+                    ),
+                    SizedBox(width: 16), // Spacer between buttons
+                    ElevatedButton(
+                      onPressed: () {
+                        setState(() {
+                          // Handle action for 'No'
+                          redCount++;
+                          currentPhase = 5;
+                        });
+                      },
+                      style:
+                          ElevatedButton.styleFrom(backgroundColor: Colors.red),
+                      child: Text("No"),
+                    ),
+                  ],
+                )
+              : ElevatedButton(
+                  onPressed: () {
+                    setState(() {
+                      currentPhase =
+                          5; // Update to next phase or handle as needed
+                    });
+                  },
+                  child: Text("Continue"),
+                ),
+        );
+      case 5:
+        if (greenCount > redCount) {
+          currentRoundWinner.add('green');
+        } else {
+          currentRoundWinner.add('red');
+        }
+        List<Widget> boxes = currentRoundWinner.map((winner) {
+          Color color = winner == 'green' ? Colors.green : Colors.red;
+          return Container(
+            width: 50,
+            height: 50,
+            margin: EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: color,
+              border: Border.all(color: Colors.black),
+            ),
+          );
+        }).toList();
 
+        return Container(
+            alignment: Alignment.center,
+            height: 200, // Adjust the height as per your UI needs
+            child: Column(children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: boxes,
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    currentPhase = 0;
+                    greenCount = 0;
+                    redCount = 0;
+                    if (currentRound == 4) {
+                      currentPhase = 6;
+                    } else {
+                      currentRound += 1;
+                    }
+                  });
+                },
+                child: Text("Continue"),
+              ),
+            ]));
+      case 6:
+        int greenCount =
+            currentRoundWinner.where((winner) => winner == 'green').length;
+        int redCount =
+            currentRoundWinner.where((winner) => winner == 'red').length;
+        Color color = greenCount > redCount ? Colors.green : Colors.red;
+
+        return Container(
+          alignment: Alignment.center,
+          height: 200, // Adjust the height as per your UI needs
+          color: color,
+          child: Text(
+            greenCount > redCount ? 'Green Wins!' : 'Red Wins!',
+            style: TextStyle(color: Colors.white, fontSize: 24),
+          ),
+        );
       default:
         return Container();
     }
