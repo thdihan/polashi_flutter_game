@@ -30,7 +30,14 @@ class HomeScreen extends StatelessWidget {
             CustomButton(
               label: "Create Game",
               onPressed: () {
-                goToGameScreen(context);
+                goToGameScreen(context, "admin");
+              },
+            ),
+            const SizedBox(height: 20),
+            CustomButton(
+              label: "Enter Into Game",
+              onPressed: () {
+                goToGameScreen(context, "player");
               },
             ),
             const SizedBox(height: 20),
@@ -51,8 +58,12 @@ class HomeScreen extends StatelessWidget {
         MaterialPageRoute(builder: (context) => const ImageUpload()),
       );
 
-  goToGameScreen(BuildContext context) => Navigator.push(
+  goToGameScreen(BuildContext context, String role) => Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => GameScreen()),
+        MaterialPageRoute(
+            builder: (context) => GameScreen(
+                  playerRole: role,
+                  gameId: "3565",
+                )),
       );
 }

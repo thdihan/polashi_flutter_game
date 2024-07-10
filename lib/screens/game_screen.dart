@@ -4,8 +4,10 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:polashi_flutter_game/game_logic/player_card.dart';
 
+import '../auth/auth_service.dart';
 import '../database/database_service.dart';
 import '../game_logic/game.dart';
+import '../game_logic/player.dart';
 import '../widgets/button.dart';
 import 'components/continue_button.dart';
 import 'components/show_specific_player_list.dart';
@@ -13,30 +15,59 @@ import 'components/team_selection.dart';
 import 'player_card_screen.dart';
 
 class GameScreen extends StatefulWidget {
-  const GameScreen({super.key});
+  var playerRole;
+  var gameId;
+
+  GameScreen({super.key, required this.playerRole, required this.gameId});
 
   @override
   State<GameScreen> createState() => _GameScreenState();
 }
 
 class _GameScreenState extends State<GameScreen> {
+  final auth = AuthService();
   final database = DatabaseService();
   List<dynamic> playerList = [];
   List<String> selectedPlayers = [];
   var currentPhase = 0;
   final game = Game();
   late PlayerCard card;
+  late String gameId;
   late int teamVote = 0;
   late int greenCount = 0;
   late int redCount = 0;
   late List<String> currentRoundWinner = [];
   late int currentRound = 0;
+  late Future<Player> player;
   @override
   void initState() {
     super.initState();
     game.initializeCards();
     card = game.getRandomCard();
     // playerList = database.rtGetUsers();
+
+    if (widget.playerRole == "admin") {
+      gameId = createGameId();
+      player = createPlayer();
+    } else {
+      gameId = widget.gameId;
+      player = createPlayer();
+    }
+  }
+
+  String createGameId() {
+    String gameId = Random().nextInt(10012).toString();
+    database.rtCreateGame(gameId, auth.currentUser?.email ?? "");
+    return gameId;
+  }
+
+  Future<Player> createPlayer() async {
+    String playerId = Random().nextInt(10012).toString();
+    Player player = Player(playerId, auth.currentUser?.displayName ?? "",
+        auth.currentUser?.email ?? "", 0, widget.playerRole);
+    String Id = await gameId;
+    await database.rtPushPlayer(Id, player);
+    return player;
   }
 
   bool isPlayerSelected(String player) {
@@ -76,10 +107,11 @@ class _GameScreenState extends State<GameScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              CardScreen(card: card),
+              // CardScreen(card: card),
+              Text('Game ID: ${gameId as String}'),
               Flexible(
                   child: StreamBuilder<DatabaseEvent>(
-                      stream: database.rtGetUsers()?.onValue,
+                      stream: database.rtGetPlayers(gameId)?.onValue,
                       builder: (context, snapshot) {
                         if (snapshot.hasData &&
                             snapshot.data!.snapshot.value != null) {
@@ -123,27 +155,7 @@ class _GameScreenState extends State<GameScreen> {
                           return Center(child: Text("No data available"));
                         }
                       })),
-              CustomButton(
-                label: 'Create Player',
-                onPressed: () {
-                  database.rtCreate(
-                      Random().nextInt(10012).toString(), "abcd@gmail.com");
-                  // database.rtGetUsers(
-                  //   (String user) {
-                  //     setState(() {
-                  //       playerList.add(user);
-                  //     });
-                  //   },
-                  // );
-                },
-              ),
-              CustomButton(
-                label: 'Create Another Player',
-                onPressed: () {
-                  database.rtCreate(
-                      Random().nextInt(10012).toString(), "abcd@gmail.com");
-                },
-              ),
+
               nextPhase(context),
             ],
           ),
