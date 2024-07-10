@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:polashi_flutter_game/game_logic/player_card.dart';
 import 'package:polashi_flutter_game/screens/components/player_list.dart';
 
@@ -8,28 +9,28 @@ import '../auth/auth_service.dart';
 import '../database/database_service.dart';
 import '../game_logic/game.dart';
 import '../game_logic/player.dart';
+import '../providers/game_notifier.dart';
 import 'components/show_specific_player_list.dart';
 import 'components/team_selection.dart';
 
-class GameScreen extends StatefulWidget {
+class GameScreen extends ConsumerStatefulWidget {
   var playerRole;
   var gameId;
 
   GameScreen({super.key, required this.playerRole, required this.gameId});
 
   @override
-  State<GameScreen> createState() => _GameScreenState();
+  ConsumerState<GameScreen> createState() => _GameScreenState();
 }
 
-class _GameScreenState extends State<GameScreen> {
+class _GameScreenState extends ConsumerState<GameScreen> {
   final auth = AuthService();
   final database = DatabaseService();
-  List<Player> playerList = [];
+
+  // List<Player> playerList = [];
   List<String> selectedPlayers = [];
-  var currentPhase = 0;
   final game = Game();
   late PlayerCard card;
-  late String gameId;
   late int teamVote = 0;
   late int greenCount = 0;
   late int redCount = 0;
@@ -44,28 +45,27 @@ class _GameScreenState extends State<GameScreen> {
     // playerList = database.rtGetUsers();
 
     if (widget.playerRole == "admin") {
-      gameId = createGameId();
-      player = createPlayer();
+      // gameId = createGameId();
+      // player = createPlayer();
     } else {
-      gameId = widget.gameId;
-      player = createPlayer();
+      // player = createPlayer();
     }
   }
 
-  String createGameId() {
-    String gameId = Random().nextInt(10012).toString();
-    database.rtCreateGame(gameId, auth.currentUser?.email ?? "");
-    return gameId;
-  }
+  // String createGameId() {
+  //   String gameId = Random().nextInt(10012).toString();
+  //   database.rtCreateGame(gameId, auth.currentUser?.email ?? "");
+  //   return gameId;
+  // }
 
-  Future<Player> createPlayer() async {
-    String playerId = Random().nextInt(10012).toString();
-    Player player = Player(playerId, auth.currentUser?.displayName ?? "",
-        auth.currentUser?.email ?? "", 0, widget.playerRole);
-    String Id = await gameId;
-    await database.rtPushPlayer(Id, player);
-    return player;
-  }
+  // Future<Player> createPlayer() async {
+  //   String playerId = Random().nextInt(10012).toString();
+  //   Player player = Player(playerId, auth.currentUser?.displayName ?? "",
+  //       auth.currentUser?.email ?? "", 0, widget.playerRole);
+  //   String Id = await gameId;
+  //   await database.rtPushPlayer(Id, player);
+  //   return player;
+  // }
 
   bool isPlayerSelected(String player) {
     return selectedPlayers.contains(player);
@@ -96,6 +96,9 @@ class _GameScreenState extends State<GameScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final gameState = ref.watch(gameNotifierProvider);
+    int currentPhase = gameState.currentPhase;
+    String gameId = gameState.gameId;
     return Scaffold(
         appBar: AppBar(
           title: Text('Game Screen'),
@@ -105,18 +108,18 @@ class _GameScreenState extends State<GameScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // CardScreen(card: card),
-              Text('Game ID: ${gameId as String}'),
+              Text('Game ID: ${gameId}'),
 
-              nextPhase(context),
+              nextPhase(context, currentPhase),
             ],
           ),
         ));
   }
 
-  Container nextPhase(BuildContext context) {
+  Container nextPhase(BuildContext context, int currentPhase) {
     switch (currentPhase) {
       case 0:
-        return showPlayerList(gameId, database, currentPhase, () {
+        return showPlayerList("123", database, currentPhase, () {
           setState(() {
             currentPhase = 1;
           });

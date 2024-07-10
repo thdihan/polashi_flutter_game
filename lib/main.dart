@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:polashi_flutter_game/wrapper.dart';
 
 import 'auth/login_screen.dart';
@@ -33,7 +34,7 @@ void main() async {
           messagingSenderId: "1093883538672",
           appId: "1:1093883538672:web:342e69f8e54b9c7a46a635"));
 
-  runApp(const MainApp());
+  runApp(const ProviderScope(child: MainApp()));
 }
 
 class MainApp extends StatelessWidget {

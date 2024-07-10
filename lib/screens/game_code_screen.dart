@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:polashi_flutter_game/screens/game_screen.dart';
 import 'package:polashi_flutter_game/widgets/button.dart';
 
-class GameCodeScreen extends StatelessWidget {
+import '../auth/auth_service.dart';
+import '../game_logic/player.dart';
+import '../providers/game_notifier.dart';
+
+class GameCodeScreen extends ConsumerWidget {
   final TextEditingController _gameIdController = TextEditingController();
 
   GameCodeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final auth = AuthService();
     return Scaffold(
       appBar: AppBar(
         title: Text('Enter Game ID'),
@@ -28,6 +34,23 @@ class GameCodeScreen extends StatelessWidget {
             CustomButton(
                 label: "Enter Game",
                 onPressed: () {
+                  ref
+                      .read(gameNotifierProvider.notifier)
+                      .setGameId(_gameIdController.text);
+
+                  final playerList = [
+                    Player(
+                        auth.currentUser?.displayName ?? "",
+                        auth.currentUser?.displayName ?? "",
+                        auth.currentUser?.email ?? "",
+                        0,
+                        'player')
+                  ];
+
+                  ref
+                      .read(gameNotifierProvider.notifier)
+                      .setPlayerList(playerList);
+
                   goToGameScreen(context, "player");
                 })
           ],
