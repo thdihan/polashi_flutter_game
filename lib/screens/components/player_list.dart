@@ -14,7 +14,15 @@ Container showPlayerList(final gameState, changeStateValue) {
               itemCount: gameState.playerList.length,
               itemBuilder: (context, index) {
                 return ListTile(
-                  title: Text(gameState.playerList[index].name),
+                  title: Text(
+                    gameState.playerList[index].name,
+                    style: gameState?.currentPlayer?.role == 'admin'
+                        ? TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.red,
+                          )
+                        : TextStyle(),
+                  ),
                 );
               },
             ),

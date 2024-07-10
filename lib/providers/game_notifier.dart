@@ -7,22 +7,26 @@ class GameState {
   final String gameId;
   final int currentPhase;
   final List<Player> playerList;
+  final Player? currentPlayer;
 
   GameState({
     required this.gameId,
     required this.currentPhase,
     required this.playerList,
+    required this.currentPlayer,
   });
 
   GameState copyWith({
     String? gameId,
     int? currentPhase,
     List<Player>? playerList,
+    Player? currentPlayer,
   }) {
     return GameState(
       gameId: gameId ?? this.gameId,
       currentPhase: currentPhase ?? this.currentPhase,
       playerList: playerList ?? this.playerList,
+      currentPlayer: currentPlayer ?? this.currentPlayer,
     );
   }
 }
@@ -32,7 +36,8 @@ class GameNotifier extends Notifier<GameState> {
 
   @override
   GameState build() {
-    return GameState(gameId: '', currentPhase: 0, playerList: []);
+    return GameState(
+        gameId: '', currentPhase: 0, playerList: [], currentPlayer: null);
   }
 
   void listenToGameChanges(String gameId) {
@@ -62,9 +67,11 @@ class GameNotifier extends Notifier<GameState> {
   }
 
   void setPlayerList(List<Player> newPlayers) async {
+    final newPlayer = newPlayers.first;
     final snapshot =
         await _databaseRef.child('games/${state.gameId}/players').get();
     List<Player> existingPlayers = [];
+
     if (snapshot.exists) {
       existingPlayers = (snapshot.value as List<dynamic>)
           .map((playerData) =>
@@ -72,14 +79,24 @@ class GameNotifier extends Notifier<GameState> {
           .toList();
     }
 
-    final updatedPlayerList = [...existingPlayers, ...newPlayers];
-    final playerListJson =
-        updatedPlayerList.map((player) => player.toJson()).toList();
-    await _databaseRef
-        .child('games/${state.gameId}/players')
-        .set(playerListJson);
+    final existingPlayer = existingPlayers.firstWhere(
+      (player) =>
+          player.email == newPlayer.email && player.name == newPlayer.name,
+      orElse: () => Player('', '', '', 0, ''),
+    );
 
-    state = state.copyWith(playerList: updatedPlayerList);
+    if (existingPlayer.playerid.isNotEmpty) {
+      state = state.copyWith(currentPlayer: existingPlayer);
+    } else {
+      final updatedPlayerList = [...existingPlayers, newPlayer];
+      final playerListJson =
+          updatedPlayerList.map((player) => player.toJson()).toList();
+      await _databaseRef
+          .child('games/${state.gameId}/players')
+          .set(playerListJson);
+      state = state.copyWith(
+          playerList: updatedPlayerList, currentPlayer: newPlayer);
+    }
   }
 }
 
