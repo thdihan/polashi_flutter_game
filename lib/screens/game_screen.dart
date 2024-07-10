@@ -1,18 +1,15 @@
 import 'dart:math';
 
-import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:polashi_flutter_game/game_logic/player_card.dart';
+import 'package:polashi_flutter_game/screens/components/player_list.dart';
 
 import '../auth/auth_service.dart';
 import '../database/database_service.dart';
 import '../game_logic/game.dart';
 import '../game_logic/player.dart';
-import '../widgets/button.dart';
-import 'components/continue_button.dart';
 import 'components/show_specific_player_list.dart';
 import 'components/team_selection.dart';
-import 'player_card_screen.dart';
 
 class GameScreen extends StatefulWidget {
   var playerRole;
@@ -27,7 +24,7 @@ class GameScreen extends StatefulWidget {
 class _GameScreenState extends State<GameScreen> {
   final auth = AuthService();
   final database = DatabaseService();
-  List<dynamic> playerList = [];
+  List<Player> playerList = [];
   List<String> selectedPlayers = [];
   var currentPhase = 0;
   final game = Game();
@@ -109,52 +106,6 @@ class _GameScreenState extends State<GameScreen> {
             children: [
               // CardScreen(card: card),
               Text('Game ID: ${gameId as String}'),
-              Flexible(
-                  child: StreamBuilder<DatabaseEvent>(
-                      stream: database.rtGetPlayers(gameId)?.onValue,
-                      builder: (context, snapshot) {
-                        if (snapshot.hasData &&
-                            snapshot.data!.snapshot.value != null) {
-                          final data = snapshot.data!.snapshot.value;
-
-                          // Check if data is a Map or a List
-                          if (data is Map<dynamic, dynamic>) {
-                            final users = data as Map<dynamic, dynamic>;
-                            final playerNames = users.values
-                                .map((user) => user['name'] as String)
-                                .toList();
-
-                            return ListView.builder(
-                              itemCount: playerNames.length,
-                              itemBuilder: (context, index) {
-                                return ListTile(
-                                  title: Text(playerNames[index]),
-                                );
-                              },
-                            );
-                          } else if (data is List<dynamic>) {
-                            final users = data as List<dynamic>;
-                            final playerNames = users
-                                .where((user) =>
-                                    user != null) // Ensure no null values
-                                .map((user) => (user as Map)['name'] as String)
-                                .toList();
-
-                            return ListView.builder(
-                              itemCount: playerNames.length,
-                              itemBuilder: (context, index) {
-                                return ListTile(
-                                  title: Text(playerNames[index]),
-                                );
-                              },
-                            );
-                          } else {
-                            return Center(child: Text("No data available"));
-                          }
-                        } else {
-                          return Center(child: Text("No data available"));
-                        }
-                      })),
 
               nextPhase(context),
             ],
@@ -165,7 +116,7 @@ class _GameScreenState extends State<GameScreen> {
   Container nextPhase(BuildContext context) {
     switch (currentPhase) {
       case 0:
-        return continueButton(currentPhase, () {
+        return showPlayerList(gameId, database, currentPhase, () {
           setState(() {
             currentPhase = 1;
           });

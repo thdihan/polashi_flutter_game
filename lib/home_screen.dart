@@ -4,6 +4,7 @@ import 'package:polashi_flutter_game/screens/game_screen.dart';
 
 import 'auth/auth_service.dart';
 import 'database/database_service.dart';
+import 'screens/game_code_screen.dart';
 import 'widgets/button.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -37,7 +38,7 @@ class HomeScreen extends StatelessWidget {
             CustomButton(
               label: "Enter Into Game",
               onPressed: () {
-                goToGameScreen(context, "player");
+                goToGameCodeScreen(context);
               },
             ),
             const SizedBox(height: 20),
@@ -65,5 +66,9 @@ class HomeScreen extends StatelessWidget {
                   playerRole: role,
                   gameId: "",
                 )),
+      );
+  goToGameCodeScreen(BuildContext context) => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => GameCodeScreen()),
       );
 }
