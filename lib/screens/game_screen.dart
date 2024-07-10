@@ -110,16 +110,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               // CardScreen(card: card),
               Text('Game ID: ${gameId}'),
 
-              nextPhase(context, currentPhase),
+              nextPhase(context, currentPhase, gameState),
             ],
           ),
         ));
   }
 
-  Container nextPhase(BuildContext context, int currentPhase) {
+  Container nextPhase(
+      BuildContext context, int currentPhase, GameState gameState) {
     switch (currentPhase) {
       case 0:
-        return showPlayerList("123", database, currentPhase, () {
+        return showPlayerList(gameState, () {
           setState(() {
             currentPhase = 1;
           });
