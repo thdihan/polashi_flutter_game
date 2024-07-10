@@ -119,14 +119,29 @@ class GameNotifier extends Notifier<GameState> {
     // Assign unique cards to players
     game.assignUniqueCardsToPlayers(players);
 
+    players.forEach((player) {
+      print(
+          '${player.name}, ${player.card?.name}, ${player.card?.team}, ${player.card?.name}');
+    });
     // Update the database with the new player list
     final playerListJson = players.map((player) => player.toJson()).toList();
-    await _databaseRef
-        .child('games/${state.gameId}/players')
-        .set(playerListJson);
+    // print(playerListJson);
+
+    try {
+      print("Gameid: ${state.gameId}");
+      await _databaseRef
+          .child('games/${state.gameId}/players')
+          .set(playerListJson);
+      print("Gameid 2: ${state.gameId}");
+    } catch (e) {
+      print(e);
+    }
+    // await _databaseRef
+    //     .child('games/${state.gameId}/players')
+    //     .set(playerListJson);
 
     // Update the state
-    state = state.copyWith(playerList: players);
+    // state = state.copyWith(playerList: players);
     print('Cards assigned to players');
   }
 }

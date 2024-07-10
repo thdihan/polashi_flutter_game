@@ -35,7 +35,8 @@ class Player {
       'email': email,
       'score': score,
       'role': role,
-      // 'card': card?.toJson(), // Uncomment and implement if PlayerCard has a toJson method
+      'card': card
+          ?.toJson(), // Uncomment and implement if PlayerCard has a toJson method
     };
   }
 }
