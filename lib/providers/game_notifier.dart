@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_database/firebase_database.dart';
 
+import '../game_logic/game.dart';
 import '../game_logic/player.dart';
 
 class GameState {
@@ -97,6 +98,36 @@ class GameNotifier extends Notifier<GameState> {
       state = state.copyWith(
           playerList: updatedPlayerList, currentPlayer: newPlayer);
     }
+  }
+
+  void assignCardsToPlayers() async {
+    print('Assigning cards to players');
+    final snapshot =
+        await _databaseRef.child('games/${state.gameId}/players').get();
+    List<Player> players = [];
+
+    if (snapshot.exists) {
+      players = (snapshot.value as List<dynamic>)
+          .map((playerData) =>
+              Player.fromJson(playerData as Map<dynamic, dynamic>))
+          .toList();
+    }
+
+    final game = Game();
+    game.initializeCards();
+
+    // Assign unique cards to players
+    game.assignUniqueCardsToPlayers(players);
+
+    // Update the database with the new player list
+    final playerListJson = players.map((player) => player.toJson()).toList();
+    await _databaseRef
+        .child('games/${state.gameId}/players')
+        .set(playerListJson);
+
+    // Update the state
+    state = state.copyWith(playerList: players);
+    print('Cards assigned to players');
   }
 }
 

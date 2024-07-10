@@ -16,7 +16,7 @@ Container showPlayerList(final gameState, changeStateValue) {
                 return ListTile(
                   title: Text(
                     gameState.playerList[index].name,
-                    style: gameState?.currentPlayer?.role == 'admin'
+                    style: gameState.playerList[index].role == 'admin'
                         ? TextStyle(
                             fontWeight: FontWeight.bold,
                             color: Colors.red,
@@ -27,7 +27,9 @@ Container showPlayerList(final gameState, changeStateValue) {
               },
             ),
           ),
-          continueButton(gameState.currentPhase, changeStateValue)
+          gameState?.currentPlayer?.role == 'admin'
+              ? continueButton(gameState.currentPhase, changeStateValue)
+              : Text('Waiting for admin to start the game')
         ],
       ));
 }

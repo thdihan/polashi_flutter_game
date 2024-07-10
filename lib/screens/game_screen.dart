@@ -121,6 +121,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     switch (currentPhase) {
       case 0:
         return showPlayerList(gameState, () {
+          ref.read(gameNotifierProvider.notifier).assignCardsToPlayers();
           setState(() {
             currentPhase = 1;
           });

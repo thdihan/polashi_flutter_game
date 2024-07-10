@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'player.dart';
 import 'player_card.dart';
 
 class Game {
@@ -34,6 +35,17 @@ class Game {
       PlayerCard('Lutfunnesa', '', 'assets/images/lutfunnesa.png', 'green'),
       PlayerCard('Debusi', '', 'assets/images/player_10.png', 'green'),
     ];
+  }
+
+  void assignUniqueCardsToPlayers(List<Player> players) {
+    // Ensure the list of cards is shuffled for randomness
+    cards.shuffle(Random());
+
+    for (int i = 0; i < players.length; i++) {
+      if (i < cards.length) {
+        players[i].assignCard(cards[i]);
+      }
+    }
   }
 
   List<String> showPlayers(PlayerCard card) {
