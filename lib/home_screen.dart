@@ -29,50 +29,81 @@ class HomeScreen extends ConsumerWidget {
     var username = auth.currentUser?.displayName;
     print(auth.currentUser?.displayName ?? "No User");
     return Scaffold(
-      body: Align(
-        alignment: Alignment.center,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              "Welcome $username",
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w400),
-            ),
-            const SizedBox(height: 20),
-            CustomButton(
-              label: "Create Game",
-              onPressed: () {
-                final gameId = createGameId();
-                final playerList = [
-                  Player("1", auth.currentUser?.displayName ?? "",
-                      auth.currentUser?.email ?? "", 0, 'admin')
-                ];
+      body: Container(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/bg.jpg'), // Adjust the path to your image
+            fit: BoxFit.cover,
+          ),
+        ),
+        child: Align(
+          alignment: Alignment.center,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.black54, // Semi-transparent background
+                  borderRadius: BorderRadius.circular(
+                      16.0), // Border radius for rounded corners
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    "Polashi",
+                    style: TextStyle(
+                      fontSize: 86,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.yellow.shade900,
+                      fontFamily:
+                          'MedievalSharp', // Use a historical or mythological style font
+                      shadows: [
+                        Shadow(
+                          color: Colors.black54,
+                          offset: Offset(2, 2),
+                          blurRadius: 4,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              CustomButton(
+                label: "Create Game",
+                onPressed: () {
+                  final gameId = createGameId();
+                  final playerList = [
+                    Player("1", auth.currentUser?.displayName ?? "",
+                        auth.currentUser?.email ?? "", 0, 'admin')
+                  ];
 
-                ref.read(gameNotifierProvider.notifier).setGameId(gameId);
-                ref.read(gameNotifierProvider.notifier).setCurrentPhase(0);
+                  ref.read(gameNotifierProvider.notifier).setGameId(gameId);
+                  ref.read(gameNotifierProvider.notifier).setCurrentPhase(0);
 
-                ref
-                    .read(gameNotifierProvider.notifier)
-                    .setPlayerList(playerList);
+                  ref
+                      .read(gameNotifierProvider.notifier)
+                      .setPlayerList(playerList);
 
-                goToGameScreen(context, "admin");
-              },
-            ),
-            const SizedBox(height: 20),
-            CustomButton(
-              label: "Enter Into Game",
-              onPressed: () {
-                goToGameCodeScreen(context);
-              },
-            ),
-            const SizedBox(height: 20),
-            CustomButton(
-              label: "Sign Out",
-              onPressed: () async {
-                await auth.signout();
-              },
-            )
-          ],
+                  goToGameScreen(context, "admin");
+                },
+              ),
+              const SizedBox(height: 20),
+              CustomButton(
+                label: "Enter Into Game",
+                onPressed: () {
+                  goToGameCodeScreen(context);
+                },
+              ),
+              const SizedBox(height: 20),
+              CustomButton(
+                label: "Sign Out",
+                onPressed: () async {
+                  await auth.signout();
+                },
+              )
+            ],
+          ),
         ),
       ),
     );

@@ -26,3 +26,15 @@ dev_dependencies:
 
 flutter:
     uses-material-design: true
+    fonts:
+        - family: Papyrus
+          fonts:
+              - asset: assets/Papyrus.ttf
+        - family: Stylish
+          fonts:
+              - asset: assets/Stylish-Regular.ttf
+        - family: MedievalSharp
+          fonts:
+              - asset: assets/MedievalSharp-Regular.ttf
+    assets:
+        - assets/bg.jpg
