@@ -141,7 +141,13 @@ class GameNotifier extends Notifier<GameState> {
     //     .set(playerListJson);
 
     // Update the state
-    // state = state.copyWith(playerList: players);
+    Player updatedCurrentPlayer = players.firstWhere(
+      (player) => player.email == state.currentPlayer?.email,
+      orElse: () => Player('', '', '', 0, ''),
+    );
+    state = state.copyWith(
+        playerList: players, currentPlayer: updatedCurrentPlayer);
+
     print('Cards assigned to players');
   }
 }

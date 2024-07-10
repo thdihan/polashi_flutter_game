@@ -15,7 +15,7 @@ Container showPlayerList(final gameState, changeStateValue) {
               itemBuilder: (context, index) {
                 return ListTile(
                   title: Text(
-                    gameState.playerList[index].name,
+                    "${gameState.playerList[index].name} - ${gameState.playerList[index]?.card != null ? gameState.playerList[index]?.card?.name : ''}",
                     style: gameState.playerList[index].role == 'admin'
                         ? TextStyle(
                             fontWeight: FontWeight.bold,
