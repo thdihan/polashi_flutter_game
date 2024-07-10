@@ -1,7 +1,12 @@
+import 'dart:math';
+
+import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:polashi_flutter_game/game_logic/player_card.dart';
 
+import '../database/database_service.dart';
 import '../game_logic/game.dart';
+import '../widgets/button.dart';
 import 'components/continue_button.dart';
 import 'components/show_specific_player_list.dart';
 import 'components/team_selection.dart';
@@ -15,6 +20,8 @@ class GameScreen extends StatefulWidget {
 }
 
 class _GameScreenState extends State<GameScreen> {
+  final database = DatabaseService();
+  List<dynamic> playerList = [];
   List<String> selectedPlayers = [];
   var currentPhase = 0;
   final game = Game();
@@ -29,6 +36,7 @@ class _GameScreenState extends State<GameScreen> {
     super.initState();
     game.initializeCards();
     card = game.getRandomCard();
+    // playerList = database.rtGetUsers();
   }
 
   bool isPlayerSelected(String player) {
@@ -61,15 +69,85 @@ class _GameScreenState extends State<GameScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        appBar: AppBar(
+          title: Text('Game Screen'),
+        ),
         body: Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          CardScreen(card: card),
-          nextPhase(context),
-        ],
-      ),
-    ));
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CardScreen(card: card),
+              Flexible(
+                  child: StreamBuilder<DatabaseEvent>(
+                      stream: database.rtGetUsers()?.onValue,
+                      builder: (context, snapshot) {
+                        if (snapshot.hasData &&
+                            snapshot.data!.snapshot.value != null) {
+                          final data = snapshot.data!.snapshot.value;
+
+                          // Check if data is a Map or a List
+                          if (data is Map<dynamic, dynamic>) {
+                            final users = data as Map<dynamic, dynamic>;
+                            final playerNames = users.values
+                                .map((user) => user['name'] as String)
+                                .toList();
+
+                            return ListView.builder(
+                              itemCount: playerNames.length,
+                              itemBuilder: (context, index) {
+                                return ListTile(
+                                  title: Text(playerNames[index]),
+                                );
+                              },
+                            );
+                          } else if (data is List<dynamic>) {
+                            final users = data as List<dynamic>;
+                            final playerNames = users
+                                .where((user) =>
+                                    user != null) // Ensure no null values
+                                .map((user) => (user as Map)['name'] as String)
+                                .toList();
+
+                            return ListView.builder(
+                              itemCount: playerNames.length,
+                              itemBuilder: (context, index) {
+                                return ListTile(
+                                  title: Text(playerNames[index]),
+                                );
+                              },
+                            );
+                          } else {
+                            return Center(child: Text("No data available"));
+                          }
+                        } else {
+                          return Center(child: Text("No data available"));
+                        }
+                      })),
+              CustomButton(
+                label: 'Create Player',
+                onPressed: () {
+                  database.rtCreate(
+                      Random().nextInt(10012).toString(), "abcd@gmail.com");
+                  // database.rtGetUsers(
+                  //   (String user) {
+                  //     setState(() {
+                  //       playerList.add(user);
+                  //     });
+                  //   },
+                  // );
+                },
+              ),
+              CustomButton(
+                label: 'Create Another Player',
+                onPressed: () {
+                  database.rtCreate(
+                      Random().nextInt(10012).toString(), "abcd@gmail.com");
+                },
+              ),
+              nextPhase(context),
+            ],
+          ),
+        ));
   }
 
   Container nextPhase(BuildContext context) {
