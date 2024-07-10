@@ -63,7 +63,7 @@ class HomeScreen extends StatelessWidget {
         MaterialPageRoute(
             builder: (context) => GameScreen(
                   playerRole: role,
-                  gameId: "3565",
+                  gameId: "",
                 )),
       );
 }
