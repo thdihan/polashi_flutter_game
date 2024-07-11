@@ -185,11 +185,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .listenToTeamChanges(gameState.gameId, gameState.currentLevel);
         });
       case 4:
-        ref.read(gameNotifierProvider.notifier).setPositiveVotes(0);
-        ref.read(gameNotifierProvider.notifier).setNegativeVotes(0);
         ref
             .read(gameNotifierProvider.notifier)
             .listenToVotesChanges(gameState.gameId, gameState.currentLevel);
+        ref.read(gameNotifierProvider.notifier).setPositiveVotes(0);
+        ref.read(gameNotifierProvider.notifier).setNegativeVotes(0);
         return teamVoting(
             gameState,
             () async {
