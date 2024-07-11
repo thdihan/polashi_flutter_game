@@ -102,7 +102,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     String gameId = gameState.gameId;
     return Scaffold(
         appBar: AppBar(
-          title: Text('Game Screen'),
+          title: Text('Game Screen - ${gameState.localCurrentPhase}'),
         ),
         body: SingleChildScrollView(
           child: Center(
