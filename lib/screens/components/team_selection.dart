@@ -5,7 +5,7 @@ import '../../game_logic/player.dart';
 import 'continue_button.dart';
 
 Container teamSelectionPage(isPlayerSelected, togglePlayerSelection,
-    chosenTeamElector, gameState, changePhase) {
+    chosenTeamElector, gameState, changePhase, changeLocalPhase) {
   List<Player> playerNames = gameState.playerList;
   print(
       "Team Selector is: $chosenTeamElector, Current Player is: ${gameState.currentPlayer.email}");
@@ -30,7 +30,16 @@ Container teamSelectionPage(isPlayerSelected, togglePlayerSelection,
                 : SizedBox()),
         gameState.currentPlayer.email == chosenTeamElector
             ? continueButton(gameState.currentPhase, changePhase)
-            : Text("Waiting for elector to choose team..."),
+            : gameState.currentPhase > gameState.localCurrentPhase
+                ? continueButton(gameState.currentPhase, changeLocalPhase)
+                : Container(
+                    child: Text(
+                      "Waiting for admin to continue",
+                      style: TextStyle(
+                        color: Colors.red,
+                      ),
+                    ),
+                  ),
       ],
     ),
   );

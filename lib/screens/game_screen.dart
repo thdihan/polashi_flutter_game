@@ -155,6 +155,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+          ref.read(gameNotifierProvider.notifier).listenToSelectorChanges(
+              gameState.gameId, gameState.currentLevel);
         }, () {
           ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
           ref
@@ -174,6 +176,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           await ref
               .read(gameNotifierProvider.notifier)
               .setTeam(selectedPlayers);
+        }, () {
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
         });
       case 4:
         return Container(

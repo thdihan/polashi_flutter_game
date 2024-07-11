@@ -84,7 +84,7 @@ class GameNotifier extends Notifier<GameState> {
     });
   }
 
-  void _listenToSelectorChanges(String gameId, int currentLevel) {
+  void listenToSelectorChanges(String gameId, int currentLevel) {
     _databaseRef
         .child('games/$gameId/levels/$currentLevel/teams/selector')
         .onValue
@@ -143,7 +143,7 @@ class GameNotifier extends Notifier<GameState> {
         .child(
             'games/${state.gameId}/levels/${state.currentLevel}/teams/selector/')
         .set(teamSelector);
-    _listenToSelectorChanges(state.gameId, state.currentLevel);
+    listenToSelectorChanges(state.gameId, state.currentLevel);
     return 1;
   }
 
