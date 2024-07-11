@@ -128,7 +128,7 @@ class Game {
       throw ArgumentError('Player list cannot be empty');
     }
 
-    return players[Random().nextInt(players.length)].name;
+    return players[Random().nextInt(players.length)].email;
   }
 
   List<String> getPlayerNames() {

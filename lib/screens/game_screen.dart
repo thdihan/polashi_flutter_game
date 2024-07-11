@@ -29,7 +29,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   final database = DatabaseService();
 
   // List<Player> playerList = [];
-  List<String> selectedPlayers = [];
+  List<Player> selectedPlayers = [];
   final game = Game();
   late PlayerCard card;
   late int teamVote = 0;
@@ -69,7 +69,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   //   return player;
   // }
 
-  bool isPlayerSelected(String player) {
+  bool isPlayerSelected(Player player) {
     return selectedPlayers.contains(player);
   }
 
@@ -83,7 +83,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   //               .currentElector; // Only elector can select before confirmation
   // }
 
-  void togglePlayerSelection(String player) {
+  void togglePlayerSelection(Player player) {
     setState(() {
       if (selectedPlayers.contains(player)) {
         selectedPlayers.remove(player);
@@ -165,11 +165,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       case 3:
         print("Elected player :${chosenTeamElector}");
         return teamSelectionPage(isPlayerSelected, togglePlayerSelection,
-            chosenTeamElector, gameState, () {
+            chosenTeamElector, gameState, () async {
           ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+          await ref
+              .read(gameNotifierProvider.notifier)
+              .setTeam(chosenTeamElector, selectedPlayers);
         });
       case 4:
         return Container(
@@ -181,7 +184,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 child: ListView(
                   children: selectedPlayers.map((player) {
                     return ListTile(
-                      title: Text(player),
+                      title: Text(player.name),
                     );
                   }).toList(),
                 ),

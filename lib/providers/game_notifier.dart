@@ -7,34 +7,38 @@ import '../game_logic/player.dart';
 class GameState {
   final String gameId;
   final int currentPhase;
-  final int phaseCount;
+  final int currentLevel;
   final int localCurrentPhase;
   final List<Player> playerList;
+  final List<Player> team;
   final Player? currentPlayer;
 
   GameState({
     required this.gameId,
     required this.currentPhase,
-    required this.phaseCount,
+    required this.currentLevel,
     required this.localCurrentPhase,
     required this.playerList,
+    required this.team,
     required this.currentPlayer,
   });
 
   GameState copyWith({
     String? gameId,
     int? currentPhase,
-    int? phaseCount,
+    int? currentLevel,
     int? localCurrentPhase,
     List<Player>? playerList,
+    List<Player>? team,
     Player? currentPlayer,
   }) {
     return GameState(
       gameId: gameId ?? this.gameId,
       currentPhase: currentPhase ?? this.currentPhase,
-      phaseCount: phaseCount ?? this.phaseCount,
+      currentLevel: currentLevel ?? this.currentLevel,
       localCurrentPhase: localCurrentPhase ?? this.localCurrentPhase,
       playerList: playerList ?? this.playerList,
+      team: team ?? this.team,
       currentPlayer: currentPlayer ?? this.currentPlayer,
     );
   }
@@ -48,9 +52,10 @@ class GameNotifier extends Notifier<GameState> {
     return GameState(
         gameId: '',
         currentPhase: 0,
-        phaseCount: 0,
+        currentLevel: 0,
         localCurrentPhase: 0,
         playerList: [],
+        team: [],
         currentPlayer: null);
   }
 
@@ -58,7 +63,7 @@ class GameNotifier extends Notifier<GameState> {
     _databaseRef.child('games/$gameId').onValue.listen((event) {
       final data = event.snapshot.value as Map<dynamic, dynamic>;
       final currentPhase = data['currentPhase'] as int;
-      final phaseCount = data['phaseCount'] as int;
+      final currentLevel = data['currentLevel'] as int;
       final playerList = (data['players'] as List<dynamic>)
           .map((playerData) =>
               Player.fromJson(playerData as Map<dynamic, dynamic>))
@@ -67,7 +72,7 @@ class GameNotifier extends Notifier<GameState> {
       state = state.copyWith(
         gameId: gameId,
         currentPhase: currentPhase,
-        phaseCount: phaseCount,
+        currentLevel: currentLevel,
         playerList: playerList,
       );
     });
@@ -92,24 +97,42 @@ class GameNotifier extends Notifier<GameState> {
     print("Local current phase set to $localCurrentPhase");
   }
 
-  void setPhaseCount(int phaseCount) async {
-    print("Setting phase count to $phaseCount");
+  // Future<int> setCurrentTeam
+
+  void setCurrentLevel(int currentLevel) async {
+    print("Setting phase count to $currentLevel");
     await _databaseRef
-        .child('games/${state.gameId}/phaseCount')
-        .set(phaseCount);
-    print("Phase count set to $phaseCount");
+        .child('games/${state.gameId}/currentLevel')
+        .set(currentLevel);
+    await _databaseRef
+        .child('games/${state.gameId}/levels/$currentLevel/level')
+        .set(currentLevel);
+    print("Phase count set to $currentLevel");
   }
 
-  void updatePhaseCount() {
-    final newPhaseCount = state.phaseCount + 1;
-    setPhaseCount(newPhaseCount);
+  void updateCurrentLevel() {
+    final newCurrentLevel = state.currentLevel + 1;
+    setCurrentLevel(newCurrentLevel);
   }
 
   void updateCurrentPhase() {
     print("Updating current phase");
     final newCurrentPhase = state.currentPhase + 1;
     setCurrentPhase(newCurrentPhase);
-    setPhaseCount(0);
+  }
+
+  Future<int> setTeam(String teamSelector, List<Player> team) async {
+    final teamJson = team.map((player) => player.toJson()).toList();
+    await _databaseRef
+        .child(
+            'games/${state.gameId}/levels/${state.currentLevel}/teams/selector/')
+        .set(teamSelector);
+    await _databaseRef
+        .child(
+            'games/${state.gameId}/levels/${state.currentLevel}/teams/players')
+        .set(teamJson);
+    state = state.copyWith(team: team);
+    return 1;
   }
 
   Future<int> updateCurrentPlayer() async {

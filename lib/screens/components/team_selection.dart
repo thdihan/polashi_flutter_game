@@ -12,7 +12,7 @@ Container teamSelectionPage(isPlayerSelected, togglePlayerSelection,
     child: Column(
       children: [
         Flexible(
-            child: gameState.currentPlayer.name == chosenTeamElector
+            child: gameState.currentPlayer.email == chosenTeamElector
                 ? ListView(
                     children: playerNames.map((player) {
                       bool isSelected = isPlayerSelected(player.name);
