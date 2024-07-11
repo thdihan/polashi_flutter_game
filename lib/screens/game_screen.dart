@@ -97,7 +97,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   @override
   Widget build(BuildContext context) {
     final gameState = ref.watch(gameNotifierProvider);
-    int currentPhase = gameState.currentPhase;
     String gameId = gameState.gameId;
     return Scaffold(
         appBar: AppBar(
@@ -110,29 +109,23 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               // CardScreen(card: card),
               Text('Game ID: ${gameId}'),
 
-              nextPhase(context, currentPhase, gameState),
+              nextPhase(context, gameState),
             ],
           ),
         ));
   }
 
-  Container nextPhase(
-      BuildContext context, int currentPhase, GameState gameState) {
+  Container nextPhase(BuildContext context, GameState gameState) {
+    int currentPhase = gameState.currentPhase;
     switch (currentPhase) {
       case 0:
         return showPlayerList(gameState, () {
           ref.read(gameNotifierProvider.notifier).assignCardsToPlayers();
-          setState(() {
-            currentPhase = 1;
-          });
+          ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
         });
       case 1:
-        List<String> players = game.showPlayers(card);
-        return showSpecificPlayerList(players, currentPhase, () {
-          setState(() {
-            currentPhase = 2;
-          });
-        });
+        // List<String> players = game.showPlayers(card);
+        return showSpecificPlayerList();
       case 2:
         List<String> playerNames = game.getPlayerNames();
         return teamSelectionPage(

@@ -7,12 +7,14 @@ import '../game_logic/player.dart';
 class GameState {
   final String gameId;
   final int currentPhase;
+  final int phaseCount;
   final List<Player> playerList;
   final Player? currentPlayer;
 
   GameState({
     required this.gameId,
     required this.currentPhase,
+    required this.phaseCount,
     required this.playerList,
     required this.currentPlayer,
   });
@@ -20,12 +22,14 @@ class GameState {
   GameState copyWith({
     String? gameId,
     int? currentPhase,
+    int? phaseCount,
     List<Player>? playerList,
     Player? currentPlayer,
   }) {
     return GameState(
       gameId: gameId ?? this.gameId,
       currentPhase: currentPhase ?? this.currentPhase,
+      phaseCount: phaseCount ?? this.phaseCount,
       playerList: playerList ?? this.playerList,
       currentPlayer: currentPlayer ?? this.currentPlayer,
     );
@@ -38,13 +42,18 @@ class GameNotifier extends Notifier<GameState> {
   @override
   GameState build() {
     return GameState(
-        gameId: '', currentPhase: 0, playerList: [], currentPlayer: null);
+        gameId: '',
+        currentPhase: 0,
+        phaseCount: 0,
+        playerList: [],
+        currentPlayer: null);
   }
 
   void listenToGameChanges(String gameId) {
     _databaseRef.child('games/$gameId').onValue.listen((event) {
       final data = event.snapshot.value as Map<dynamic, dynamic>;
       final currentPhase = data['currentPhase'] as int;
+      final phaseCount = data['phaseCount'] as int;
       final playerList = (data['players'] as List<dynamic>)
           .map((playerData) =>
               Player.fromJson(playerData as Map<dynamic, dynamic>))
@@ -53,6 +62,7 @@ class GameNotifier extends Notifier<GameState> {
       state = state.copyWith(
         gameId: gameId,
         currentPhase: currentPhase,
+        phaseCount: phaseCount,
         playerList: playerList,
       );
     });
@@ -65,6 +75,20 @@ class GameNotifier extends Notifier<GameState> {
 
   void setCurrentPhase(int currentPhase) {
     _databaseRef.child('games/${state.gameId}/currentPhase').set(currentPhase);
+  }
+
+  void setPhaseCount(int phaseCount) {
+    _databaseRef.child('games/${state.gameId}/phaseCount').set(phaseCount);
+  }
+
+  void updatePhaseCount() {
+    final newPhaseCount = state.phaseCount + 1;
+    setPhaseCount(newPhaseCount);
+  }
+
+  void updateCurrentPhase() {
+    final newCurrentPhase = state.currentPhase + 1;
+    setCurrentPhase(newCurrentPhase);
   }
 
   void setPlayerList(List<Player> newPlayers) async {
@@ -85,6 +109,8 @@ class GameNotifier extends Notifier<GameState> {
           player.email == newPlayer.email && player.name == newPlayer.name,
       orElse: () => Player('', '', '', 0, ''),
     );
+
+    print("Existing player: ${existingPlayer.name}");
 
     if (existingPlayer.playerid.isNotEmpty) {
       state = state.copyWith(currentPlayer: existingPlayer);
