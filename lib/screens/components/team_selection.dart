@@ -28,7 +28,7 @@ Container teamSelectionPage(isPlayerSelected, togglePlayerSelection,
                     }).toList(),
                   )
                 : SizedBox()),
-        gameState.currentPlayer.name == chosenTeamElector
+        gameState.currentPlayer.email == chosenTeamElector
             ? continueButton(gameState.currentPhase, changePhase)
             : Text("Waiting for elector to choose team..."),
       ],

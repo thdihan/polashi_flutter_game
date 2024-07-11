@@ -155,15 +155,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
-
-          ref
-              .read(gameNotifierProvider.notifier)
-              .setTeamSelector(game.chooseTeamElector(gameState.playerList));
         }, () {
           ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setTeamSelector(game.chooseTeamElector(gameState.playerList));
         });
       case 3:
         return teamSelectionPage(isPlayerSelected, togglePlayerSelection,
