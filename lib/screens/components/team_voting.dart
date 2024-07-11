@@ -8,12 +8,13 @@ Container teamVoting(
     child: Column(
       children: [
         Flexible(
-          child: ListView(
-            children: gameState.team.map((player) {
+          child: ListView.builder(
+            itemCount: gameState.team.length,
+            itemBuilder: (context, index) {
               return ListTile(
-                title: Text(player.name),
+                title: Text(gameState.team[index].name),
               );
-            }).toList(),
+            },
           ),
         ),
         hasVoted
