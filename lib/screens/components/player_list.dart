@@ -30,7 +30,7 @@ Container showPlayerList(final gameState, changeStateValue, changeLocalPhase) {
           gameState?.currentPlayer?.role == 'admin'
               ? continueButton(gameState.currentPhase, changeStateValue)
               : gameState.currentPhase > gameState.localCurrentPhase
-                  ? continueButton(gameState.currentPhase, changeStateValue)
+                  ? continueButton(gameState.currentPhase, changeLocalPhase)
                   : Container(
                       child: Text(
                         "Waiting for admin to continue",
