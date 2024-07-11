@@ -176,6 +176,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           await ref
               .read(gameNotifierProvider.notifier)
               .setTeam(selectedPlayers);
+          await ref.read(gameNotifierProvider.notifier).setPositiveVotes(0);
+          await ref.read(gameNotifierProvider.notifier).setNegativeVotes(0);
         }, () {
           ref
               .read(gameNotifierProvider.notifier)
