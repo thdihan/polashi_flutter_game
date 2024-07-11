@@ -136,9 +136,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       case 1:
         // List<String> players = game.showPlayers(card);
         return showCard(gameState, () {
-          ref.read(gameNotifierProvider.notifier).updatePhaseCount();
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
         }, () {
           ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
         });
       case 2:
         List<String> playerNames = game.getPlayerNames();
