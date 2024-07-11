@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:polashi_flutter_game/game_logic/player_card.dart';
 import 'package:polashi_flutter_game/screens/components/player_list.dart';
+import 'package:polashi_flutter_game/screens/components/round_end_vote.dart';
 import 'package:polashi_flutter_game/screens/components/show_card.dart';
 import 'package:polashi_flutter_game/screens/components/team_voting.dart';
 
@@ -38,11 +39,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   late int currentRound = 0;
   late Future<Player> player;
   late bool hasVoted = false;
+  late bool hasVotedRedGreen = false;
   @override
   void initState() {
     super.initState();
     game.initializeCards();
-    card = game.getRandomCard();
     // playerList = database.rtGetUsers();
 
     if (widget.playerRole == "admin") {
@@ -239,51 +240,34 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               selectedPlayers.clear();
             });
       case 5:
-        bool isSelected = selectedPlayers.contains(card.name);
-        return Container(
-          alignment: Alignment.center,
-          height: 200, // Adjust the height as per your UI needs
-          child: isSelected
-              ? Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ElevatedButton(
-                      onPressed: () {
-                        setState(() {
-                          // Handle action for 'Yes'
-                          greenCount++;
-                          currentPhase = 5;
-                        });
-                      },
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.green),
-                      child: Text("Yes"),
-                    ),
-                    SizedBox(width: 16), // Spacer between buttons
-                    ElevatedButton(
-                      onPressed: () {
-                        setState(() {
-                          // Handle action for 'No'
-                          redCount++;
-                          currentPhase = 5;
-                        });
-                      },
-                      style:
-                          ElevatedButton.styleFrom(backgroundColor: Colors.red),
-                      child: Text("No"),
-                    ),
-                  ],
-                )
-              : ElevatedButton(
-                  onPressed: () {
-                    setState(() {
-                      currentPhase =
-                          5; // Update to next phase or handle as needed
-                    });
-                  },
-                  child: Text("Continue"),
-                ),
-        );
+        print(selectedPlayers[0].toJson());
+        print(gameState.currentPlayer?.toJson());
+        bool isSelected = false;
+        List<Player> currentSelectedPlayers = selectedPlayers
+            .where((player) => player.email == gameState.currentPlayer?.email)
+            .toList();
+        currentSelectedPlayers.length == 1
+            ? isSelected = true
+            : isSelected = false;
+        print(isSelected);
+        return roundEndVote(isSelected, hasVotedRedGreen, gameState, () {
+          setState(() {
+            hasVotedRedGreen = true;
+          });
+        }, () {
+          ref.read(gameNotifierProvider.notifier).addToGreenVotes();
+        }, () {
+          ref.read(gameNotifierProvider.notifier).addToRedVotes();
+        }, () {
+          ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+        }, () {
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+        });
       case 6:
         if (greenCount > redCount) {
           currentRoundWinner.add('green');

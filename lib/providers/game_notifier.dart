@@ -15,6 +15,8 @@ class GameState {
   final Player? currentPlayer;
   final int positiveVotes;
   final int negativeVotes;
+  final int greenVotes;
+  final int redVotes;
 
   GameState(
       {required this.gameId,
@@ -26,7 +28,9 @@ class GameState {
       required this.teamSelector,
       required this.currentPlayer,
       required this.positiveVotes,
-      required this.negativeVotes});
+      required this.negativeVotes,
+      required this.greenVotes,
+      required this.redVotes});
 
   GameState copyWith(
       {String? gameId,
@@ -38,7 +42,9 @@ class GameState {
       String? teamSelector,
       Player? currentPlayer,
       int? positiveVotes,
-      int? negativeVotes}) {
+      int? negativeVotes,
+      int? greenVotes,
+      int? redVotes}) {
     return GameState(
       gameId: gameId ?? this.gameId,
       currentPhase: currentPhase ?? this.currentPhase,
@@ -50,6 +56,8 @@ class GameState {
       currentPlayer: currentPlayer ?? this.currentPlayer,
       positiveVotes: positiveVotes ?? this.positiveVotes,
       negativeVotes: negativeVotes ?? this.negativeVotes,
+      greenVotes: greenVotes ?? this.greenVotes,
+      redVotes: redVotes ?? this.redVotes,
     );
   }
 }
@@ -69,7 +77,9 @@ class GameNotifier extends Notifier<GameState> {
         teamSelector: '',
         currentPlayer: null,
         positiveVotes: 0,
-        negativeVotes: 0);
+        negativeVotes: 0,
+        greenVotes: 0,
+        redVotes: 0);
   }
 
   int listenToVotesChanges(String gameId, int currentLevel) {
@@ -89,6 +99,23 @@ class GameNotifier extends Notifier<GameState> {
     return 1;
   }
 
+  int listenToRedGreenVoteChanges(String gameId, int currentLevel) {
+    _databaseRef
+        .child('games/$gameId/levels/$currentLevel')
+        .onValue
+        .listen((event) {
+      final data = event.snapshot.value as Map<dynamic, dynamic>;
+      final greenVotes = data['greenVotes'] as int;
+      final redVotes = data['redVotes'] as int;
+
+      state = state.copyWith(
+        greenVotes: greenVotes,
+        redVotes: redVotes,
+      );
+    });
+    return 1;
+  }
+
   void addToVotes() {
     final newVotes = state.positiveVotes + 1;
     state = state.copyWith(positiveVotes: newVotes);
@@ -99,6 +126,18 @@ class GameNotifier extends Notifier<GameState> {
     final newVotes = state.negativeVotes + 1;
     state = state.copyWith(negativeVotes: newVotes);
     setNegativeVotes(newVotes);
+  }
+
+  void addToGreenVotes() {
+    final newVotes = state.greenVotes + 1;
+    state = state.copyWith(greenVotes: newVotes);
+    setGreenVotes(newVotes);
+  }
+
+  void addToRedVotes() {
+    final newVotes = state.redVotes + 1;
+    state = state.copyWith(redVotes: newVotes);
+    setRedVotes(newVotes);
   }
 
   Future<int> setPositiveVotes(int votes) async {
@@ -116,6 +155,22 @@ class GameNotifier extends Notifier<GameState> {
         .child(
             'games/${state.gameId}/levels/${state.currentLevel}/negativeVotes')
         .set(state.negativeVotes);
+    return 1;
+  }
+
+  Future<int> setGreenVotes(int votes) async {
+    state = state.copyWith(greenVotes: votes);
+    await _databaseRef
+        .child('games/${state.gameId}/levels/${state.currentLevel}/greenVotes')
+        .set(state.greenVotes);
+    return 1;
+  }
+
+  Future<int> setRedVotes(int votes) async {
+    state = state.copyWith(redVotes: votes);
+    await _databaseRef
+        .child('games/${state.gameId}/levels/${state.currentLevel}/redVotes')
+        .set(state.redVotes);
     return 1;
   }
 
@@ -197,6 +252,12 @@ class GameNotifier extends Notifier<GameState> {
         .set(0);
     await _databaseRef
         .child('games/${state.gameId}/levels/$currentLevel/negativeVotes')
+        .set(0);
+    await _databaseRef
+        .child('games/${state.gameId}/levels/$currentLevel/greenVotes')
+        .set(0);
+    await _databaseRef
+        .child('games/${state.gameId}/levels/$currentLevel/redVotes')
         .set(0);
     print("Phase count set to $currentLevel");
   }
