@@ -229,15 +229,21 @@ class GameNotifier extends Notifier<GameState> {
 
   Future<int> setTeam(List<Player> team) async {
     final teamJson = team.map((player) => player.toJson()).toList();
-    // await _databaseRef
-    //     .child(
-    //         'games/${state.gameId}/levels/${state.currentLevel}/teams/selector/')
-    //     .set(teamSelector);
     await _databaseRef
         .child(
             'games/${state.gameId}/levels/${state.currentLevel}/teams/players')
         .set(teamJson);
     state = state.copyWith(team: team);
+    listenToTeamChanges(state.gameId, state.currentLevel);
+    return 1;
+  }
+
+  Future<int> resetTeam() async {
+    await _databaseRef
+        .child(
+            'games/${state.gameId}/levels/${state.currentLevel}/teams/players')
+        .set(null);
+    state = state.copyWith(team: null);
     listenToTeamChanges(state.gameId, state.currentLevel);
     return 1;
   }

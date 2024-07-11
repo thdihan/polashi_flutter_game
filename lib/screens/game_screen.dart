@@ -190,8 +190,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         ref
             .read(gameNotifierProvider.notifier)
             .listenToVotesChanges(gameState.gameId, gameState.currentLevel);
-        // ref.read(gameNotifierProvider.notifier).setPositiveVotes(0);
-        // ref.read(gameNotifierProvider.notifier).setNegativeVotes(0);
         return teamVoting(
             gameState,
             () async {
@@ -237,8 +235,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               gameState = gameState.copyWith(negativeVotes: 0);
             },
             () {
-              List<Player> players = [];
-              ref.read(gameNotifierProvider.notifier).setTeam(players);
+              ref.read(gameNotifierProvider.notifier).resetTeam();
             });
       case 5:
         bool isSelected = selectedPlayers.contains(card.name);
