@@ -1,5 +1,5 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_database/firebase_database.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../game_logic/game.dart';
 import '../game_logic/player.dart';
@@ -13,6 +13,7 @@ class GameState {
   final List<Player> team;
   final String? teamSelector;
   final Player? currentPlayer;
+  final int votes;
 
   GameState({
     required this.gameId,
@@ -23,6 +24,7 @@ class GameState {
     required this.team,
     required this.teamSelector,
     required this.currentPlayer,
+    required this.votes,
   });
 
   GameState copyWith({
@@ -34,6 +36,7 @@ class GameState {
     List<Player>? team,
     String? teamSelector,
     Player? currentPlayer,
+    int? votes,
   }) {
     return GameState(
       gameId: gameId ?? this.gameId,
@@ -44,6 +47,7 @@ class GameState {
       team: team ?? this.team,
       teamSelector: teamSelector ?? this.teamSelector,
       currentPlayer: currentPlayer ?? this.currentPlayer,
+      votes: votes ?? this.votes,
     );
   }
 }
@@ -61,7 +65,30 @@ class GameNotifier extends Notifier<GameState> {
         playerList: [],
         team: [],
         teamSelector: '',
-        currentPlayer: null);
+        currentPlayer: null,
+        votes: 0);
+  }
+
+  void listenToVoteChanges(String gameId, int currentLevel) {
+    _databaseRef
+        .child('games/$gameId/levels/$currentLevel')
+        .onValue
+        .listen((event) {
+      final data = event.snapshot.value as Map<dynamic, dynamic>;
+      final votes = data['votes'] as int;
+
+      state = state.copyWith(
+        votes: votes,
+      );
+    });
+  }
+
+  Future<int> setVotes(int votes) async {
+    await _databaseRef
+        .child('games/${state.gameId}/levels/${state.currentLevel}/votes')
+        .set(votes);
+    listenToVoteChanges(state.gameId, state.currentLevel);
+    return 1;
   }
 
   void listenToGameChanges(String gameId) {
@@ -137,6 +164,9 @@ class GameNotifier extends Notifier<GameState> {
     await _databaseRef
         .child('games/${state.gameId}/levels/$currentLevel/level')
         .set(currentLevel);
+    await _databaseRef
+        .child('games/${state.gameId}/levels/$currentLevel/votes')
+        .set(0);
     print("Phase count set to $currentLevel");
   }
 

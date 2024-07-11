@@ -1,10 +1,9 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:polashi_flutter_game/game_logic/player_card.dart';
 import 'package:polashi_flutter_game/screens/components/player_list.dart';
 import 'package:polashi_flutter_game/screens/components/show_card.dart';
+import 'package:polashi_flutter_game/screens/components/team_voting.dart';
 
 import '../auth/auth_service.dart';
 import '../database/database_service.dart';
@@ -38,6 +37,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   late List<String> currentRoundWinner = [];
   late int currentRound = 0;
   late Future<Player> player;
+  late bool hasVoted = false;
   @override
   void initState() {
     super.initState();
@@ -185,45 +185,24 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .listenToTeamChanges(gameState.gameId, gameState.currentLevel);
         });
       case 4:
-        return Container(
-          alignment: Alignment.center,
-          height: 700, // Adjust this height based on your needs
-          child: Column(
-            children: [
-              Flexible(
-                child: ListView(
-                  children: gameState.team.map((player) {
-                    return ListTile(
-                      title: Text(player.name),
-                    );
-                  }).toList(),
-                ),
-              ),
-              Row(
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      setState(() {
-                        teamVote++;
-                        currentPhase = 4;
-                      });
-                    },
-                    child: Text("Yes"),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      setState(() {
-                        teamVote--;
-                        currentPhase = 4;
-                      });
-                    },
-                    child: Text("No"),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
+        return teamVoting(gameState, () async {
+          ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+        }, () async {
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+        }, (votes) async {
+          ref
+              .read(gameNotifierProvider.notifier)
+              .listenToVoteChanges(gameState.gameId, gameState.currentLevel);
+          ref.read(gameNotifierProvider.notifier).setVotes(votes);
+          setState(() {
+            hasVoted = true;
+          });
+        }, hasVoted);
       case 5:
         bool isSelected = selectedPlayers.contains(card.name);
         return Container(
