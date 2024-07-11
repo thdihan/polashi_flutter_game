@@ -75,7 +75,7 @@ class HomeScreen extends ConsumerWidget {
                   final gameId = createGameId();
                   final playerList = [
                     Player("1", auth.currentUser?.displayName ?? "",
-                        auth.currentUser?.email ?? "", 0, 'admin')
+                        auth.currentUser?.email ?? "", 0, 'admin', null)
                   ];
 
                   ref.read(gameNotifierProvider.notifier).setGameId(gameId);

@@ -8,7 +8,8 @@ class Player {
   int score;
   String role;
 
-  Player(this.playerid, this.name, this.email, this.score, this.role);
+  Player(
+      this.playerid, this.name, this.email, this.score, this.role, this.card);
 
   void incrementScore() {
     score++;
@@ -19,12 +20,18 @@ class Player {
   }
 
   factory Player.fromJson(Map<dynamic, dynamic> json) {
+    // PlayerCard card =
+    //     PlayerCard.fromJson(json['card'] as Map<dynamic, dynamic>);
+    // print("Card name: ${card.name}");
     return Player(
       json['playerid'] as String,
       json['name'] as String,
       json['email'] as String,
       json['score'] as int,
       json['role'] as String,
+      json['card'] != null
+          ? PlayerCard.fromJson(json['card'] as Map<dynamic, dynamic>)
+          : null,
     );
   }
 

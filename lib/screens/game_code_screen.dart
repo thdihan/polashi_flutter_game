@@ -44,7 +44,8 @@ class GameCodeScreen extends ConsumerWidget {
                         auth.currentUser?.displayName ?? "",
                         auth.currentUser?.email ?? "",
                         0,
-                        'player')
+                        'player',
+                        null)
                   ];
 
                   ref

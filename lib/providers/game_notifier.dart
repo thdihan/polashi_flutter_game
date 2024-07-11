@@ -101,11 +101,23 @@ class GameNotifier extends Notifier<GameState> {
     setPhaseCount(0);
   }
 
-  void updateCurrentPlayer() {
-    final currentPlayerIndex = state.playerList.indexWhere(
+  void updateCurrentPlayer() async {
+    final snapshot =
+        await _databaseRef.child('games/${state.gameId}/players').get();
+    List<Player> players = [];
+
+    if (snapshot.exists) {
+      players = (snapshot.value as List<dynamic>).map((playerData) {
+        // print("Player data: $playerData");
+        return Player.fromJson(playerData as Map<dynamic, dynamic>);
+      }).toList();
+    }
+    final currentPlayerIndex = players.indexWhere(
       (player) => player.email == state.currentPlayer?.email,
     );
-    final newCurrentPlayer = state.playerList[currentPlayerIndex];
+    print(
+        "Player info ${players[currentPlayerIndex].toJson()} , current player index $currentPlayerIndex");
+    final newCurrentPlayer = players[currentPlayerIndex];
     state = state.copyWith(currentPlayer: newCurrentPlayer);
   }
 
@@ -125,7 +137,7 @@ class GameNotifier extends Notifier<GameState> {
     final existingPlayer = existingPlayers.firstWhere(
       (player) =>
           player.email == newPlayer.email && player.name == newPlayer.name,
-      orElse: () => Player('', '', '', 0, ''),
+      orElse: () => Player('', '', '', 0, '', null),
     );
 
     print("Existing player: ${existingPlayer.name}");
