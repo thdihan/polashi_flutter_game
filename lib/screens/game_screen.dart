@@ -120,13 +120,13 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     int currentPhase = gameState.localCurrentPhase;
     switch (currentPhase) {
       case 0:
-        return showPlayerList(gameState, () {
-          ref.read(gameNotifierProvider.notifier).assignCardsToPlayers();
+        return showPlayerList(gameState, () async {
+          await ref.read(gameNotifierProvider.notifier).assignCardsToPlayers();
           ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
-          ref.read(gameNotifierProvider.notifier).updateCurrentPlayer();
+          await ref.read(gameNotifierProvider.notifier).updateCurrentPlayer();
         }, () {
           ref
               .read(gameNotifierProvider.notifier)

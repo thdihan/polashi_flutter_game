@@ -78,16 +78,26 @@ class GameNotifier extends Notifier<GameState> {
     listenToGameChanges(gameId);
   }
 
-  void setCurrentPhase(int currentPhase) {
-    _databaseRef.child('games/${state.gameId}/currentPhase').set(currentPhase);
+  void setCurrentPhase(int currentPhase) async {
+    print("Setting current phase to $currentPhase");
+    await _databaseRef
+        .child('games/${state.gameId}/currentPhase')
+        .set(currentPhase);
+    print("Current phase set to $currentPhase");
   }
 
   void setLocalCurrentPhase(int localCurrentPhase) {
+    print("Setting local current phase to $localCurrentPhase");
     state = state.copyWith(localCurrentPhase: localCurrentPhase);
+    print("Local current phase set to $localCurrentPhase");
   }
 
-  void setPhaseCount(int phaseCount) {
-    _databaseRef.child('games/${state.gameId}/phaseCount').set(phaseCount);
+  void setPhaseCount(int phaseCount) async {
+    print("Setting phase count to $phaseCount");
+    await _databaseRef
+        .child('games/${state.gameId}/phaseCount')
+        .set(phaseCount);
+    print("Phase count set to $phaseCount");
   }
 
   void updatePhaseCount() {
@@ -96,32 +106,37 @@ class GameNotifier extends Notifier<GameState> {
   }
 
   void updateCurrentPhase() {
+    print("Updating current phase");
     final newCurrentPhase = state.currentPhase + 1;
     setCurrentPhase(newCurrentPhase);
     setPhaseCount(0);
   }
 
-  void updateCurrentPlayer() async {
-    final snapshot =
-        await _databaseRef.child('games/${state.gameId}/players').get();
-    List<Player> players = [];
+  Future<int> updateCurrentPlayer() async {
+    // final snapshot =
+    //     await _databaseRef.child('games/${state.gameId}/players').get();
+    // List<Player> players = [];
 
-    if (snapshot.exists) {
-      players = (snapshot.value as List<dynamic>).map((playerData) {
-        // print("Player data: $playerData");
-        return Player.fromJson(playerData as Map<dynamic, dynamic>);
-      }).toList();
-    }
-    final currentPlayerIndex = players.indexWhere(
+    // if (snapshot.exists) {
+    //   players = (snapshot.value as List<dynamic>).map((playerData) {
+    //     print("Player data: $playerData");
+    //     return Player.fromJson(playerData as Map<dynamic, dynamic>);
+    //   }).toList();
+    // }
+    print("Player list: ${state.playerList}");
+    final currentPlayerIndex = state.playerList.indexWhere(
       (player) => player.email == state.currentPlayer?.email,
     );
     print(
-        "Player info ${players[currentPlayerIndex].toJson()} , current player index $currentPlayerIndex");
-    final newCurrentPlayer = players[currentPlayerIndex];
+        "Player info ${state.playerList[currentPlayerIndex].toJson()} , current player index $currentPlayerIndex");
+    final newCurrentPlayer = state.playerList[currentPlayerIndex];
     state = state.copyWith(currentPlayer: newCurrentPlayer);
+
+    print("Current player updated to ${newCurrentPlayer.name}");
+    return 1;
   }
 
-  void setPlayerList(List<Player> newPlayers) async {
+  Future<int> setPlayerList(List<Player> newPlayers) async {
     final newPlayer = newPlayers.first;
     final snapshot =
         await _databaseRef.child('games/${state.gameId}/players').get();
@@ -154,9 +169,11 @@ class GameNotifier extends Notifier<GameState> {
       state = state.copyWith(
           playerList: updatedPlayerList, currentPlayer: newPlayer);
     }
+
+    return 1;
   }
 
-  void assignCardsToPlayers() async {
+  Future<int> assignCardsToPlayers() async {
     print('Assigning cards to players');
     final snapshot =
         await _databaseRef.child('games/${state.gameId}/players').get();
@@ -201,10 +218,10 @@ class GameNotifier extends Notifier<GameState> {
     //   (player) => player.email == state.currentPlayer?.email,
     //   orElse: () => Player('', '', '', 0, ''),
     // );
-    // state = state.copyWith(
-    //     playerList: players, currentPlayer: updatedCurrentPlayer);
+    state = state.copyWith(playerList: players);
 
     print('Cards assigned to players');
+    return 1;
   }
 }
 
