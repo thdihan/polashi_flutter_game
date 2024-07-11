@@ -84,11 +84,20 @@ class GameNotifier extends Notifier<GameState> {
     return 1;
   }
 
+  void addToVotes() {
+    final newVotes = state.votes + 1;
+    setCurrentLevel(newVotes);
+  }
+
+  void subtractFomVotes() {
+    final newVotes = state.votes - 1;
+    setCurrentLevel(newVotes);
+  }
+
   Future<int> setVotes(int votes) async {
     await _databaseRef
         .child('games/${state.gameId}/levels/${state.currentLevel}/votes')
-        .set(votes);
-    listenToVoteChanges(state.gameId, state.currentLevel);
+        .set(state.votes);
     return 1;
   }
 

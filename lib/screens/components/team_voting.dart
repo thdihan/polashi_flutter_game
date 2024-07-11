@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-Container teamVoting(
-    gameState, changePhase, changeLocalPhase, changeVotes, hasVoted) {
+Container teamVoting(gameState, changePhase, changeLocalPhase, addToVotes,
+    subtractFromVotes, hasVoted) {
   return Container(
     alignment: Alignment.center,
     height: 700, // Adjust this height based on your needs
@@ -24,7 +24,7 @@ Container teamVoting(
                   ElevatedButton(
                     onPressed: () async {
                       print("Votes: ${gameState.votes}");
-                      await changeVotes(gameState.votes + 1);
+                      await addToVotes();
                       print("Votes: ${gameState.votes}");
                     },
                     child: Text("Yes"),
@@ -32,7 +32,7 @@ Container teamVoting(
                   ElevatedButton(
                     onPressed: () async {
                       print("Votes: ${gameState.votes}");
-                      await (gameState.votes - 1);
+                      await (subtractFromVotes);
                       print("Votes: ${gameState.votes}");
                     },
                     child: Text("No"),

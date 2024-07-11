@@ -185,6 +185,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .listenToTeamChanges(gameState.gameId, gameState.currentLevel);
         });
       case 4:
+        ref
+            .read(gameNotifierProvider.notifier)
+            .listenToVoteChanges(gameState.gameId, gameState.currentLevel);
         return teamVoting(gameState, () async {
           ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
           ref
@@ -194,11 +197,23 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
-        }, (int votes) async {
+        }, () async {
+          // ref
+          //     .read(gameNotifierProvider.notifier)
+          //     .listenToVoteChanges(gameState.gameId, gameState.currentLevel);
+          // ref.read(gameNotifierProvider.notifier).setVotes(votes);
+          ref.read(gameNotifierProvider.notifier).addToVotes();
           await ref
               .read(gameNotifierProvider.notifier)
-              .listenToVoteChanges(gameState.gameId, gameState.currentLevel);
-          ref.read(gameNotifierProvider.notifier).setVotes(votes);
+              .setVotes(gameState.votes);
+          setState(() {
+            hasVoted = true;
+          });
+        }, () async {
+          ref.read(gameNotifierProvider.notifier).subtractFomVotes();
+          await ref
+              .read(gameNotifierProvider.notifier)
+              .setVotes(gameState.votes);
           setState(() {
             hasVoted = true;
           });
