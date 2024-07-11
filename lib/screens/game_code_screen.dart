@@ -50,6 +50,9 @@ class GameCodeScreen extends ConsumerWidget {
                   ref
                       .read(gameNotifierProvider.notifier)
                       .setPlayerList(playerList);
+                  ref
+                      .read(gameNotifierProvider.notifier)
+                      .setLocalCurrentPhase(0);
 
                   goToGameScreen(context, "player");
                 })

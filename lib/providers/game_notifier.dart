@@ -8,6 +8,7 @@ class GameState {
   final String gameId;
   final int currentPhase;
   final int phaseCount;
+  final int localCurrentPhase;
   final List<Player> playerList;
   final Player? currentPlayer;
 
@@ -15,6 +16,7 @@ class GameState {
     required this.gameId,
     required this.currentPhase,
     required this.phaseCount,
+    required this.localCurrentPhase,
     required this.playerList,
     required this.currentPlayer,
   });
@@ -23,6 +25,7 @@ class GameState {
     String? gameId,
     int? currentPhase,
     int? phaseCount,
+    int? localCurrentPhase,
     List<Player>? playerList,
     Player? currentPlayer,
   }) {
@@ -30,6 +33,7 @@ class GameState {
       gameId: gameId ?? this.gameId,
       currentPhase: currentPhase ?? this.currentPhase,
       phaseCount: phaseCount ?? this.phaseCount,
+      localCurrentPhase: localCurrentPhase ?? this.localCurrentPhase,
       playerList: playerList ?? this.playerList,
       currentPlayer: currentPlayer ?? this.currentPlayer,
     );
@@ -45,6 +49,7 @@ class GameNotifier extends Notifier<GameState> {
         gameId: '',
         currentPhase: 0,
         phaseCount: 0,
+        localCurrentPhase: 0,
         playerList: [],
         currentPlayer: null);
   }
@@ -75,6 +80,10 @@ class GameNotifier extends Notifier<GameState> {
 
   void setCurrentPhase(int currentPhase) {
     _databaseRef.child('games/${state.gameId}/currentPhase').set(currentPhase);
+  }
+
+  void setLocalCurrentPhase(int localCurrentPhase) {
+    state = state.copyWith(localCurrentPhase: localCurrentPhase);
   }
 
   void setPhaseCount(int phaseCount) {

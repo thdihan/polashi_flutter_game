@@ -4,7 +4,7 @@ import 'package:polashi_flutter_game/database/database_service.dart';
 
 import 'continue_button.dart';
 
-Container showPlayerList(final gameState, changeStateValue) {
+Container showPlayerList(final gameState, changeStateValue, changeLocalPhase) {
   return Container(
       height: 400,
       child: Column(
@@ -29,7 +29,16 @@ Container showPlayerList(final gameState, changeStateValue) {
           ),
           gameState?.currentPlayer?.role == 'admin'
               ? continueButton(gameState.currentPhase, changeStateValue)
-              : Text('Waiting for admin to start the game')
+              : gameState.currentPhase > gameState.localCurrentPhase
+                  ? continueButton(gameState.currentPhase, changeStateValue)
+                  : Container(
+                      child: Text(
+                        "Waiting for admin to continue",
+                        style: TextStyle(
+                          color: Colors.red,
+                        ),
+                      ),
+                    )
         ],
       ));
 }

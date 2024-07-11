@@ -81,6 +81,9 @@ class HomeScreen extends ConsumerWidget {
                   ref.read(gameNotifierProvider.notifier).setGameId(gameId);
                   ref.read(gameNotifierProvider.notifier).setCurrentPhase(0);
                   ref.read(gameNotifierProvider.notifier).setPhaseCount(0);
+                  ref
+                      .read(gameNotifierProvider.notifier)
+                      .setLocalCurrentPhase(0);
 
                   ref
                       .read(gameNotifierProvider.notifier)
