@@ -69,7 +69,7 @@ class GameNotifier extends Notifier<GameState> {
         votes: 0);
   }
 
-  void listenToVoteChanges(String gameId, int currentLevel) {
+  int listenToVoteChanges(String gameId, int currentLevel) {
     _databaseRef
         .child('games/$gameId/levels/$currentLevel')
         .onValue
@@ -81,6 +81,7 @@ class GameNotifier extends Notifier<GameState> {
         votes: votes,
       );
     });
+    return 1;
   }
 
   Future<int> setVotes(int votes) async {
