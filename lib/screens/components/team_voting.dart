@@ -23,13 +23,17 @@ Container teamVoting(
                 children: [
                   ElevatedButton(
                     onPressed: () {
+                      print("Votes: ${gameState.votes}");
                       changeVotes(gameState.votes + 1);
+                      print("Votes: ${gameState.votes}");
                     },
                     child: Text("Yes"),
                   ),
                   ElevatedButton(
                     onPressed: () {
+                      print("Votes: ${gameState.votes}");
                       changeVotes(gameState.votes - 1);
+                      print("Votes: ${gameState.votes}");
                     },
                     child: Text("No"),
                   ),
