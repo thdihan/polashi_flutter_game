@@ -229,8 +229,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               setState(() {
                 hasVoted = false;
               });
-              ref.read(gameNotifierProvider.notifier).setPositiveVotes(0);
-              ref.read(gameNotifierProvider.notifier).setNegativeVotes(0);
+              // ref.read(gameNotifierProvider.notifier).setPositiveVotes(0);
+              // ref.read(gameNotifierProvider.notifier).setNegativeVotes(0);
             },
             () {
               List<Player> players = [];
