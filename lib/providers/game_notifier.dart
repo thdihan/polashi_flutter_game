@@ -13,31 +13,32 @@ class GameState {
   final List<Player> team;
   final String? teamSelector;
   final Player? currentPlayer;
-  final int votes;
+  final int positiveVotes;
+  final int negativeVotes;
 
-  GameState({
-    required this.gameId,
-    required this.currentPhase,
-    required this.currentLevel,
-    required this.localCurrentPhase,
-    required this.playerList,
-    required this.team,
-    required this.teamSelector,
-    required this.currentPlayer,
-    required this.votes,
-  });
+  GameState(
+      {required this.gameId,
+      required this.currentPhase,
+      required this.currentLevel,
+      required this.localCurrentPhase,
+      required this.playerList,
+      required this.team,
+      required this.teamSelector,
+      required this.currentPlayer,
+      required this.positiveVotes,
+      required this.negativeVotes});
 
-  GameState copyWith({
-    String? gameId,
-    int? currentPhase,
-    int? currentLevel,
-    int? localCurrentPhase,
-    List<Player>? playerList,
-    List<Player>? team,
-    String? teamSelector,
-    Player? currentPlayer,
-    int? votes,
-  }) {
+  GameState copyWith(
+      {String? gameId,
+      int? currentPhase,
+      int? currentLevel,
+      int? localCurrentPhase,
+      List<Player>? playerList,
+      List<Player>? team,
+      String? teamSelector,
+      Player? currentPlayer,
+      int? positiveVotes,
+      int? negativeVotes}) {
     return GameState(
       gameId: gameId ?? this.gameId,
       currentPhase: currentPhase ?? this.currentPhase,
@@ -47,7 +48,8 @@ class GameState {
       team: team ?? this.team,
       teamSelector: teamSelector ?? this.teamSelector,
       currentPlayer: currentPlayer ?? this.currentPlayer,
-      votes: votes ?? this.votes,
+      positiveVotes: positiveVotes ?? this.positiveVotes,
+      negativeVotes: negativeVotes ?? this.negativeVotes,
     );
   }
 }
@@ -66,40 +68,52 @@ class GameNotifier extends Notifier<GameState> {
         team: [],
         teamSelector: '',
         currentPlayer: null,
-        votes: 0);
+        positiveVotes: 0,
+        negativeVotes: 0);
   }
 
-  int listenToVoteChanges(String gameId, int currentLevel) {
+  int listenToVotesChanges(String gameId, int currentLevel) {
     _databaseRef
         .child('games/$gameId/levels/$currentLevel')
         .onValue
         .listen((event) {
       final data = event.snapshot.value as Map<dynamic, dynamic>;
-      final votes = data['votes'] as int;
+      final positiveVotes = data['positiveVotes'] as int;
+      final negativeVotes = data['negativeVotes'] as int;
 
       state = state.copyWith(
-        votes: votes,
+        positiveVotes: positiveVotes,
+        negativeVotes: negativeVotes,
       );
     });
     return 1;
   }
 
   void addToVotes() {
-    final newVotes = state.votes + 1;
-    state = state.copyWith(votes: newVotes);
-    setVotes(newVotes);
+    final newVotes = state.positiveVotes + 1;
+    state = state.copyWith(positiveVotes: newVotes);
+    setPositiveVotes(newVotes);
   }
 
   void subtractFomVotes() {
-    final newVotes = state.votes - 1;
-    state = state.copyWith(votes: newVotes);
-    setVotes(newVotes);
+    final newVotes = state.negativeVotes + 1;
+    state = state.copyWith(negativeVotes: newVotes);
+    setNegativeVotes(newVotes);
   }
 
-  Future<int> setVotes(int votes) async {
+  Future<int> setPositiveVotes(int votes) async {
     await _databaseRef
-        .child('games/${state.gameId}/levels/${state.currentLevel}/votes')
-        .set(state.votes);
+        .child(
+            'games/${state.gameId}/levels/${state.currentLevel}/positiveVotes')
+        .set(state.positiveVotes);
+    return 1;
+  }
+
+  Future<int> setNegativeVotes(int votes) async {
+    await _databaseRef
+        .child(
+            'games/${state.gameId}/levels/${state.currentLevel}/negativeVotes')
+        .set(state.negativeVotes);
     return 1;
   }
 
@@ -177,7 +191,10 @@ class GameNotifier extends Notifier<GameState> {
         .child('games/${state.gameId}/levels/$currentLevel/level')
         .set(currentLevel);
     await _databaseRef
-        .child('games/${state.gameId}/levels/$currentLevel/votes')
+        .child('games/${state.gameId}/levels/$currentLevel/positiveVotes')
+        .set(0);
+    await _databaseRef
+        .child('games/${state.gameId}/levels/$currentLevel/negativeVotes')
         .set(0);
     print("Phase count set to $currentLevel");
   }
