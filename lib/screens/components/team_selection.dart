@@ -15,14 +15,14 @@ Container teamSelectionPage(isPlayerSelected, togglePlayerSelection,
             child: gameState.currentPlayer.email == chosenTeamElector
                 ? ListView(
                     children: playerNames.map((player) {
-                      bool isSelected = isPlayerSelected(player.name);
+                      bool isSelected = isPlayerSelected(player);
 
                       return ListTile(
                           title: Text(player.name),
                           leading: Checkbox(
                               value: isSelected,
                               onChanged: (selected) =>
-                                  togglePlayerSelection(player.name)));
+                                  togglePlayerSelection(player)));
                     }).toList(),
                   )
                 : SizedBox()),
