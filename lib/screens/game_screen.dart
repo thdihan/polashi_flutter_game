@@ -180,6 +180,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+          ref
+              .read(gameNotifierProvider.notifier)
+              .listenToTeamChanges(gameState.gameId, gameState.currentLevel);
         });
       case 4:
         return Container(

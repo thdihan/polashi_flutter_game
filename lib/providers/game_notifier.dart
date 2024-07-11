@@ -94,6 +94,20 @@ class GameNotifier extends Notifier<GameState> {
     });
   }
 
+  void listenToTeamChanges(String gameId, int currentLevel) {
+    _databaseRef
+        .child('games/$gameId/levels/$currentLevel/teams/players')
+        .onValue
+        .listen((event) {
+      final data = event.snapshot.value as List<dynamic>;
+      final team = data
+          .map((playerData) =>
+              Player.fromJson(playerData as Map<dynamic, dynamic>))
+          .toList();
+      state = state.copyWith(team: team);
+    });
+  }
+
   void setGameId(String gameId) {
     state = state.copyWith(gameId: gameId);
     listenToGameChanges(gameId);
@@ -158,6 +172,7 @@ class GameNotifier extends Notifier<GameState> {
             'games/${state.gameId}/levels/${state.currentLevel}/teams/players')
         .set(teamJson);
     state = state.copyWith(team: team);
+    listenToTeamChanges(state.gameId, state.currentLevel);
     return 1;
   }
 
