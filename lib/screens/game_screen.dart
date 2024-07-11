@@ -38,6 +38,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   late List<String> currentRoundWinner = [];
   late int currentRound = 0;
   late Future<Player> player;
+  late String chosenTeamElector;
   @override
   void initState() {
     super.initState();
@@ -146,15 +147,38 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
         });
       case 2:
-        List<String> playerNames = game.getPlayerNames();
+        // List<String> players = game.showPlayers(card);
+        chosenTeamElector = game.chooseTeamElector(gameState.playerList);
+        return showSpecificPlayerList(gameState, () {
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+        }, () {
+          ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+        });
+      case 3:
+        print("Elected player :${chosenTeamElector}");
         return teamSelectionPage(
-            playerNames, isPlayerSelected, togglePlayerSelection, currentPhase,
-            () {
+            gameState.playerList,
+            isPlayerSelected,
+            togglePlayerSelection,
+            chosenTeamElector,
+            gameState,
+            currentPhase, () {
           setState(() {
             currentPhase = 3;
           });
+        }, () {
+          ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+          ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
         });
-      case 3:
+      case 4:
         return Container(
           alignment: Alignment.center,
           height: 700, // Adjust this height based on your needs

@@ -38,17 +38,47 @@ class Game {
   }
 
   void assignUniqueCardsToPlayers(List<Player> players) {
-    // Ensure the list of cards is shuffled for randomness
-    cards.shuffle(Random());
+    int playerCount = players.length;
+    List<PlayerCard> greenCards =
+        cards.where((card) => card.team == 'green').toList();
+    List<PlayerCard> redCards =
+        cards.where((card) => card.team == 'red').toList();
+    List<PlayerCard> assignedCards = [];
+
+    if (playerCount >= 5) {
+      // Distribution according to the given table
+      if (playerCount == 5) {
+        assignedCards = [...greenCards.take(3), ...redCards.take(2)];
+      } else if (playerCount == 6) {
+        assignedCards = [...greenCards.take(4), ...redCards.take(2)];
+      } else if (playerCount == 7) {
+        assignedCards = [...greenCards.take(4), ...redCards.take(3)];
+      } else if (playerCount == 8) {
+        assignedCards = [...greenCards.take(5), ...redCards.take(3)];
+      } else if (playerCount == 9) {
+        assignedCards = [...greenCards.take(6), ...redCards.take(3)];
+      } else if (playerCount == 10) {
+        assignedCards = [...greenCards.take(6), ...redCards.take(4)];
+      }
+    } else {
+      // Ensure no of green cards >= no of red cards
+      assignedCards = [
+        ...redCards.take(playerCount ~/ 2),
+        ...greenCards.take(playerCount - (playerCount ~/ 2))
+      ];
+    }
+
+    // Shuffle the cards for randomness
+    assignedCards.shuffle(Random());
 
     for (int i = 0; i < players.length; i++) {
-      if (i < cards.length) {
-        players[i].assignCard(cards[i]);
+      if (i < assignedCards.length) {
+        players[i].assignCard(assignedCards[i]);
       }
     }
   }
 
-  List<String> showPlayers(PlayerCard card) {
+  List<String> showCards(PlayerCard card) {
     switch (card.name) {
       case 'Mohonlal':
         return ['Ghosheti Begum', 'Mir Madan'];
@@ -79,9 +109,12 @@ class Game {
     return cards[Random().nextInt(cards.length)];
   }
 
-  String chooseTeamElector() {
-    // return cards[Random().nextInt(cards.length)].team;
-    return 'green';
+  String chooseTeamElector(List<Player> players) {
+    if (players.isEmpty) {
+      throw ArgumentError('Player list cannot be empty');
+    }
+
+    return players[Random().nextInt(players.length)].name;
   }
 
   List<String> getPlayerNames() {
