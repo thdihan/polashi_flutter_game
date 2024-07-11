@@ -195,9 +195,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
         }, (int votes) async {
-          await ref
-              .read(gameNotifierProvider.notifier)
-              .listenToVoteChanges(gameState.gameId, gameState.currentLevel);
+          // await ref
+          //     .read(gameNotifierProvider.notifier)
+          //     .listenToVoteChanges(gameState.gameId, gameState.currentLevel);
           ref.read(gameNotifierProvider.notifier).setVotes(votes);
           setState(() {
             hasVoted = true;
