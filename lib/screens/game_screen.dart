@@ -222,6 +222,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               ref
                   .read(gameNotifierProvider.notifier)
                   .setLocalCurrentPhase(gameState.localCurrentPhase - 1);
+            },
+            () {
+              setState(() {
+                hasVoted = false;
+              });
             });
       case 5:
         bool isSelected = selectedPlayers.contains(card.name);
