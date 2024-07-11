@@ -243,8 +243,8 @@ class GameNotifier extends Notifier<GameState> {
         .child(
             'games/${state.gameId}/levels/${state.currentLevel}/teams/players')
         .set(null);
-    listenToTeamChanges(state.gameId, state.currentLevel);
     state = state.copyWith(team: null);
+    listenToTeamChanges(state.gameId, state.currentLevel);
     return 1;
   }
 

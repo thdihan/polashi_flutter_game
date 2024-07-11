@@ -236,6 +236,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             },
             () {
               ref.read(gameNotifierProvider.notifier).resetTeam();
+              selectedPlayers.clear();
             });
       case 5:
         bool isSelected = selectedPlayers.contains(card.name);
