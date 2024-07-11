@@ -102,6 +102,7 @@ class GameNotifier extends Notifier<GameState> {
   }
 
   Future<int> setPositiveVotes(int votes) async {
+    state = state.copyWith(positiveVotes: votes);
     await _databaseRef
         .child(
             'games/${state.gameId}/levels/${state.currentLevel}/positiveVotes')
@@ -110,6 +111,7 @@ class GameNotifier extends Notifier<GameState> {
   }
 
   Future<int> setNegativeVotes(int votes) async {
+    state = state.copyWith(negativeVotes: votes);
     await _databaseRef
         .child(
             'games/${state.gameId}/levels/${state.currentLevel}/negativeVotes')
