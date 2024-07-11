@@ -149,13 +149,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
         });
       case 2:
-        chosenTeamElector = game.chooseTeamElector(gameState.playerList);
+        // chosenTeamElector = game.chooseTeamElector(gameState.playerList);
         List<Player> specificPlayers = game.showSpecificPlayer(
             gameState.playerList, gameState.currentPlayer);
         return showSpecificPlayerList(gameState, specificPlayers, () {
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setTeamSelector(game.chooseTeamElector(gameState.playerList));
         }, () {
           ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
           ref
@@ -165,7 +169,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       case 3:
         print("Elected player :${chosenTeamElector}");
         return teamSelectionPage(isPlayerSelected, togglePlayerSelection,
-            chosenTeamElector, gameState, () async {
+            gameState.teamSelector, gameState, () async {
           ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
           ref
               .read(gameNotifierProvider.notifier)

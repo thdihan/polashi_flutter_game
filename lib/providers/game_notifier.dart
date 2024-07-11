@@ -11,6 +11,7 @@ class GameState {
   final int localCurrentPhase;
   final List<Player> playerList;
   final List<Player> team;
+  final String? teamSelector;
   final Player? currentPlayer;
 
   GameState({
@@ -20,6 +21,7 @@ class GameState {
     required this.localCurrentPhase,
     required this.playerList,
     required this.team,
+    required this.teamSelector,
     required this.currentPlayer,
   });
 
@@ -30,6 +32,7 @@ class GameState {
     int? localCurrentPhase,
     List<Player>? playerList,
     List<Player>? team,
+    String? teamSelector,
     Player? currentPlayer,
   }) {
     return GameState(
@@ -39,6 +42,7 @@ class GameState {
       localCurrentPhase: localCurrentPhase ?? this.localCurrentPhase,
       playerList: playerList ?? this.playerList,
       team: team ?? this.team,
+      teamSelector: teamSelector ?? this.teamSelector,
       currentPlayer: currentPlayer ?? this.currentPlayer,
     );
   }
@@ -56,6 +60,7 @@ class GameNotifier extends Notifier<GameState> {
         localCurrentPhase: 0,
         playerList: [],
         team: [],
+        teamSelector: '',
         currentPlayer: null);
   }
 
@@ -68,12 +73,15 @@ class GameNotifier extends Notifier<GameState> {
           .map((playerData) =>
               Player.fromJson(playerData as Map<dynamic, dynamic>))
           .toList();
+      final teamSelector =
+          data['levels/$currentLevel/teams/selector'] as String;
 
       state = state.copyWith(
         gameId: gameId,
         currentPhase: currentPhase,
         currentLevel: currentLevel,
         playerList: playerList,
+        teamSelector: teamSelector,
       );
     });
   }
@@ -121,12 +129,20 @@ class GameNotifier extends Notifier<GameState> {
     setCurrentPhase(newCurrentPhase);
   }
 
-  Future<int> setTeam(String teamSelector, List<Player> team) async {
-    final teamJson = team.map((player) => player.toJson()).toList();
+  Future<int> setTeamSelector(String teamSelector) async {
     await _databaseRef
         .child(
             'games/${state.gameId}/levels/${state.currentLevel}/teams/selector/')
         .set(teamSelector);
+    return 1;
+  }
+
+  Future<int> setTeam(String teamSelector, List<Player> team) async {
+    final teamJson = team.map((player) => player.toJson()).toList();
+    // await _databaseRef
+    //     .child(
+    //         'games/${state.gameId}/levels/${state.currentLevel}/teams/selector/')
+    //     .set(teamSelector);
     await _databaseRef
         .child(
             'games/${state.gameId}/levels/${state.currentLevel}/teams/players')
