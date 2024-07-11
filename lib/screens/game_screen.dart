@@ -127,11 +127,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
           await ref.read(gameNotifierProvider.notifier).updateCurrentPlayer();
-        }, () {
+        }, () async {
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
-          ref.read(gameNotifierProvider.notifier).updateCurrentPlayer();
+          await ref.read(gameNotifierProvider.notifier).updateCurrentPlayer();
         });
       case 1:
         // List<String> players = game.showPlayers(card);
@@ -146,6 +146,19 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
         });
       case 2:
+        List<Player> specificPlayers = game.showSpecificPlayer(
+            gameState.playerList, gameState.currentPlayer);
+        return showSpecificPlayerList(gameState, specificPlayers, () {
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+        }, () {
+          ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+        });
+      case 3:
         List<String> playerNames = game.getPlayerNames();
         return teamSelectionPage(
             playerNames, isPlayerSelected, togglePlayerSelection, currentPhase,
@@ -154,7 +167,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             currentPhase = 3;
           });
         });
-      case 3:
+      case 4:
         return Container(
           alignment: Alignment.center,
           height: 700, // Adjust this height based on your needs
@@ -194,7 +207,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             ],
           ),
         );
-      case 4:
+      case 5:
         bool isSelected = selectedPlayers.contains(card.name);
         return Container(
           alignment: Alignment.center,
@@ -240,7 +253,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   child: Text("Continue"),
                 ),
         );
-      case 5:
+      case 6:
         if (greenCount > redCount) {
           currentRoundWinner.add('green');
         } else {
@@ -283,7 +296,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 child: Text("Continue"),
               ),
             ]));
-      case 6:
+      case 7:
         int greenCount =
             currentRoundWinner.where((winner) => winner == 'green').length;
         int redCount =

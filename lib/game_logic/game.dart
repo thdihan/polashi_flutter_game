@@ -48,31 +48,45 @@ class Game {
     }
   }
 
-  List<String> showPlayers(PlayerCard card) {
-    switch (card.name) {
+  List<Player> showSpecificPlayer(List<Player> players, Player? currentPlayer) {
+    List<Player> specificPlayers = [];
+
+    switch (currentPlayer?.card?.name) {
       case 'Mohonlal':
-        return ['Ghosheti Begum', 'Mir Madan'];
+        specificPlayers = players
+            .where((player) =>
+                player.card?.name == 'Mir Madan' ||
+                player.card?.name == 'Ghosheti Begum')
+            .toList();
+        break;
       case 'Mir Zafar':
-        return ['Ghosheti Begum'];
+        specificPlayers = players
+            .where((player) => player.card?.name == 'Mir Madan')
+            .toList();
+        break;
       case 'Ghosheti Begum':
-        return ['Mir Zafar'];
+        specificPlayers =
+            players.where((player) => player.card?.name == 'Mohonlal').toList();
+        break;
       case 'Ray Durlov':
-        return [];
+        specificPlayers = players
+            .where((player) => player.card?.name == 'Mir Madan')
+            .toList();
+        break;
       case 'Umichad':
-        return [];
+        specificPlayers = players
+            .where((player) => player.card?.name == 'Mir Madan')
+            .toList();
+        break;
       case 'Mir Madan':
-        return ['Mir Zafar', 'Ghosheti Begum'];
-      case 'Saint Frey':
-        return [];
-      case 'Shirazuddoula':
-        return [];
-      case 'Lutfunnesa':
-        return [];
-      case 'Debusi':
-        return [];
+        specificPlayers =
+            players.where((player) => player.card?.name != 'Umichad').toList();
+        break;
       default:
-        return [];
+        specificPlayers = players;
     }
+
+    return specificPlayers;
   }
 
   PlayerCard getRandomCard() {
