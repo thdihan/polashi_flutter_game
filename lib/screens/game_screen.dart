@@ -188,30 +188,41 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         ref
             .read(gameNotifierProvider.notifier)
             .listenToVotesChanges(gameState.gameId, gameState.currentLevel);
-        return teamVoting(gameState, () async {
-          ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
-          ref
-              .read(gameNotifierProvider.notifier)
-              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
-        }, () async {
-          ref
-              .read(gameNotifierProvider.notifier)
-              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
-        }, () async {
-          // ref
-          //     .read(gameNotifierProvider.notifier)
-          //     .listenToVoteChanges(gameState.gameId, gameState.currentLevel);
-          // ref.read(gameNotifierProvider.notifier).setVotes(votes);
-          ref.read(gameNotifierProvider.notifier).addToVotes();
-          setState(() {
-            hasVoted = true;
-          });
-        }, () async {
-          ref.read(gameNotifierProvider.notifier).subtractFomVotes();
-          setState(() {
-            hasVoted = true;
-          });
-        }, hasVoted);
+        return teamVoting(
+            gameState,
+            () async {
+              ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
+              ref
+                  .read(gameNotifierProvider.notifier)
+                  .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+            },
+            () async {
+              ref
+                  .read(gameNotifierProvider.notifier)
+                  .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+            },
+            () async {
+              // ref
+              //     .read(gameNotifierProvider.notifier)
+              //     .listenToVoteChanges(gameState.gameId, gameState.currentLevel);
+              // ref.read(gameNotifierProvider.notifier).setVotes(votes);
+              ref.read(gameNotifierProvider.notifier).addToVotes();
+              setState(() {
+                hasVoted = true;
+              });
+            },
+            () async {
+              ref.read(gameNotifierProvider.notifier).subtractFomVotes();
+              setState(() {
+                hasVoted = true;
+              });
+            },
+            hasVoted,
+            () async {
+              ref
+                  .read(gameNotifierProvider.notifier)
+                  .setLocalCurrentPhase(gameState.localCurrentPhase - 1);
+            });
       case 5:
         bool isSelected = selectedPlayers.contains(card.name);
         return Container(
