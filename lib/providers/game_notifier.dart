@@ -89,6 +89,7 @@ class GameNotifier extends Notifier<GameState> {
   void updateCurrentPhase() {
     final newCurrentPhase = state.currentPhase + 1;
     setCurrentPhase(newCurrentPhase);
+    setPhaseCount(0);
   }
 
   void setPlayerList(List<Player> newPlayers) async {

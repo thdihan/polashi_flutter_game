@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:polashi_flutter_game/game_logic/player_card.dart';
 import 'package:polashi_flutter_game/screens/components/player_list.dart';
+import 'package:polashi_flutter_game/screens/components/show_card.dart';
 
 import '../auth/auth_service.dart';
 import '../database/database_service.dart';
@@ -125,7 +126,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         });
       case 1:
         // List<String> players = game.showPlayers(card);
-        return showSpecificPlayerList();
+        return showCard(gameState, () {
+          ref.read(gameNotifierProvider.notifier).updatePhaseCount();
+        }, () {
+          ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
+        });
       case 2:
         List<String> playerNames = game.getPlayerNames();
         return teamSelectionPage(
