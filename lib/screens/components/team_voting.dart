@@ -32,7 +32,7 @@ Container teamVoting(gameState, changePhase, changeLocalPhase, addToVotes,
                   ElevatedButton(
                     onPressed: () async {
                       print("Votes: ${gameState.votes}");
-                      await (subtractFromVotes);
+                      await subtractFromVotes();
                       print("Votes: ${gameState.votes}");
                     },
                     child: Text("No"),
