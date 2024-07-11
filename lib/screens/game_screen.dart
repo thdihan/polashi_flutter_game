@@ -38,7 +38,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   late List<String> currentRoundWinner = [];
   late int currentRound = 0;
   late Future<Player> player;
-  late String chosenTeamElector;
   @override
   void initState() {
     super.initState();
@@ -167,7 +166,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
         });
       case 3:
-        print("Elected player :${chosenTeamElector}");
         return teamSelectionPage(isPlayerSelected, togglePlayerSelection,
             gameState.teamSelector, gameState, () async {
           ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
@@ -176,7 +174,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
           await ref
               .read(gameNotifierProvider.notifier)
-              .setTeam(chosenTeamElector, selectedPlayers);
+              .setTeam(selectedPlayers);
         });
       case 4:
         return Container(

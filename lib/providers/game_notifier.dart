@@ -146,7 +146,7 @@ class GameNotifier extends Notifier<GameState> {
     return 1;
   }
 
-  Future<int> setTeam(String teamSelector, List<Player> team) async {
+  Future<int> setTeam(List<Player> team) async {
     final teamJson = team.map((player) => player.toJson()).toList();
     // await _databaseRef
     //     .child(
