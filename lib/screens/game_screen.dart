@@ -192,7 +192,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             children: [
               Flexible(
                 child: ListView(
-                  children: selectedPlayers.map((player) {
+                  children: gameState.team.map((player) {
                     return ListTile(
                       title: Text(player.name),
                     );
