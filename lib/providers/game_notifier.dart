@@ -138,6 +138,7 @@ class GameNotifier extends Notifier<GameState> {
   }
 
   Future<int> setTeamSelector(String teamSelector) async {
+    state = state.copyWith(teamSelector: teamSelector);
     await _databaseRef
         .child(
             'games/${state.gameId}/levels/${state.currentLevel}/teams/selector/')
