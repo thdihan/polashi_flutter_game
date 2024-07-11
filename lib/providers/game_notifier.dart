@@ -86,16 +86,17 @@ class GameNotifier extends Notifier<GameState> {
 
   void addToVotes() {
     final newVotes = state.votes + 1;
+    state = state.copyWith(votes: newVotes);
     setVotes(newVotes);
   }
 
   void subtractFomVotes() {
     final newVotes = state.votes - 1;
+    state = state.copyWith(votes: newVotes);
     setVotes(newVotes);
   }
 
   Future<int> setVotes(int votes) async {
-    state = state.copyWith(votes: votes);
     await _databaseRef
         .child('games/${state.gameId}/levels/${state.currentLevel}/votes')
         .set(state.votes);
