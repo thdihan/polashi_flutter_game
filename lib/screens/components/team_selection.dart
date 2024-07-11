@@ -4,15 +4,9 @@ import 'package:polashi_flutter_game/providers/game_notifier.dart';
 import '../../game_logic/player.dart';
 import 'continue_button.dart';
 
-Container teamSelectionPage(
-    List<Player> playerNames,
-    isPlayerSelected,
-    togglePlayerSelection,
-    chosenTeamElector,
-    gameState,
-    var currentPhase,
-    changeStateValue,
-    changePhase) {
+Container teamSelectionPage(isPlayerSelected, togglePlayerSelection,
+    chosenTeamElector, gameState, changePhase) {
+  List<Player> playerNames = gameState.players;
   return Container(
     height: 700, // Adjust this height based on your needs
     child: Column(

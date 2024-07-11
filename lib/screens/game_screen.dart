@@ -104,15 +104,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         appBar: AppBar(
           title: Text('Game Screen'),
         ),
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // CardScreen(card: card),
-              Text('Game ID: ${gameId}'),
+        body: SingleChildScrollView(
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // CardScreen(card: card),
+                Text('Game ID: ${gameId}'),
 
-              nextPhase(context, gameState),
-            ],
+                nextPhase(context, gameState),
+              ],
+            ),
           ),
         ));
   }
@@ -162,22 +164,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         });
       case 3:
         print("Elected player :${chosenTeamElector}");
-        return teamSelectionPage(
-            gameState.playerList,
-            isPlayerSelected,
-            togglePlayerSelection,
-            chosenTeamElector,
-            gameState,
-            currentPhase, () {
-          setState(() {
-            currentPhase = 3;
-          });
-        }, () {
+        return teamSelectionPage(isPlayerSelected, togglePlayerSelection,
+            chosenTeamElector, gameState, () {
           ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
-          ref.read(gameNotifierProvider.notifier).updateCurrentPhase();
         });
       case 4:
         return Container(
