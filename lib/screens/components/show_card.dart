@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-Container showCard(gameState, updatePhaseCount, updateCurrentPhase) {
+Container showCard(gameState, changePhaseCount, changeCurrentPhase) {
   return Container(
     height: 200,
     width: 200,

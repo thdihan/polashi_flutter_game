@@ -92,6 +92,14 @@ class GameNotifier extends Notifier<GameState> {
     setPhaseCount(0);
   }
 
+  void updateCurrentPlayer() {
+    final currentPlayerIndex = state.playerList.indexWhere(
+      (player) => player.email == state.currentPlayer?.email,
+    );
+    final newCurrentPlayer = state.playerList[currentPlayerIndex];
+    state = state.copyWith(currentPlayer: newCurrentPlayer);
+  }
+
   void setPlayerList(List<Player> newPlayers) async {
     final newPlayer = newPlayers.first;
     final snapshot =
@@ -168,12 +176,12 @@ class GameNotifier extends Notifier<GameState> {
     //     .set(playerListJson);
 
     // Update the state
-    Player updatedCurrentPlayer = players.firstWhere(
-      (player) => player.email == state.currentPlayer?.email,
-      orElse: () => Player('', '', '', 0, ''),
-    );
-    state = state.copyWith(
-        playerList: players, currentPlayer: updatedCurrentPlayer);
+    // Player updatedCurrentPlayer = players.firstWhere(
+    //   (player) => player.email == state.currentPlayer?.email,
+    //   orElse: () => Player('', '', '', 0, ''),
+    // );
+    // state = state.copyWith(
+    //     playerList: players, currentPlayer: updatedCurrentPlayer);
 
     print('Cards assigned to players');
   }
