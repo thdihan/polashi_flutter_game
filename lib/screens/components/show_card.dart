@@ -6,11 +6,11 @@ Container showCard(gameState, updatePhaseCount, updateCurrentPhase) {
     width: 200,
     child: Column(
       children: [
-        Text("Card: ${gameState.currentPlayer.card.name}"),
+        Text("Card: ${gameState?.currentPlayer?.card?.name ?? 'No Card'}"),
         gameState.currentPlayer.role == 'player'
             ? ElevatedButton(
                 onPressed: () {
-                  updatePhaseCount();
+                  // updatePhaseCount();
                 },
                 child: Text("Next"),
               )
@@ -18,7 +18,7 @@ Container showCard(gameState, updatePhaseCount, updateCurrentPhase) {
                     gameState.phaseCount == gameState.playerList.length - 1
                 ? ElevatedButton(
                     onPressed: () {
-                      updateCurrentPhase();
+                      // updateCurrentPhase();
                     },
                     child: Text("Continue"),
                   )
