@@ -22,17 +22,17 @@ Container teamVoting(
             : Row(
                 children: [
                   ElevatedButton(
-                    onPressed: () {
+                    onPressed: () async {
                       print("Votes: ${gameState.votes}");
-                      changeVotes(gameState.votes + 1);
+                      await changeVotes(gameState.votes + 1);
                       print("Votes: ${gameState.votes}");
                     },
                     child: Text("Yes"),
                   ),
                   ElevatedButton(
-                    onPressed: () {
+                    onPressed: () async {
                       print("Votes: ${gameState.votes}");
-                      changeVotes(gameState.votes - 1);
+                      await (gameState.votes - 1);
                       print("Votes: ${gameState.votes}");
                     },
                     child: Text("No"),
