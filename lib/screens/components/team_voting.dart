@@ -1,8 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:polashi_flutter_game/screens/components/continue_button.dart';
 
-Container teamVoting(gameState, changePhase, changeLocalPhase, addToVotes,
-    subtractFromVotes, hasVoted, decreaseLocalPhase, setHasVotedToFalse) {
+Container teamVoting(
+    gameState,
+    changePhase,
+    changeLocalPhase,
+    addToVotes,
+    subtractFromVotes,
+    hasVoted,
+    decreaseLocalPhase,
+    decreasePhase,
+    setHasVotedToFalse,
+    resetTeam) {
   return Container(
     alignment: Alignment.center,
     height: 700, // Adjust this height based on your needs
@@ -45,8 +54,11 @@ Container teamVoting(gameState, changePhase, changeLocalPhase, addToVotes,
                       : changeLocalPhase();
                   setHasVotedToFalse();
                 } else {
-                  decreaseLocalPhase();
+                  gameState.currentPlayer.role == 'admin'
+                      ? decreasePhase()
+                      : decreaseLocalPhase();
                   setHasVotedToFalse();
+                  resetTeam();
                 }
               })
             : Text("Waiting for others to vote...")

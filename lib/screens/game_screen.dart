@@ -202,10 +202,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
             },
             () async {
-              // ref
-              //     .read(gameNotifierProvider.notifier)
-              //     .listenToVoteChanges(gameState.gameId, gameState.currentLevel);
-              // ref.read(gameNotifierProvider.notifier).setVotes(votes);
               ref.read(gameNotifierProvider.notifier).addToVotes();
               setState(() {
                 hasVoted = true;
@@ -223,10 +219,20 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   .read(gameNotifierProvider.notifier)
                   .setLocalCurrentPhase(gameState.localCurrentPhase - 1);
             },
+            () async {
+              ref.read(gameNotifierProvider.notifier).decreaseCurrentPhase();
+              ref
+                  .read(gameNotifierProvider.notifier)
+                  .setLocalCurrentPhase(gameState.localCurrentPhase - 1);
+            },
             () {
               setState(() {
                 hasVoted = false;
               });
+            },
+            () {
+              List<Player> players = [];
+              ref.read(gameNotifierProvider.notifier).setTeam(players);
             });
       case 5:
         bool isSelected = selectedPlayers.contains(card.name);

@@ -210,6 +210,11 @@ class GameNotifier extends Notifier<GameState> {
     setCurrentPhase(newCurrentPhase);
   }
 
+  void decreaseCurrentPhase() {
+    final newCurrentPhase = state.currentPhase - 1;
+    setCurrentPhase(newCurrentPhase);
+  }
+
   Future<int> setTeamSelector(String teamSelector) async {
     state = state.copyWith(teamSelector: teamSelector);
     await _databaseRef
