@@ -185,6 +185,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .listenToTeamChanges(gameState.gameId, gameState.currentLevel);
         });
       case 4:
+        ref.read(gameNotifierProvider.notifier).setPositiveVotes(0);
+        ref.read(gameNotifierProvider.notifier).setNegativeVotes(0);
         ref
             .read(gameNotifierProvider.notifier)
             .listenToVotesChanges(gameState.gameId, gameState.currentLevel);
@@ -229,8 +231,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               setState(() {
                 hasVoted = false;
               });
-              // ref.read(gameNotifierProvider.notifier).setPositiveVotes(0);
-              // ref.read(gameNotifierProvider.notifier).setNegativeVotes(0);
+              gameState = gameState.copyWith(positiveVotes: 0);
+              gameState = gameState.copyWith(negativeVotes: 0);
             },
             () {
               List<Player> players = [];

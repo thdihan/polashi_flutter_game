@@ -45,9 +45,8 @@ Container teamVoting(
                   ),
                 ],
               ),
-        (gameState.positiveVotes + gameState.negativeVotes) %
-                    gameState.playerList.length ==
-                0
+        gameState.playerList.length ==
+                (gameState.positiveVotes + gameState.negativeVotes)
             ? continueButton(gameState.currentPhase, () {
                 if (gameState.positiveVotes >= gameState.negativeVotes) {
                   gameState.currentPlayer.role == 'admin'
