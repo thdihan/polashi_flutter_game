@@ -6,7 +6,7 @@ import 'continue_button.dart';
 
 Container teamSelectionPage(isPlayerSelected, togglePlayerSelection,
     chosenTeamElector, gameState, changePhase) {
-  List<Player> playerNames = gameState.players;
+  List<Player> playerNames = gameState.playerList;
   return Container(
     height: 700, // Adjust this height based on your needs
     child: Column(
