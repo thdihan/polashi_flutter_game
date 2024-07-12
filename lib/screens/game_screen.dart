@@ -299,11 +299,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           selectedPlayers.clear();
         }, () {
           if (gameState.greenVotes >= gameState.redVotes) {
+            print("GameId: ${gameState.gameId}");
+            print("Green Votes: ${gameState.greenVotes}");
+            print("Red Votes: ${gameState.redVotes}");
             ref
                 .read(gameNotifierProvider.notifier)
                 .setCurrentRoundWinner(gameState.gameId, 'g');
             return "Green Wins!";
           } else if (gameState.redVotes > gameState.greenVotes) {
+            print("GameId: ${gameState.gameId}");
+            print("Green Votes: ${gameState.greenVotes}");
+            print("Red Votes: ${gameState.redVotes}");
             ref
                 .read(gameNotifierProvider.notifier)
                 .setCurrentRoundWinner(gameState.gameId, 'r');

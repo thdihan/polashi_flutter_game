@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:polashi_flutter_game/providers/game_notifier.dart';
 import 'package:polashi_flutter_game/screens/components/continue_button.dart';
 
 Container currentRoundWinner(
@@ -25,10 +24,12 @@ Container currentRoundWinner(
           'Red Votes: ${gameState.redVotes}',
           style: TextStyle(fontSize: 20),
         ),
-        Text(
-          chekCurrentRoundWinner(),
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-        ),
+        ElevatedButton(
+            onPressed: chekCurrentRoundWinner, child: Text('Check Winner')),
+        // Text(
+        //   chekCurrentRoundWinner(),
+        //   style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        // ),
         SizedBox(height: 20),
         gameState.currentPlayer.role == 'admin'
             ? continueButton(gameState.currentPhase, () {
