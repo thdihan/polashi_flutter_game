@@ -135,7 +135,7 @@ class Game {
       return players[Random().nextInt(players.length)].email;
     } else {
       int index = gameState.playerList
-          .firstWhere((player) => player.email == teamElector);
+          .indexWhere((player) => player.email == teamElector);
       int length = gameState.playerList.length;
       return players[(index + 1) % length].email;
     }

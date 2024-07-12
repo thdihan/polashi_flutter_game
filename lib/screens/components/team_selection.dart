@@ -34,7 +34,7 @@ Container teamSelectionPage(isPlayerSelected, togglePlayerSelection,
                 ? continueButton(gameState.currentPhase, changeLocalPhase)
                 : Container(
                     child: Text(
-                      "Waiting for admin to continue",
+                      "Waiting for team to be selected...",
                       style: TextStyle(
                         color: Colors.red,
                       ),
