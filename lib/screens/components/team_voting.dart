@@ -58,13 +58,15 @@ Container teamVoting(
                 } else {
                   gameState.currentPlayer.role == 'admin'
                       ? () {
-                          decreasePhase();
                           chooseNextTeamElectorWithDB();
+                          decreasePhase();
                         }
-                      : decreaseLocalPhase();
+                      : () {
+                          chooseNextTeamElector();
+                          decreaseLocalPhase();
+                        };
                   setHasVotedToFalse();
                   resetTeam();
-                  chooseNextTeamElector();
                 }
               })
             : Text("Waiting for others to vote...")

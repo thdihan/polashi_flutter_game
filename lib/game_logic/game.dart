@@ -137,6 +137,8 @@ class Game {
       int index = gameState.playerList
           .indexWhere((player) => player.email == teamElector);
       int length = gameState.playerList.length;
+      gameState =
+          gameState.copyWith(teamSelector: players[(index + 1) % length].email);
       return players[(index + 1) % length].email;
     }
   }
