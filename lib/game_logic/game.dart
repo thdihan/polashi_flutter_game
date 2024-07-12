@@ -67,7 +67,7 @@ class Game {
       } else if (playerCount == 10) {
         assignedCards = [...greenCards.take(5), ...redCards.take(3)];
       }
-    } else {
+    } else if (playerCount > 2) {
       // Ensure no of green cards >= no of red cards
       assignedCards = [
         ...redCards.take(playerCount ~/ 2),
