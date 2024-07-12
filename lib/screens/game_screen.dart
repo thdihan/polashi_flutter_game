@@ -11,6 +11,7 @@ import '../database/database_service.dart';
 import '../game_logic/game.dart';
 import '../game_logic/player.dart';
 import '../providers/game_notifier.dart';
+import 'components/current_round_winner.dart';
 import 'components/show_specific_player_list.dart';
 import 'components/team_selection.dart';
 
@@ -35,7 +36,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   late int teamVote = 0;
   late int greenCount = 0;
   late int redCount = 0;
-  late List<String> currentRoundWinner = [];
   late int currentRound = 0;
   late Future<Player> player;
   late bool hasVoted = false;
@@ -268,8 +268,28 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
         });
       case 6:
+        return currentRoundWinner(gameState, () {
+          ref.read(gameNotifierProvider.notifier).setLocalCurrentPhase(3);
+        }, () {
+          ref.read(gameNotifierProvider.notifier).setLocalCurrentPhase(3);
+          ref.read(gameNotifierProvider.notifier).setCurrentPhase(3);
+        }, () {
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+        }, () {
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setCurrentPhase(gameState.currentPhase + 1);
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+        }, () {
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setCurrentLevel(gameState.currentLevel + 1);
+        });
       // if (greenCount > redCount) {
-      //   currentRoundWinner.add('green');
       // } else {
       //   currentRoundWinner.add('red');
       // }
@@ -310,22 +330,22 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       //         child: Text("Continue"),
       //       ),
       //     ]));
-      case 7:
-        int greenCount =
-            currentRoundWinner.where((winner) => winner == 'green').length;
-        int redCount =
-            currentRoundWinner.where((winner) => winner == 'red').length;
-        Color color = greenCount > redCount ? Colors.green : Colors.red;
+      // case 7:
+      //   int greenCount =
+      //       currentRoundWinner.where((winner) => winner == 'green').length;
+      //   int redCount =
+      //       currentRoundWinner.where((winner) => winner == 'red').length;
+      //   Color color = greenCount > redCount ? Colors.green : Colors.red;
 
-        return Container(
-          alignment: Alignment.center,
-          height: 200, // Adjust the height as per your UI needs
-          color: color,
-          child: Text(
-            greenCount > redCount ? 'Green Wins!' : 'Red Wins!',
-            style: TextStyle(color: Colors.white, fontSize: 24),
-          ),
-        );
+      //   return Container(
+      //     alignment: Alignment.center,
+      //     height: 200, // Adjust the height as per your UI needs
+      //     color: color,
+      //     child: Text(
+      //       greenCount > redCount ? 'Green Wins!' : 'Red Wins!',
+      //       style: TextStyle(color: Colors.white, fontSize: 24),
+      //     ),
+      //   );
       default:
         return Container();
     }

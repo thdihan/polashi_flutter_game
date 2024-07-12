@@ -18,6 +18,8 @@ class GameState {
   final int negativeVotes;
   final int greenVotes;
   final int redVotes;
+  final String redWinnerCount;
+  final String greenWinnerCount;
 
   GameState(
       {required this.gameId,
@@ -31,7 +33,9 @@ class GameState {
       required this.positiveVotes,
       required this.negativeVotes,
       required this.greenVotes,
-      required this.redVotes});
+      required this.redVotes,
+      required this.greenWinnerCount,
+      required this.redWinnerCount});
 
   GameState copyWith(
       {String? gameId,
@@ -45,7 +49,9 @@ class GameState {
       int? positiveVotes,
       int? negativeVotes,
       int? greenVotes,
-      int? redVotes}) {
+      int? redVotes,
+      String? greenWinnerCount,
+      String? redWinnerCount}) {
     return GameState(
       gameId: gameId ?? this.gameId,
       currentPhase: currentPhase ?? this.currentPhase,
@@ -59,6 +65,8 @@ class GameState {
       negativeVotes: negativeVotes ?? this.negativeVotes,
       greenVotes: greenVotes ?? this.greenVotes,
       redVotes: redVotes ?? this.redVotes,
+      greenWinnerCount: greenWinnerCount ?? this.greenWinnerCount,
+      redWinnerCount: redWinnerCount ?? this.redWinnerCount,
     );
   }
 }
@@ -81,7 +89,9 @@ class GameNotifier extends Notifier<GameState> {
         positiveVotes: 0,
         negativeVotes: 0,
         greenVotes: 0,
-        redVotes: 0);
+        redVotes: 0,
+        greenWinnerCount: '',
+        redWinnerCount: '');
   }
 
   int listenToVotesChanges(String gameId, int currentLevel) {
@@ -186,6 +196,31 @@ class GameNotifier extends Notifier<GameState> {
     return 1;
   }
 
+  Future<int> setCurrentRoundWinner(String gameId, String winner) async {
+    if (winner == '') {
+      state = state.copyWith(greenWinnerCount: '', redWinnerCount: '');
+      await _databaseRef
+          .child('games/${state.gameId}/greenWinnerCount')
+          .set('');
+      await _databaseRef.child('games/${state.gameId}/redWinnerCount').set('');
+    } else {
+      if (winner == 'g') {
+        String newValueGreen = '${state.greenWinnerCount}${state.currentLevel}';
+        state = state.copyWith(greenWinnerCount: newValueGreen);
+        await _databaseRef
+            .child('games/${state.gameId}/greenWinnerCount')
+            .set(newValueGreen);
+      } else {
+        String newValueRed = '${state.redWinnerCount}${state.currentLevel}';
+        state = state.copyWith(redWinnerCount: newValueRed);
+        await _databaseRef
+            .child('games/${state.gameId}/redWinnerCount')
+            .set(newValueRed);
+      }
+    }
+    return 1;
+  }
+
   void listenToGameChanges(String gameId) {
     _databaseRef.child('games/$gameId').onValue.listen((event) {
       final data = event.snapshot.value as Map<dynamic, dynamic>;
@@ -195,14 +230,17 @@ class GameNotifier extends Notifier<GameState> {
           .map((playerData) =>
               Player.fromJson(playerData as Map<dynamic, dynamic>))
           .toList();
-
+      final greenWinnerCount = data['greenWinnerCount'] as String;
+      final redWinnerCount = data['redWinnerCount'] as String;
       state = state.copyWith(
-        gameId: gameId,
-        currentPhase: currentPhase,
-        currentLevel: currentLevel,
-        playerList: playerList,
-        // teamSelector: teamSelector,
-      );
+          gameId: gameId,
+          currentPhase: currentPhase,
+          currentLevel: currentLevel,
+          playerList: playerList,
+          greenWinnerCount: greenWinnerCount,
+          redWinnerCount: redWinnerCount
+          // teamSelector: teamSelector,
+          );
     });
   }
 

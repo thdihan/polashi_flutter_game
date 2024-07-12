@@ -88,6 +88,9 @@ class HomeScreen extends ConsumerWidget {
                   ref
                       .read(gameNotifierProvider.notifier)
                       .setPlayerList(playerList);
+                  ref
+                      .read(gameNotifierProvider.notifier)
+                      .setCurrentRoundWinner(gameId, '');
 
                   goToGameScreen(context, "admin");
                 },
