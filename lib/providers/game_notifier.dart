@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -64,6 +65,7 @@ class GameState {
 
 class GameNotifier extends Notifier<GameState> {
   final DatabaseReference _databaseRef = FirebaseDatabase.instance.ref();
+  final fireBase = FirebaseDatabase.instance;
 
   @override
   GameState build() {
@@ -128,17 +130,20 @@ class GameNotifier extends Notifier<GameState> {
     setNegativeVotes(newVotes);
   }
 
-  void addToGreenVotes() {
-    final newVotes = state.greenVotes + 1;
-    print("greenVotes: ${state.greenVotes}, newVotes: ${newVotes}");
-    state = state.copyWith(greenVotes: newVotes);
-    setGreenVotes(newVotes);
+  Future<int> addToGreenVotes() async {
+    state = state.copyWith(greenVotes: state.greenVotes + 1);
+    await _databaseRef
+        .child('games/${state.gameId}/levels/${state.currentLevel}/greenVotes')
+        .set(ServerValue.increment(1));
+    return 1;
   }
 
-  void addToRedVotes() {
-    final newVotes = state.redVotes + 1;
-    state = state.copyWith(redVotes: newVotes);
-    setRedVotes(newVotes);
+  Future<int> addToRedVotes() async {
+    state = state.copyWith(redVotes: state.redVotes + 1);
+    await _databaseRef
+        .child('games/${state.gameId}/levels/${state.currentLevel}/redVotes')
+        .set(ServerValue.increment(1));
+    return 1;
   }
 
   Future<int> setPositiveVotes(int votes) async {
@@ -163,7 +168,7 @@ class GameNotifier extends Notifier<GameState> {
     state = state.copyWith(greenVotes: votes);
     await _databaseRef
         .child('games/${state.gameId}/levels/${state.currentLevel}/greenVotes')
-        .set(state.greenVotes);
+        .set(ServerValue.increment(1));
     return 1;
   }
 
@@ -171,7 +176,7 @@ class GameNotifier extends Notifier<GameState> {
     state = state.copyWith(redVotes: votes);
     await _databaseRef
         .child('games/${state.gameId}/levels/${state.currentLevel}/redVotes')
-        .set(state.redVotes);
+        .set(votes);
     return 1;
   }
 
