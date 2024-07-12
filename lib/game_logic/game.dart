@@ -46,7 +46,7 @@ class Game {
         .where((card) => card.team == 'red' && card.name != 'Mir Zafar')
         .toList();
     List<PlayerCard> assignedCards = cards
-        .where((card) => card.name == 'Mir Madan' || card.name == 'Mir Madan')
+        .where((card) => card.name == 'Mir Madan' || card.name == 'Mir Zafar')
         .toList();
 
     redCards.shuffle(Random());
