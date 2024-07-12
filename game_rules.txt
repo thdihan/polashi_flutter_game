@@ -1,0 +1,117 @@
+///////////////////////////   General rules   ///////////////////////////////
+
+5 - 10 players 
+
+There are 2 groups  Nabab and  East India Company (EIC)
+
+There are 14 character cards. 4 of them are special.
+
+The green cards refer to the Nabab team and red cards to the EIC team.
+
+Each player will belong to a group
+
+Game has 5 rounds.You need to win any 3 of them.
+
+Depending on no of players, card distribution differs 
+
+Look at the tablee below to understand better.
+
+
+N.B: The Mir Madan Card for Nabab team and Mir Jafor card for EIC team is mandatory.If no players 
+
+from each group possesses these cards respectively, then the cards will be redistributed.
+
+Each player will also have two voting tokens. Green for acceptance , and Red for rejection.They will be used 
+
+in team selection and latter phases
+
+Each player also has two cards. The Faithful card and Betrayer card.They will be needed for deciding winner 
+
+One random player is chosen among all and given a Senapati Token
+
+Now All EIC players will know one another. 
+
+Mir Madan from the Nawab team will also know all EIC players.
+
+But the rest of the Nabab team will not know one another.
+
+///////////////////////////////////////////////////
+
+Team Selection 
+
+///////////////////////////////////////////
+
+At the beginning of each round, 
+
+the Senapati will form a team by distributing a team token to the members he wants.
+
+(Number of team members will vary per round)
+
+Look at table below for understanding.
+
+
+Everyone will see the team he wants to form .
+
+Everyone then will place their vote for the team with the two voting tokens-
+
+If one approves the team the Sernapati wants, he must show the green vote
+
+otherwise, if he does not approve the team, he must show the red vote.
+
+If green votes > red votes, then team formed.
+
+Otherwise, the player to the left of the Senapati  will be  selected as new Senapapti and the process starts all over again
+
+
+However if this goes on for 5 times and no team is formed (due to red vote majority), EIC team wins then and there .
+
+
+/////////////////////////// oddhay porbo ////////////////////
+
+After the team formed, each member of the Senapati's team will have to play one of the Faithful or Betrayal cards
+
+N.B:
+
+If the team member has a green card (he belongs to Nawab's group) he must play the Faithful card.
+
+However if the team member has a red card (he is a EIC team member), he can play either one of he cards.
+
+
+
+After the cards are played, the senapati shuffles and reveals the cards.
+
+If all cards  Faithful, Nawab ( green ) team wins.
+
+Otherwise if one of the cards is a Betrayal  EIC ( red ) team wins.
+
+So one round completed.The winner goes up 1-0.Then again the cycle continues from the Senapati selection and tram formation phase.
+
+
+Special note : 
+For 7+ players, there must be at least 2 Betrayal cards in the revealing for the EIC team to win.
+
+
+Winning :
+
+If at any stage of the game, the EIC team has 3 round wins, they win the game.
+
+Otherwise if the Nawab team has 3 wins, then EIC team has one chance left to win.
+
+Mir Jafor must  identify Mir Madan from Nawab team.
+
+If Mir Jafor correctly identifies Mir Madan EIC team wins .
+
+Otherwise Nawab team wins.
+
+/////////////////////////////////// THE END ////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
