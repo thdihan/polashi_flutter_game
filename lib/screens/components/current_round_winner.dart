@@ -54,7 +54,8 @@ Container currentRoundWinner(
                     greenWinnerCount: gameState.greenWinnerCount,
                     redWinnerCount: gameState.redWinnerCount);
                 resetTeam();
-                chooseNextTeamElector();
+                gameState =
+                    gameState.copyWith(teamSelector: gameState.teamSelector);
               })
       ],
     ),

@@ -323,8 +323,6 @@ class GameNotifier extends Notifier<GameState> {
     await setGreenVotes(0);
     await setRedVotes(0);
     await setIsDeductionCorrect('');
-    await setTeamSelector('');
-    listenToSelectorChanges(state.gameId, state.currentLevel);
     print("Phase count set to $currentLevel");
   }
 
@@ -350,6 +348,7 @@ class GameNotifier extends Notifier<GameState> {
         .child(
             'games/${state.gameId}/levels/${state.currentLevel}/teams/selector/')
         .set(teamSelector);
+    listenToSelectorChanges(state.gameId, state.currentLevel);
     return 1;
   }
 
