@@ -11,7 +11,8 @@ Container teamVoting(
     decreaseLocalPhase,
     decreasePhase,
     setHasVotedToFalse,
-    resetTeam) {
+    resetTeam,
+    chooseNextTeamElector) {
   return Container(
     alignment: Alignment.center,
     height: 700, // Adjust this height based on your needs

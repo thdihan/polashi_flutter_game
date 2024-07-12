@@ -163,9 +163,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
-          ref
-              .read(gameNotifierProvider.notifier)
-              .setTeamSelector(game.chooseTeamElector(gameState.playerList));
+          ref.read(gameNotifierProvider.notifier).setTeamSelector(
+              game.chooseTeamElector(gameState.playerList, '', gameState));
         });
       case 3:
         return teamSelectionPage(isPlayerSelected, togglePlayerSelection,
@@ -238,6 +237,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             () {
               ref.read(gameNotifierProvider.notifier).resetTeam();
               selectedPlayers.clear();
+            },
+            () {
+              ref.read(gameNotifierProvider.notifier).setTeamSelector(
+                  game.chooseTeamElector(
+                      gameState.playerList, gameState.teamSelector, gameState));
             });
       case 5:
         ref.read(gameNotifierProvider.notifier).listenToRedGreenVoteChanges(
@@ -307,6 +311,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 .read(gameNotifierProvider.notifier)
                 .setCurrentRoundWinner(gameState.gameId, 'r');
           }
+        }, () {
+          ref.read(gameNotifierProvider.notifier).setTeamSelector(
+              game.chooseTeamElector(
+                  gameState.playerList, gameState.teamSelector, gameState));
         });
       // if (greenCount > redCount) {
       // } else {

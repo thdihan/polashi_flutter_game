@@ -126,12 +126,19 @@ class Game {
     return cards[Random().nextInt(cards.length)];
   }
 
-  String chooseTeamElector(List<Player> players) {
+  String chooseTeamElector(
+      List<Player> players, String? teamElector, gameState) {
     if (players.isEmpty) {
       throw ArgumentError('Player list cannot be empty');
     }
-
-    return players[Random().nextInt(players.length)].email;
+    if (teamElector == '') {
+      return players[Random().nextInt(players.length)].email;
+    } else {
+      int index = gameState.playerList
+          .firstWhere((player) => player.email == teamElector);
+      int length = gameState.playerList.length;
+      return players[(index + 1) % length].email;
+    }
   }
 
   List<String> getPlayerNames() {

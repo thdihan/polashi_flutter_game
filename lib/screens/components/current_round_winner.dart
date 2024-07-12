@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:polashi_flutter_game/screens/components/continue_button.dart';
 
-Container currentRoundWinner(gameState, decreaseLocalPhase, decreasePhase,
-    changeLocalPhase, changePhase, changeLevel, resetTeam, updateWinners) {
+Container currentRoundWinner(
+    gameState,
+    decreaseLocalPhase,
+    decreasePhase,
+    changeLocalPhase,
+    changePhase,
+    changeLevel,
+    resetTeam,
+    updateWinners,
+    chooseNextTeamElector) {
   return Container(
     alignment: Alignment.center,
     height: 200,
@@ -32,6 +40,7 @@ Container currentRoundWinner(gameState, decreaseLocalPhase, decreasePhase,
                 }
                 updateWinners();
                 resetTeam();
+                chooseNextTeamElector();
               })
             : continueButton(gameState.currentPhase, () {
                 if (gameState.currentLevel < 4) {
@@ -42,6 +51,7 @@ Container currentRoundWinner(gameState, decreaseLocalPhase, decreasePhase,
                 }
                 updateWinners();
                 resetTeam();
+                chooseNextTeamElector();
               })
       ],
     ),
