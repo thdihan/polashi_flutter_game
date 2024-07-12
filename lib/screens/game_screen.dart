@@ -240,8 +240,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               selectedPlayers.clear();
             });
       case 5:
-        print(selectedPlayers[0].toJson());
-        print(gameState.currentPlayer?.toJson());
         bool isSelected = false;
         List<Player> currentSelectedPlayers = gameState.team
             .where((player) => player.email == gameState.currentPlayer?.email)
