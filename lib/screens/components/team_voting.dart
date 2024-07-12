@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:polashi_flutter_game/screens/components/continue_button.dart';
 
 Container teamVoting(
@@ -19,12 +20,46 @@ Container teamVoting(
     height: 700, // Adjust this height based on your needs
     child: Column(
       children: [
+        const Gap(10),
+        const Text(
+          "Selected team",
+          style: TextStyle(
+            fontSize: 32,
+            fontWeight: FontWeight.bold,
+            color: Colors.green,
+            fontFamily:
+                'Stylish', // Use a historical or mythological style font
+            shadows: [
+              Shadow(
+                color: Colors.black54,
+                offset: Offset(2, 2),
+                blurRadius: 4,
+              ),
+            ],
+          ),
+        ),
         Flexible(
           child: ListView.builder(
             itemCount: gameState.team.length,
             itemBuilder: (context, index) {
               return ListTile(
-                title: Text(gameState.team[index].name),
+                title: Text(
+                  gameState.team[index].name,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    fontFamily:
+                        'Stylish', // Use a historical or mythological style font
+                    shadows: [
+                      Shadow(
+                        color: Colors.black54,
+                        offset: Offset(2, 2),
+                        blurRadius: 4,
+                      ),
+                    ],
+                  ),
+                ),
               );
             },
           ),

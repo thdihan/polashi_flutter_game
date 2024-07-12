@@ -17,11 +17,34 @@ Container showPlayerList(final gameState, changeStateValue, changeLocalPhase) {
                   title: Text(
                     "${gameState.playerList[index].name}",
                     style: gameState.playerList[index].role == 'admin'
-                        ? TextStyle(
+                        ? const TextStyle(
+                            fontSize: 24,
                             fontWeight: FontWeight.bold,
-                            color: Colors.red,
+                            color: Colors.green,
+                            fontFamily:
+                                'Stylish', // Use a historical or mythological style font
+                            shadows: [
+                              Shadow(
+                                color: Colors.black54,
+                                offset: Offset(2, 2),
+                                blurRadius: 4,
+                              ),
+                            ],
                           )
-                        : TextStyle(),
+                        : const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                            fontFamily:
+                                'Stylish', // Use a historical or mythological style font
+                            shadows: [
+                              Shadow(
+                                color: Colors.black54,
+                                offset: Offset(2, 2),
+                                blurRadius: 4,
+                              ),
+                            ],
+                          ),
                   ),
                 );
               },
@@ -32,10 +55,21 @@ Container showPlayerList(final gameState, changeStateValue, changeLocalPhase) {
               : gameState.currentPhase > gameState.localCurrentPhase
                   ? continueButton(gameState.currentPhase, changeLocalPhase)
                   : Container(
-                      child: Text(
+                      child: const Text(
                         "Waiting for admin to continue",
                         style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
                           color: Colors.red,
+                          fontFamily:
+                              'Stylish', // Use a historical or mythological style font
+                          shadows: [
+                            Shadow(
+                              color: Colors.black54,
+                              offset: Offset(2, 2),
+                              blurRadius: 4,
+                            ),
+                          ],
                         ),
                       ),
                     )

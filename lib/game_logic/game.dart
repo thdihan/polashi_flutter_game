@@ -94,29 +94,34 @@ class Game {
         break;
       case 'Mir Zafar':
         specificPlayers = players
-            .where((player) => player.card?.name == 'Mir Madan')
+            .where((player) =>
+                player.card?.name == 'Ghosheti Begum' ||
+                player.card?.name == 'Ray Durlov')
             .toList();
         break;
       case 'Ghosheti Begum':
-        specificPlayers =
-            players.where((player) => player.card?.name == 'Mohonlal').toList();
+        specificPlayers = players
+            .where((player) =>
+                player.card?.name == 'Mir Zafar' ||
+                player.card?.name == 'Ray Durlov')
+            .toList();
         break;
       case 'Ray Durlov':
         specificPlayers = players
-            .where((player) => player.card?.name == 'Mir Madan')
-            .toList();
-        break;
-      case 'Umichad':
-        specificPlayers = players
-            .where((player) => player.card?.name == 'Mir Madan')
+            .where((player) =>
+                player.card?.name == 'Mir Zafar' ||
+                player.card?.name == 'Ghosheti Begum')
             .toList();
         break;
       case 'Mir Madan':
-        specificPlayers =
-            players.where((player) => player.card?.name != 'Umichad').toList();
+        specificPlayers = players
+            .where((player) =>
+                player.card?.name == 'Mir Zafar' ||
+                player.card?.name == 'Ghosheti Begum')
+            .toList();
         break;
       default:
-        specificPlayers = players;
+        specificPlayers = [];
     }
 
     return specificPlayers;
@@ -145,5 +150,25 @@ class Game {
 
   List<String> getPlayerNames() {
     return cards.map((e) => e.name).toList();
+  }
+
+  int getTeamMembers(int numberOfPlayers, int currentLevel) {
+    final List<List<int>> teamMembersTable = [
+      [2, 2, 2, 3, 3, 3], // 1st Quest
+      [3, 3, 3, 4, 4, 4], // 2nd Quest
+      [2, 4, 3, 4, 4, 4], // 3rd Quest
+      [3, 3, 4, 5, 5, 5], // 4th Quest
+      [3, 4, 4, 5, 5, 5], // 5th Quest
+    ];
+    // Validate input
+    if (numberOfPlayers < 5) {
+      return numberOfPlayers;
+    }
+
+    int playerIndex =
+        numberOfPlayers - 5; // Convert number of players to index (0-5)
+    int levelIndex = currentLevel - 1; // Convert current level to index (0-4)
+
+    return teamMembersTable[levelIndex][playerIndex];
   }
 }

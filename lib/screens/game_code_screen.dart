@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gap/gap.dart';
 import 'package:polashi_flutter_game/screens/game_screen.dart';
 import 'package:polashi_flutter_game/widgets/button.dart';
 
@@ -16,48 +17,85 @@ class GameCodeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = AuthService();
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Enter Game ID'),
-      ),
-      body: Padding(
-        padding: EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextField(
-              controller: _gameIdController,
-              decoration: InputDecoration(
-                labelText: 'Game ID',
+      body: Container(
+        height: MediaQuery.of(context).size.height,
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/bg.jpg'), // Adjust the path to your image
+            fit: BoxFit.cover,
+          ),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text(
+                'Enter Game Id',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontFamily:
+                      'Stylish', // Use a historical or mythological style font
+                  shadows: [
+                    Shadow(
+                      color: Colors.black54,
+                      offset: Offset(2, 2),
+                      blurRadius: 4,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            SizedBox(height: 16.0),
-            CustomButton(
-                label: "Enter Game",
-                onPressed: () {
-                  ref
-                      .read(gameNotifierProvider.notifier)
-                      .setGameId(_gameIdController.text);
+              TextField(
+                controller: _gameIdController,
+                decoration: const InputDecoration(
+                  labelText: 'Game ID',
+                  labelStyle: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    fontFamily:
+                        'Stylish', // Use a historical or mythological style font
+                    shadows: [
+                      Shadow(
+                        color: Colors.black54,
+                        offset: Offset(2, 2),
+                        blurRadius: 4,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Gap(16),
+              CustomButton(
+                  label: "Enter Game",
+                  onPressed: () {
+                    ref
+                        .read(gameNotifierProvider.notifier)
+                        .setGameId(_gameIdController.text);
 
-                  final playerList = [
-                    Player(
-                        auth.currentUser?.displayName ?? "",
-                        auth.currentUser?.displayName ?? "",
-                        auth.currentUser?.email ?? "",
-                        0,
-                        'player',
-                        null)
-                  ];
+                    final playerList = [
+                      Player(
+                          auth.currentUser?.displayName ?? "",
+                          auth.currentUser?.displayName ?? "",
+                          auth.currentUser?.email ?? "",
+                          0,
+                          'player',
+                          null)
+                    ];
 
-                  ref
-                      .read(gameNotifierProvider.notifier)
-                      .setPlayerList(playerList);
-                  ref
-                      .read(gameNotifierProvider.notifier)
-                      .setLocalCurrentPhase(0);
+                    ref
+                        .read(gameNotifierProvider.notifier)
+                        .setPlayerList(playerList);
+                    ref
+                        .read(gameNotifierProvider.notifier)
+                        .setLocalCurrentPhase(0);
 
-                  goToGameScreen(context, "player");
-                })
-          ],
+                    goToGameScreen(context, "player");
+                  })
+            ],
+          ),
         ),
       ),
     );

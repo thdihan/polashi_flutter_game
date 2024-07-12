@@ -10,13 +10,46 @@ Container showSpecificPlayerList(
       width: 200,
       child: Column(
         children: [
-          Text('Specific Players'),
+          const Text(
+            'Others:',
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              fontFamily:
+                  'Stylish', // Use a historical or mythological style font
+              shadows: [
+                Shadow(
+                  color: Colors.black54,
+                  offset: Offset(2, 2),
+                  blurRadius: 4,
+                ),
+              ],
+            ),
+          ),
           ListView.builder(
             shrinkWrap: true,
             itemCount: players.length,
             itemBuilder: (context, index) {
-              return Text(
-                  "${players[index].name} - ${players[index].card?.name}");
+              return Center(
+                child: Text(
+                  "${players[index].card?.name}",
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    fontFamily:
+                        'Stylish', // Use a historical or mythological style font
+                    shadows: [
+                      Shadow(
+                        color: Colors.black54,
+                        offset: Offset(2, 2),
+                        blurRadius: 4,
+                      ),
+                    ],
+                  ),
+                ),
+              );
             },
           ),
           gameState.currentPlayer.role == 'admin'
@@ -24,7 +57,23 @@ Container showSpecificPlayerList(
               : gameState.currentPlayer.role == 'player' &&
                       gameState.currentPhase > gameState.localCurrentPhase
                   ? continueButton(gameState.currentPhase, changeLocalPhase)
-                  : Text("Waiting for admin..."),
+                  : const Text(
+                      "Waiting for admin...",
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.red,
+                        fontFamily:
+                            'Stylish', // Use a historical or mythological style font
+                        shadows: [
+                          Shadow(
+                            color: Colors.black54,
+                            offset: Offset(2, 2),
+                            blurRadius: 4,
+                          ),
+                        ],
+                      ),
+                    ),
         ],
       ));
 }

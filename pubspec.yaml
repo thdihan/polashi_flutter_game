@@ -4,37 +4,38 @@ publish_to: "none"
 version: 0.1.0
 
 environment:
-    sdk: ">=3.4.1 <4.0.0"
+  sdk: ">=3.4.1 <4.0.0"
 
 dependencies:
-    flutter:
-        sdk: flutter
+  flutter:
+    sdk: flutter
 
-    firebase_core: ^3.1.1
-    firebase_auth: ^5.1.1
-    firebase_storage: ^12.1.0
-    cloud_firestore: ^5.0.2
-    firebase_database: ^11.0.2
-    image_picker: ^1.1.2
-    flutter_riverpod: ^2.5.1
-    riverpod_annotation: ^2.3.5
+  firebase_core: ^3.1.1
+  firebase_auth: ^5.1.1
+  firebase_storage: ^12.1.0
+  cloud_firestore: ^5.0.2
+  firebase_database: ^11.0.2
+  image_picker: ^1.1.2
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+  gap: ^3.0.1
 
 dev_dependencies:
-    flutter_test:
-        sdk: flutter
-    flutter_lints: ^3.0.0
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
 
 flutter:
-    uses-material-design: true
-    fonts:
-        - family: Papyrus
-          fonts:
-              - asset: assets/Papyrus.ttf
-        - family: Stylish
-          fonts:
-              - asset: assets/Stylish-Regular.ttf
-        - family: MedievalSharp
-          fonts:
-              - asset: assets/MedievalSharp-Regular.ttf
-    assets:
-        - assets/bg.jpg
+  uses-material-design: true
+  fonts:
+    - family: Papyrus
+      fonts:
+        - asset: assets/Papyrus.ttf
+    - family: Stylish
+      fonts:
+        - asset: assets/Stylish-Regular.ttf
+    - family: MedievalSharp
+      fonts:
+        - asset: assets/MedievalSharp-Regular.ttf
+  assets:
+    - assets/bg.jpg

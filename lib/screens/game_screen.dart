@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gap/gap.dart';
 import 'package:polashi_flutter_game/game_logic/player_card.dart';
 import 'package:polashi_flutter_game/screens/components/player_list.dart';
 import 'package:polashi_flutter_game/screens/components/round_end_vote.dart';
@@ -41,6 +42,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   late Future<Player> player;
   late bool hasVoted = false;
   late bool hasVotedRedGreen = false;
+
   @override
   void initState() {
     super.initState();
@@ -84,12 +86,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   //               .currentElector; // Only elector can select before confirmation
   // }
 
-  void togglePlayerSelection(Player player) {
+  void togglePlayerSelection(Player player, int limit) {
     setState(() {
       if (selectedPlayers.contains(player)) {
         selectedPlayers.remove(player);
       } else {
-        if (selectedPlayers.length < 3) {
+        if (selectedPlayers.length < limit) {
           // Adjust logic based on player count
           selectedPlayers.add(player);
         }
@@ -102,22 +104,80 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final gameState = ref.watch(gameNotifierProvider);
     String gameId = gameState.gameId;
     return Scaffold(
-        appBar: AppBar(
-          title: Text('Game Screen - ${gameState.localCurrentPhase}'),
-        ),
         body: SingleChildScrollView(
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // CardScreen(card: card),
-                Text('Game ID: ${gameId}'),
-
-                nextPhase(context, gameState),
-              ],
-            ),
+      child: Container(
+        height: MediaQuery.of(context).size.height,
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/bg.jpg'), // Adjust the path to your image
+            fit: BoxFit.cover,
           ),
-        ));
+        ),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // CardScreen(card: card),
+              Text(
+                'Current Level: ${gameState.currentLevel + 1}',
+                style: const TextStyle(
+                  fontSize: 40,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontFamily:
+                      'Stylish', // Use a historical or mythological style font
+                  shadows: [
+                    Shadow(
+                      color: Colors.black54,
+                      offset: Offset(2, 2),
+                      blurRadius: 4,
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                'Game ID: ${gameId}',
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontFamily:
+                      'Stylish', // Use a historical or mythological style font
+                  shadows: [
+                    Shadow(
+                      color: Colors.black54,
+                      offset: Offset(2, 2),
+                      blurRadius: 4,
+                    ),
+                  ],
+                ),
+              ),
+              gameState.currentPhase > 0
+                  ? Text(
+                      'Your Card: ${gameState.currentPlayer?.card?.name}',
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        fontFamily:
+                            'Stylish', // Use a historical or mythological style font
+                        shadows: [
+                          Shadow(
+                            color: Colors.black54,
+                            offset: Offset(2, 2),
+                            blurRadius: 4,
+                          ),
+                        ],
+                      ),
+                    )
+                  : Gap(10),
+
+              nextPhase(context, gameState),
+            ],
+          ),
+        ),
+      ),
+    ));
   }
 
   Container nextPhase(BuildContext context, GameState gameState) {
@@ -186,7 +246,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           ref
               .read(gameNotifierProvider.notifier)
               .listenToTeamChanges(gameState.gameId, gameState.currentLevel);
-        });
+        },
+            game.getNoOfTeamMembers(
+                gameState.playerList.length, gameState.currentLevel));
       case 4:
         ref
             .read(gameNotifierProvider.notifier)
