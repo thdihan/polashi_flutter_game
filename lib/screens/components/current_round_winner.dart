@@ -32,9 +32,10 @@ Container currentRoundWinner(
         SizedBox(height: 20),
         gameState.currentPlayer.role == 'admin'
             ? continueButton(gameState.currentPhase, () {
+                var tempCurrentLevel = gameState.currentLevel + 1;
                 changeLevel();
                 print("/////////////////////$gameState.currentLevel");
-                if (gameState.currentLevel < 5) {
+                if (tempCurrentLevel < 5) {
                   decreasePhase();
                 } else {
                   changePhase();
