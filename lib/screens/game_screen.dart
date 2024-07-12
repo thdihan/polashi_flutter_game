@@ -5,6 +5,7 @@ import 'package:polashi_flutter_game/screens/components/player_list.dart';
 import 'package:polashi_flutter_game/screens/components/round_end_vote.dart';
 import 'package:polashi_flutter_game/screens/components/show_card.dart';
 import 'package:polashi_flutter_game/screens/components/team_voting.dart';
+import 'package:polashi_flutter_game/screens/components/winner_board.dart';
 
 import '../auth/auth_service.dart';
 import '../database/database_service.dart';
@@ -361,22 +362,23 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       //         child: Text("Continue"),
       //       ),
       //     ]));
-      // case 7:
-      //   int greenCount =
-      //       currentRoundWinner.where((winner) => winner == 'green').length;
-      //   int redCount =
-      //       currentRoundWinner.where((winner) => winner == 'red').length;
-      //   Color color = greenCount > redCount ? Colors.green : Colors.red;
+      case 7:
+        return winnerBoard(gameState);
+      // int greenCount =
+      //     currentRoundWinner.where((winner) => winner == 'green').length;
+      // int redCount =
+      //     currentRoundWinner.where((winner) => winner == 'red').length;
+      // Color color = greenCount > redCount ? Colors.green : Colors.red;
 
-      //   return Container(
-      //     alignment: Alignment.center,
-      //     height: 200, // Adjust the height as per your UI needs
-      //     color: color,
-      //     child: Text(
-      //       greenCount > redCount ? 'Green Wins!' : 'Red Wins!',
-      //       style: TextStyle(color: Colors.white, fontSize: 24),
-      //     ),
-      //   );
+      // return Container(
+      //   alignment: Alignment.center,
+      //   height: 200, // Adjust the height as per your UI needs
+      //   color: color,
+      //   child: Text(
+      //     greenCount > redCount ? 'Green Wins!' : 'Red Wins!',
+      //     style: TextStyle(color: Colors.white, fontSize: 24),
+      //   ),
+      // );
       default:
         return Container();
     }
