@@ -44,7 +44,7 @@ Container currentRoundWinner(
                 chooseNextTeamElector();
               })
             : continueButton(gameState.currentPhase, () {
-                if (gameState.currentLevel < 4) {
+                if (gameState.currentLevel < 5) {
                   decreaseLocalPhase();
                 } else {
                   changeLocalPhase();
