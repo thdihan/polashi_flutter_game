@@ -267,6 +267,7 @@ class GameNotifier extends Notifier<GameState> {
         .onValue
         .listen((event) {
       final data = event.snapshot.value as String;
+      print("Listen to new selector $data");
       state = state.copyWith(teamSelector: data);
     });
   }
