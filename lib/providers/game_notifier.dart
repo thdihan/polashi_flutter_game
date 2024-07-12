@@ -206,14 +206,15 @@ class GameNotifier extends Notifier<GameState> {
       await _databaseRef.child('games/${state.gameId}/redWinnerCount').set('');
     } else {
       if (winner == 'g') {
-        String newValueGreen = '${state.greenWinnerCount}${state.currentLevel}';
+        String newValueGreen =
+            '${state.greenWinnerCount}${state.currentLevel - 1}';
         print("/////${newValueGreen}");
         state = state.copyWith(greenWinnerCount: newValueGreen);
         await _databaseRef
             .child('games/${state.gameId}/greenWinnerCount')
             .set(newValueGreen);
       } else {
-        String newValueRed = '${state.redWinnerCount}${state.currentLevel}';
+        String newValueRed = '${state.redWinnerCount}${state.currentLevel - 1}';
         state = state.copyWith(redWinnerCount: newValueRed);
         await _databaseRef
             .child('games/${state.gameId}/redWinnerCount')

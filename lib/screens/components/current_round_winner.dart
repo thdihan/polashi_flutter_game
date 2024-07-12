@@ -1,15 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:polashi_flutter_game/screens/components/continue_button.dart';
 
-Container currentRoundWinner(
-    gameState,
-    decreaseLocalPhase,
-    decreasePhase,
-    changeLocalPhase,
-    changePhase,
-    changeLevel,
-    resetTeam,
-    chekCurrentRoundWinner) {
+Container currentRoundWinner(gameState, decreaseLocalPhase, decreasePhase,
+    changeLocalPhase, changePhase, changeLevel, resetTeam, updateWinners) {
   return Container(
     alignment: Alignment.center,
     height: 200,
@@ -24,12 +17,10 @@ Container currentRoundWinner(
           'Red Votes: ${gameState.redVotes}',
           style: TextStyle(fontSize: 20),
         ),
-        ElevatedButton(
-            onPressed: chekCurrentRoundWinner, child: Text('Check Winner')),
-        // Text(
-        //   chekCurrentRoundWinner(),
-        //   style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-        // ),
+        Text(
+          checkCurrentRoundWinner(gameState),
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        ),
         SizedBox(height: 20),
         gameState.currentPlayer.role == 'admin'
             ? continueButton(gameState.currentPhase, () {
@@ -39,6 +30,7 @@ Container currentRoundWinner(
                 } else {
                   changePhase();
                 }
+                updateWinners();
                 resetTeam();
               })
             : continueButton(gameState.currentPhase, () {
@@ -48,6 +40,7 @@ Container currentRoundWinner(
                 } else {
                   changeLocalPhase();
                 }
+                updateWinners();
                 resetTeam();
               })
       ],
@@ -55,18 +48,10 @@ Container currentRoundWinner(
   );
 }
 
-// String checkCurrentRoundWinner(gameState, refer) {
-//   if (gameState.greenVotes >= gameState.redVotes) {
-//     refer
-//         .read(gameNotifierProvider.notifier)
-//         .setCurrentRoundWinner(gameState.gameId, 'g');
-//     return "Green Wins!";
-//   } else if (gameState.redVotes > gameState.greenVotes) {
-//     refer
-//         .read(gameNotifierProvider.notifier)
-//         .setCurrentRoundWinner(gameState.gameId, 'r');
-//     return "Red Wins!";
-//   } else {
-//     return "It's a Tie!";
-//   }
-// }
+String checkCurrentRoundWinner(gameState) {
+  if (gameState.greenVotes >= gameState.redVotes) {
+    return "Green Wins!";
+  } else {
+    return "Red Wins!";
+  }
+}
