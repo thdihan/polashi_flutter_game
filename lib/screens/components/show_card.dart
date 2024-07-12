@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 
 import 'continue_button.dart';
 
@@ -25,6 +26,7 @@ Container showCard(gameState, changeLocalPhase, changeCurrentPhase) {
         //     ],
         //   ),
         // ),
+        Gap(30),
         gameState.currentPlayer.role == 'admin'
             ? continueButton(gameState.currentPhase, changeCurrentPhase)
             : gameState.currentPlayer.role == 'player' &&

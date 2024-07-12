@@ -19,6 +19,7 @@ class GameState {
   final int redVotes;
   final String redWinnerCount;
   final String greenWinnerCount;
+  final List<Player> selectedTeam;
 
   GameState(
       {required this.gameId,
@@ -34,7 +35,8 @@ class GameState {
       required this.greenVotes,
       required this.redVotes,
       required this.greenWinnerCount,
-      required this.redWinnerCount});
+      required this.redWinnerCount,
+      required this.selectedTeam});
 
   GameState copyWith(
       {String? gameId,
@@ -50,23 +52,24 @@ class GameState {
       int? greenVotes,
       int? redVotes,
       String? greenWinnerCount,
-      String? redWinnerCount}) {
+      String? redWinnerCount,
+      List<Player>? selectedTeam}) {
     return GameState(
-      gameId: gameId ?? this.gameId,
-      currentPhase: currentPhase ?? this.currentPhase,
-      currentLevel: currentLevel ?? this.currentLevel,
-      localCurrentPhase: localCurrentPhase ?? this.localCurrentPhase,
-      playerList: playerList ?? this.playerList,
-      team: team ?? this.team,
-      teamSelector: teamSelector ?? this.teamSelector,
-      currentPlayer: currentPlayer ?? this.currentPlayer,
-      positiveVotes: positiveVotes ?? this.positiveVotes,
-      negativeVotes: negativeVotes ?? this.negativeVotes,
-      greenVotes: greenVotes ?? this.greenVotes,
-      redVotes: redVotes ?? this.redVotes,
-      greenWinnerCount: greenWinnerCount ?? this.greenWinnerCount,
-      redWinnerCount: redWinnerCount ?? this.redWinnerCount,
-    );
+        gameId: gameId ?? this.gameId,
+        currentPhase: currentPhase ?? this.currentPhase,
+        currentLevel: currentLevel ?? this.currentLevel,
+        localCurrentPhase: localCurrentPhase ?? this.localCurrentPhase,
+        playerList: playerList ?? this.playerList,
+        team: team ?? this.team,
+        teamSelector: teamSelector ?? this.teamSelector,
+        currentPlayer: currentPlayer ?? this.currentPlayer,
+        positiveVotes: positiveVotes ?? this.positiveVotes,
+        negativeVotes: negativeVotes ?? this.negativeVotes,
+        greenVotes: greenVotes ?? this.greenVotes,
+        redVotes: redVotes ?? this.redVotes,
+        greenWinnerCount: greenWinnerCount ?? this.greenWinnerCount,
+        redWinnerCount: redWinnerCount ?? this.redWinnerCount,
+        selectedTeam: selectedTeam ?? this.selectedTeam);
   }
 }
 
@@ -90,7 +93,12 @@ class GameNotifier extends Notifier<GameState> {
         greenVotes: 0,
         redVotes: 0,
         greenWinnerCount: '',
-        redWinnerCount: '');
+        redWinnerCount: '',
+        selectedTeam: []);
+  }
+
+  void setSelectedTeam(List<Player> players) {
+    state = state.copyWith(selectedTeam: players);
   }
 
   int listenToVotesChanges(String gameId, int currentLevel) {

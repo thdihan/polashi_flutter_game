@@ -17,7 +17,7 @@ Container teamSelectionPage(
   print(
       "Team Selector is: $chosenTeamElector, Current Player is: ${gameState.currentPlayer.email}");
   return Container(
-    height: 700, // Adjust this height based on your needs
+    height: 400, // Adjust this height based on your needs
     child: Column(
       children: [
         const Gap(10),
@@ -70,15 +70,27 @@ Container teamSelectionPage(
                     }).toList(),
                   )
                 : SizedBox()),
-        gameState.currentPlayer.email == chosenTeamElector
+        gameState.selectedTeam.length == getNoOfTeamMembers &&
+                gameState.currentPlayer.email == chosenTeamElector
             ? continueButton(gameState.currentPhase, changePhase)
             : gameState.currentPhase > gameState.localCurrentPhase
                 ? continueButton(gameState.currentPhase, changeLocalPhase)
                 : Container(
                     child: const Text(
-                      "Waiting for team to be selected...",
-                      style: TextStyle(
+                      "Waiting for team to be selected",
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
                         color: Colors.red,
+                        fontFamily:
+                            'Stylish', // Use a historical or mythological style font
+                        shadows: [
+                          Shadow(
+                            color: Colors.black54,
+                            offset: Offset(2, 2),
+                            blurRadius: 4,
+                          ),
+                        ],
                       ),
                     ),
                   ),

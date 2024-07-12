@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:polashi_flutter_game/screens/components/continue_button.dart';
 
 Container currentRoundWinner(
@@ -14,27 +15,52 @@ Container currentRoundWinner(
   var tempCurrentLevel = gameState.currentLevel + 1;
   return Container(
     alignment: Alignment.center,
-    height: 200,
+    height: 300,
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        Gap(40),
         Text(
           'Green Votes: ${gameState.greenVotes}',
-          style: TextStyle(fontSize: 20),
+          style: const TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+            fontFamily:
+                'Stylish', // Use a historical or mythological style font
+            shadows: [
+              Shadow(
+                color: Colors.black54,
+                offset: Offset(2, 2),
+                blurRadius: 4,
+              ),
+            ],
+          ),
         ),
+        Gap(10),
         Text(
           'Red Votes: ${gameState.redVotes}',
-          style: TextStyle(fontSize: 20),
+          style: const TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+            fontFamily:
+                'Stylish', // Use a historical or mythological style font
+            shadows: [
+              Shadow(
+                color: Colors.black54,
+                offset: Offset(2, 2),
+                blurRadius: 4,
+              ),
+            ],
+          ),
         ),
-        Text(
-          checkCurrentRoundWinner(gameState),
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-        ),
-        SizedBox(height: 20),
+        Gap(10),
+        checkCurrentRoundWinner(gameState),
+        Gap(20),
         gameState.currentPlayer.role == 'admin'
             ? continueButton(gameState.currentPhase, () {
                 changeLevel();
-                print("/////////////////////$gameState.currentLevel");
                 if (tempCurrentLevel < 5) {
                   decreasePhase();
                 } else {
@@ -56,16 +82,62 @@ Container currentRoundWinner(
                     resetTeam();
                     chooseNextTeamElector();
                   })
-                : Text('Waiting for admin to continue...')
+                : const Text(
+                    'Waiting for admin to continue...',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.red,
+                      fontFamily:
+                          'Stylish', // Use a historical or mythological style font
+                      shadows: [
+                        Shadow(
+                          color: Colors.black54,
+                          offset: Offset(2, 2),
+                          blurRadius: 4,
+                        ),
+                      ],
+                    ),
+                  )
       ],
     ),
   );
 }
 
-String checkCurrentRoundWinner(gameState) {
+Text checkCurrentRoundWinner(gameState) {
   if (gameState.greenVotes >= gameState.redVotes) {
-    return "Green Wins!";
+    return const Text(
+      'Green Wins',
+      style: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.bold,
+        color: Colors.green,
+        fontFamily: 'Stylish', // Use a historical or mythological style font
+        shadows: [
+          Shadow(
+            color: Colors.black54,
+            offset: Offset(2, 2),
+            blurRadius: 4,
+          ),
+        ],
+      ),
+    );
   } else {
-    return "Red Wins!";
+    return const Text(
+      'Red Wins',
+      style: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.bold,
+        color: Colors.red,
+        fontFamily: 'Stylish', // Use a historical or mythological style font
+        shadows: [
+          Shadow(
+            color: Colors.black54,
+            offset: Offset(2, 2),
+            blurRadius: 4,
+          ),
+        ],
+      ),
+    );
   }
 }

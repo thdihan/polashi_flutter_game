@@ -97,6 +97,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         }
       }
     });
+    ref.read(gameNotifierProvider.notifier).setSelectedTeam(selectedPlayers);
   }
 
   @override

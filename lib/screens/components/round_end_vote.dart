@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:gap/gap.dart';
+import 'package:polashi_flutter_game/widgets/button.dart';
 
 import 'continue_button.dart';
 
@@ -19,23 +21,21 @@ Container roundEndVote(
           ? Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                ElevatedButton(
+                CustomButton(
                   onPressed: () {
                     changeGreenVotes();
                     changeHasVotedRedGreen();
                   },
-                  style:
-                      ElevatedButton.styleFrom(backgroundColor: Colors.green),
-                  child: Text("Green"),
+                  label: 'Green',
                 ),
+                Gap(20),
                 SizedBox(width: 16), // Spacer between buttons
-                ElevatedButton(
+                CustomButton(
                   onPressed: () {
                     changeRedVotes();
                     changeHasVotedRedGreen();
                   },
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-                  child: Text("Red"),
+                  label: 'Red',
                 ),
               ],
             )
@@ -45,7 +45,7 @@ Container roundEndVote(
                   : gameState.currentPhase > gameState.localCurrentPhase
                       ? continueButton(gameState.currentPhase, changeLocalPhase)
                       : Container(
-                          child: Text(
+                          child: const Text(
                             "Waiting for admin to continue",
                             style: TextStyle(
                               color: Colors.red,

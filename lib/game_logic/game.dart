@@ -152,7 +152,7 @@ class Game {
     return cards.map((e) => e.name).toList();
   }
 
-  int getTeamMembers(int numberOfPlayers, int currentLevel) {
+  int getNoOfTeamMembers(int numberOfPlayers, int currentLevel) {
     final List<List<int>> teamMembersTable = [
       [2, 2, 2, 3, 3, 3], // 1st Quest
       [3, 3, 3, 4, 4, 4], // 2nd Quest

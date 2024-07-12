@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:polashi_flutter_game/screens/components/continue_button.dart';
 
 import '../../game_logic/player.dart';
@@ -52,6 +53,7 @@ Container showSpecificPlayerList(
               );
             },
           ),
+          Gap(30),
           gameState.currentPlayer.role == 'admin'
               ? continueButton(gameState.currentPhase, changeGamePhase)
               : gameState.currentPlayer.role == 'player' &&
