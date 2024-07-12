@@ -45,6 +45,9 @@ class Game {
         cards.where((card) => card.team == 'red').toList();
     List<PlayerCard> assignedCards = [];
 
+    redCards.shuffle(Random());
+    greenCards.shuffle(Random());
+
     if (playerCount >= 5) {
       // Distribution according to the given table
       if (playerCount == 5) {
