@@ -292,7 +292,7 @@ class GameNotifier extends Notifier<GameState> {
 
   // Future<int> setCurrentTeam
 
-  void setCurrentLevel(int currentLevel) async {
+  Future<int> setCurrentLevel(int currentLevel) async {
     print("Setting phase count to $currentLevel");
     await _databaseRef
         .child('games/${state.gameId}/currentLevel')
@@ -308,7 +308,9 @@ class GameNotifier extends Notifier<GameState> {
         .set(0);
     await setGreenVotes(0);
     await setRedVotes(0);
+    state = state.copyWith(currentLevel: state.currentLevel);
     print("Phase count set to $currentLevel");
+    return 1;
   }
 
   void updateCurrentLevel() {
