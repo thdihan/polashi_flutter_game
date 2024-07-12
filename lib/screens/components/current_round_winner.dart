@@ -44,7 +44,7 @@ Container currentRoundWinner(
                 resetTeam();
                 chooseNextTeamElector();
               })
-            : tempCurrentLevel == gameState.currentLevel
+            : gameState.currentPhase == 3 || gameState.currentPhase == 7
                 ? continueButton(gameState.currentPhase, () {
                     if (gameState.currentLevel < 5) {
                       decreaseLocalPhase();
@@ -56,7 +56,7 @@ Container currentRoundWinner(
                     resetTeam();
                     chooseNextTeamElector();
                   })
-                : Text('Waitning for admin to continue...')
+                : Text('Waiting for admin to continue...')
       ],
     ),
   );
