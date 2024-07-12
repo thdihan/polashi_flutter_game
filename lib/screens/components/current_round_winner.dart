@@ -14,7 +14,7 @@ Container currentRoundWinner(gameState, decreaseLocalPhase, decreasePhase,
           style: TextStyle(fontSize: 20),
         ),
         Text(
-          'Red Votes: ${gameState.greenVotes}',
+          'Red Votes: ${gameState.redVotes}',
           style: TextStyle(fontSize: 20),
         ),
         Text(
@@ -45,9 +45,11 @@ Container currentRoundWinner(gameState, decreaseLocalPhase, decreasePhase,
 }
 
 String checkCurrentRoundWinner(gameState) {
-  if (gameState.greenVotes > gameState.redVotes) {
+  if (gameState.greenVotes >= gameState.redVotes) {
+    gameState.setCurrentRoundWinner(gameState.gameId, 'g');
     return "Green Wins!";
   } else if (gameState.redVotes > gameState.greenVotes) {
+    gameState.setCurrentRoundWinner(gameState.gameId, 'r');
     return "Red Wins!";
   } else {
     return "It's a Tie!";
