@@ -5,9 +5,6 @@ import '../../game_logic/player.dart';
 
 Container winnerBoard(gameState, togglePlayerDeduction,
     isPlayerSelectedForDeduction, deductedPlayers, checkIfDeductedIsCorrect) {
-  int doesMirZafarExist = gameState.playerList.firstWhere(
-      (player) => player.card.name == 'Mir Zafar',
-      orElse: () => -1);
   return Container(
     alignment: Alignment.center,
     height: 700, // Adjust this height based on your needs
