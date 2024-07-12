@@ -34,7 +34,7 @@ Container currentRoundWinner(
             ? continueButton(gameState.currentPhase, () {
                 changeLevel();
                 print("/////////////////////$gameState.currentLevel");
-                if (gameState.currentLevel < 4) {
+                if (gameState.currentLevel < 5) {
                   decreasePhase();
                 } else {
                   changePhase();
