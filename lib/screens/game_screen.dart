@@ -269,48 +269,48 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
         });
       case 6:
-        if (greenCount > redCount) {
-          currentRoundWinner.add('green');
-        } else {
-          currentRoundWinner.add('red');
-        }
-        List<Widget> boxes = currentRoundWinner.map((winner) {
-          Color color = winner == 'green' ? Colors.green : Colors.red;
-          return Container(
-            width: 50,
-            height: 50,
-            margin: EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: color,
-              border: Border.all(color: Colors.black),
-            ),
-          );
-        }).toList();
+      // if (greenCount > redCount) {
+      //   currentRoundWinner.add('green');
+      // } else {
+      //   currentRoundWinner.add('red');
+      // }
+      // List<Widget> boxes = currentRoundWinner.map((winner) {
+      //   Color color = winner == 'green' ? Colors.green : Colors.red;
+      //   return Container(
+      //     width: 50,
+      //     height: 50,
+      //     margin: EdgeInsets.all(8),
+      //     decoration: BoxDecoration(
+      //       color: color,
+      //       border: Border.all(color: Colors.black),
+      //     ),
+      //   );
+      // }).toList();
 
-        return Container(
-            alignment: Alignment.center,
-            height: 200, // Adjust the height as per your UI needs
-            child: Column(children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: boxes,
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  setState(() {
-                    currentPhase = 0;
-                    greenCount = 0;
-                    redCount = 0;
-                    if (currentRound == 4) {
-                      currentPhase = 6;
-                    } else {
-                      currentRound += 1;
-                    }
-                  });
-                },
-                child: Text("Continue"),
-              ),
-            ]));
+      // return Container(
+      //     alignment: Alignment.center,
+      //     height: 200, // Adjust the height as per your UI needs
+      //     child: Column(children: [
+      //       Row(
+      //         mainAxisAlignment: MainAxisAlignment.center,
+      //         children: boxes,
+      //       ),
+      //       ElevatedButton(
+      //         onPressed: () {
+      //           setState(() {
+      //             currentPhase = 0;
+      //             greenCount = 0;
+      //             redCount = 0;
+      //             if (currentRound == 4) {
+      //               currentPhase = 6;
+      //             } else {
+      //               currentRound += 1;
+      //             }
+      //           });
+      //         },
+      //         child: Text("Continue"),
+      //       ),
+      //     ]));
       case 7:
         int greenCount =
             currentRoundWinner.where((winner) => winner == 'green').length;
