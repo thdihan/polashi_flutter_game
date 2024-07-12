@@ -56,7 +56,10 @@ Container teamVoting(
                   setHasVotedToFalse();
                 } else {
                   gameState.currentPlayer.role == 'admin'
-                      ? decreasePhase()
+                      ? () {
+                          decreasePhase();
+                          chooseNextTeamElector();
+                        }
                       : decreaseLocalPhase();
                   setHasVotedToFalse();
                   resetTeam();
