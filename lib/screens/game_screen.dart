@@ -242,6 +242,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               ref.read(gameNotifierProvider.notifier).setTeamSelector(
                   game.chooseTeamElector(
                       gameState.playerList, gameState.teamSelector, gameState));
+            },
+            () {
+              game.chooseTeamElector(
+                  gameState.playerList, gameState.teamSelector, gameState);
             });
       case 5:
         ref.read(gameNotifierProvider.notifier).listenToRedGreenVoteChanges(

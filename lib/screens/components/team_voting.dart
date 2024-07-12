@@ -12,6 +12,7 @@ Container teamVoting(
     decreasePhase,
     setHasVotedToFalse,
     resetTeam,
+    chooseNextTeamElectorWithDB,
     chooseNextTeamElector) {
   return Container(
     alignment: Alignment.center,
@@ -58,11 +59,12 @@ Container teamVoting(
                   gameState.currentPlayer.role == 'admin'
                       ? () {
                           decreasePhase();
-                          chooseNextTeamElector();
+                          chooseNextTeamElectorWithDB();
                         }
                       : decreaseLocalPhase();
                   setHasVotedToFalse();
                   resetTeam();
+                  chooseNextTeamElector();
                 }
               })
             : Text("Waiting for others to vote...")
