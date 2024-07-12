@@ -304,54 +304,47 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           });
         });
       case 6:
-        return currentRoundWinner(
-          gameState,
-          () {
-            ref.read(gameNotifierProvider.notifier).setLocalCurrentPhase(3);
-          },
-          () {
-            ref.read(gameNotifierProvider.notifier).setLocalCurrentPhase(3);
-            ref.read(gameNotifierProvider.notifier).setCurrentPhase(3);
-          },
-          () {
+        return currentRoundWinner(gameState, () {
+          ref.read(gameNotifierProvider.notifier).setLocalCurrentPhase(3);
+        }, () {
+          ref.read(gameNotifierProvider.notifier).setLocalCurrentPhase(3);
+          ref.read(gameNotifierProvider.notifier).setCurrentPhase(3);
+        }, () {
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+        }, () {
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setCurrentPhase(gameState.currentPhase + 1);
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+        }, () {
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setCurrentLevel(gameState.currentLevel + 1);
+        }, () {
+          ref.read(gameNotifierProvider.notifier).resetTeam();
+          selectedPlayers.clear();
+        }, () {
+          if (gameState.greenVotes >= gameState.redVotes) {
             ref
                 .read(gameNotifierProvider.notifier)
-                .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
-          },
-          () {
+                .setCurrentRoundWinner(gameState.gameId, 'g');
+          } else {
             ref
                 .read(gameNotifierProvider.notifier)
-                .setCurrentPhase(gameState.currentPhase + 1);
-            ref
-                .read(gameNotifierProvider.notifier)
-                .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
-          },
-          () {
-            ref
-                .read(gameNotifierProvider.notifier)
-                .setCurrentLevel(gameState.currentLevel + 1);
-          },
-          () {
-            ref.read(gameNotifierProvider.notifier).resetTeam();
-            selectedPlayers.clear();
-          },
-          () {
-            if (gameState.greenVotes >= gameState.redVotes) {
-              ref
-                  .read(gameNotifierProvider.notifier)
-                  .setCurrentRoundWinner(gameState.gameId, 'g');
-            } else {
-              ref
-                  .read(gameNotifierProvider.notifier)
-                  .setCurrentRoundWinner(gameState.gameId, 'r');
-            }
-          },
-          () {
-            ref.read(gameNotifierProvider.notifier).setTeamSelector(
-                game.chooseTeamElector(
-                    gameState.playerList, gameState.teamSelector, gameState));
-          },
-        );
+                .setCurrentRoundWinner(gameState.gameId, 'r');
+          }
+        }, () {
+          ref.read(gameNotifierProvider.notifier).setTeamSelector(
+              game.chooseTeamElector(
+                  gameState.playerList, gameState.teamSelector, gameState));
+        }, () {
+          game.chooseTeamElector(
+              gameState.playerList, gameState.teamSelector, gameState);
+        });
       case 7:
         return winnerBoard(gameState, togglePlayerDeduction,
             isPlayerSelectedForDeduction, deductedPlayers, () {

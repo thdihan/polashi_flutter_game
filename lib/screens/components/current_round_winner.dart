@@ -10,6 +10,7 @@ Container currentRoundWinner(
     changeLevel,
     resetTeam,
     updateWinners,
+    chooseNextTeamElectorWithDB,
     chooseNextTeamElector) {
   return Container(
     alignment: Alignment.center,
@@ -40,7 +41,7 @@ Container currentRoundWinner(
                 changeLevel();
                 updateWinners();
                 resetTeam();
-                chooseNextTeamElector();
+                chooseNextTeamElectorWithDB();
               })
             : continueButton(gameState.currentPhase, () {
                 if (gameState.currentLevel < 4) {
@@ -54,8 +55,7 @@ Container currentRoundWinner(
                     greenWinnerCount: gameState.greenWinnerCount,
                     redWinnerCount: gameState.redWinnerCount);
                 resetTeam();
-                gameState =
-                    gameState.copyWith(teamSelector: gameState.teamSelector);
+                chooseNextTeamElector();
               })
       ],
     ),
