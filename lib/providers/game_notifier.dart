@@ -130,6 +130,7 @@ class GameNotifier extends Notifier<GameState> {
 
   void addToGreenVotes() {
     final newVotes = state.greenVotes + 1;
+    print("greenVotes: ${state.greenVotes}, newVotes: ${newVotes}");
     state = state.copyWith(greenVotes: newVotes);
     setGreenVotes(newVotes);
   }
@@ -259,6 +260,8 @@ class GameNotifier extends Notifier<GameState> {
     await _databaseRef
         .child('games/${state.gameId}/levels/$currentLevel/redVotes')
         .set(0);
+    setGreenVotes(0);
+    setRedVotes(0);
     print("Phase count set to $currentLevel");
   }
 
