@@ -197,7 +197,9 @@ class GameNotifier extends Notifier<GameState> {
   }
 
   Future<int> setCurrentRoundWinner(String gameId, String winner) async {
+    print('${gameId}----------${winner}');
     if (winner == '') {
+      print("12131414");
       state = state.copyWith(greenWinnerCount: '', redWinnerCount: '');
       await _databaseRef
           .child('games/${state.gameId}/greenWinnerCount')
@@ -206,6 +208,7 @@ class GameNotifier extends Notifier<GameState> {
     } else {
       if (winner == 'g') {
         String newValueGreen = '${state.greenWinnerCount}${state.currentLevel}';
+        print("/////${newValueGreen}");
         state = state.copyWith(greenWinnerCount: newValueGreen);
         await _databaseRef
             .child('games/${state.gameId}/greenWinnerCount')

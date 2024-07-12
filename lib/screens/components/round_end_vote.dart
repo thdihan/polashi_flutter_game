@@ -52,5 +52,6 @@ Container roundEndVote(
                             ),
                           ),
                         )
-              : Text("Waiting for other selected player to vote..."));
+              : Text(
+                  "Waiting for other selected player to vote...${gameState.team.length}...${gameState.greenVotes + gameState.redVotes}"));
 }

@@ -262,10 +262,16 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+          setState(() {
+            hasVotedRedGreen = false;
+          });
         }, () {
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
+          setState(() {
+            hasVotedRedGreen = false;
+          });
         });
       case 6:
         return currentRoundWinner(gameState, () {
@@ -288,6 +294,23 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           ref
               .read(gameNotifierProvider.notifier)
               .setCurrentLevel(gameState.currentLevel + 1);
+        }, () {
+          ref.read(gameNotifierProvider.notifier).resetTeam();
+          selectedPlayers.clear();
+        }, () {
+          if (gameState.greenVotes >= gameState.redVotes) {
+            ref
+                .read(gameNotifierProvider.notifier)
+                .setCurrentRoundWinner(gameState.gameId, 'g');
+            return "Green Wins!";
+          } else if (gameState.redVotes > gameState.greenVotes) {
+            ref
+                .read(gameNotifierProvider.notifier)
+                .setCurrentRoundWinner(gameState.gameId, 'r');
+            return "Red Wins!";
+          } else {
+            return "It's a Tie!";
+          }
         });
       // if (greenCount > redCount) {
       // } else {
