@@ -50,7 +50,9 @@ Container currentRoundWinner(
                 }
                 gameState = gameState.copyWith(
                     currentLevel: gameState.currentLevel + 1);
-                updateWinners();
+                gameState = gameState.copyWith(
+                    greenWinnerCount: gameState.greenWinnerCount,
+                    redWinnerCount: gameState.redWinnerCount);
                 resetTeam();
                 chooseNextTeamElector();
               })
