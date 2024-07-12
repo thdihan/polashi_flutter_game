@@ -32,12 +32,12 @@ Container currentRoundWinner(
         SizedBox(height: 20),
         gameState.currentPlayer.role == 'admin'
             ? continueButton(gameState.currentPhase, () {
+                changeLevel();
                 if (gameState.currentLevel < 4) {
                   decreasePhase();
                 } else {
                   changePhase();
                 }
-                changeLevel();
                 updateWinners();
                 resetTeam();
                 chooseNextTeamElector();
