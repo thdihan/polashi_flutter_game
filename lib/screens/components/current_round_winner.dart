@@ -34,10 +34,10 @@ Container currentRoundWinner(
             ? continueButton(gameState.currentPhase, () {
                 if (gameState.currentLevel < 4) {
                   decreasePhase();
-                  changeLevel();
                 } else {
                   changePhase();
                 }
+                changeLevel();
                 updateWinners();
                 resetTeam();
                 chooseNextTeamElector();
@@ -45,10 +45,11 @@ Container currentRoundWinner(
             : continueButton(gameState.currentPhase, () {
                 if (gameState.currentLevel < 4) {
                   decreaseLocalPhase();
-                  changeLevel();
                 } else {
                   changeLocalPhase();
                 }
+                gameState = gameState.copyWith(
+                    currentLevel: gameState.currentLevel + 1);
                 updateWinners();
                 resetTeam();
                 chooseNextTeamElector();
