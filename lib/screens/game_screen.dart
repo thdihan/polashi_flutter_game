@@ -137,7 +137,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 ),
               ),
               Text(
-                'Game ID: ${gameId}',
+                'Game ID: $gameId',
                 style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -153,7 +153,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   ],
                 ),
               ),
-              gameState.currentPhase > 0
+              gameState.currentPhase > 0 && gameState.localCurrentPhase > 0
                   ? Text(
                       'Your Card: ${gameState.currentPlayer?.card?.name}',
                       style: const TextStyle(

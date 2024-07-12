@@ -255,14 +255,6 @@ class GameNotifier extends Notifier<GameState> {
     });
   }
 
-  void listenToCurrentPhase() {
-    _databaseRef.child('games/${state.gameId}').onValue.listen((event) {
-      final data = event.snapshot.value as Map<dynamic, dynamic>;
-      final currentPhase = data['currentPhase'] as int;
-      state = state.copyWith(currentPhase: currentPhase);
-    });
-  }
-
   void listenToSelectorChanges(String gameId, int currentLevel) {
     _databaseRef
         .child('games/$gameId/levels/$currentLevel/teams/selector')

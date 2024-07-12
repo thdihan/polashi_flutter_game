@@ -86,48 +86,28 @@ class GameCodeScreen extends ConsumerWidget {
               CustomButton(
                   label: "Enter Game",
                   onPressed: () {
-                    if (gameState.currentPhase == 0) {
-                      ref
-                          .read(gameNotifierProvider.notifier)
-                          .setGameId(_gameIdController.text);
+                    ref
+                        .read(gameNotifierProvider.notifier)
+                        .setGameId(_gameIdController.text);
 
-                      final playerList = [
-                        Player(
-                            auth.currentUser?.displayName ?? "",
-                            auth.currentUser?.displayName ?? "",
-                            auth.currentUser?.email ?? "",
-                            0,
-                            'player',
-                            null)
-                      ];
+                    final playerList = [
+                      Player(
+                          auth.currentUser?.displayName ?? "",
+                          auth.currentUser?.displayName ?? "",
+                          auth.currentUser?.email ?? "",
+                          0,
+                          'player',
+                          null)
+                    ];
 
-                      ref
-                          .read(gameNotifierProvider.notifier)
-                          .setPlayerList(playerList);
-                      ref
-                          .read(gameNotifierProvider.notifier)
-                          .setLocalCurrentPhase(0);
+                    ref
+                        .read(gameNotifierProvider.notifier)
+                        .setPlayerList(playerList);
+                    ref
+                        .read(gameNotifierProvider.notifier)
+                        .setLocalCurrentPhase(0);
 
-                      goToGameScreen(context, "player");
-                    } else {
-                      const Text(
-                        'Enter another Game Id.This one has already started or does not exist.',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                          fontFamily:
-                              'Stylish', // Use a historical or mythological style font
-                          shadows: [
-                            Shadow(
-                              color: Colors.black54,
-                              offset: Offset(2, 2),
-                              blurRadius: 4,
-                            ),
-                          ],
-                        ),
-                      );
-                    }
+                    goToGameScreen(context, "player");
                   })
             ],
           ),
