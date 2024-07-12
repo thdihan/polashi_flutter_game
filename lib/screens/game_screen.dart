@@ -240,6 +240,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               selectedPlayers.clear();
             });
       case 5:
+        ref.read(gameNotifierProvider.notifier).listenToRedGreenVoteChanges(
+            gameState.gameId, gameState.currentLevel);
         bool isSelected = false;
         List<Player> currentSelectedPlayers = gameState.team
             .where((player) => player.email == gameState.currentPlayer?.email)
