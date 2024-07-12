@@ -19,6 +19,7 @@ class GameState {
   final int redVotes;
   final String redWinnerCount;
   final String greenWinnerCount;
+  final String isDeductionCorrect;
 
   GameState(
       {required this.gameId,
@@ -34,7 +35,8 @@ class GameState {
       required this.greenVotes,
       required this.redVotes,
       required this.greenWinnerCount,
-      required this.redWinnerCount});
+      required this.redWinnerCount,
+      required this.isDeductionCorrect});
 
   GameState copyWith(
       {String? gameId,
@@ -50,23 +52,24 @@ class GameState {
       int? greenVotes,
       int? redVotes,
       String? greenWinnerCount,
-      String? redWinnerCount}) {
+      String? redWinnerCount,
+      String? isDeductionCorrect}) {
     return GameState(
-      gameId: gameId ?? this.gameId,
-      currentPhase: currentPhase ?? this.currentPhase,
-      currentLevel: currentLevel ?? this.currentLevel,
-      localCurrentPhase: localCurrentPhase ?? this.localCurrentPhase,
-      playerList: playerList ?? this.playerList,
-      team: team ?? this.team,
-      teamSelector: teamSelector ?? this.teamSelector,
-      currentPlayer: currentPlayer ?? this.currentPlayer,
-      positiveVotes: positiveVotes ?? this.positiveVotes,
-      negativeVotes: negativeVotes ?? this.negativeVotes,
-      greenVotes: greenVotes ?? this.greenVotes,
-      redVotes: redVotes ?? this.redVotes,
-      greenWinnerCount: greenWinnerCount ?? this.greenWinnerCount,
-      redWinnerCount: redWinnerCount ?? this.redWinnerCount,
-    );
+        gameId: gameId ?? this.gameId,
+        currentPhase: currentPhase ?? this.currentPhase,
+        currentLevel: currentLevel ?? this.currentLevel,
+        localCurrentPhase: localCurrentPhase ?? this.localCurrentPhase,
+        playerList: playerList ?? this.playerList,
+        team: team ?? this.team,
+        teamSelector: teamSelector ?? this.teamSelector,
+        currentPlayer: currentPlayer ?? this.currentPlayer,
+        positiveVotes: positiveVotes ?? this.positiveVotes,
+        negativeVotes: negativeVotes ?? this.negativeVotes,
+        greenVotes: greenVotes ?? this.greenVotes,
+        redVotes: redVotes ?? this.redVotes,
+        greenWinnerCount: greenWinnerCount ?? this.greenWinnerCount,
+        redWinnerCount: redWinnerCount ?? this.redWinnerCount,
+        isDeductionCorrect: isDeductionCorrect ?? this.isDeductionCorrect);
   }
 }
 
@@ -90,7 +93,8 @@ class GameNotifier extends Notifier<GameState> {
         greenVotes: 0,
         redVotes: 0,
         greenWinnerCount: '',
-        redWinnerCount: '');
+        redWinnerCount: '',
+        isDeductionCorrect: '');
   }
 
   int listenToVotesChanges(String gameId, int currentLevel) {
@@ -195,6 +199,14 @@ class GameNotifier extends Notifier<GameState> {
     return 1;
   }
 
+  Future<int> setIsDeductionCorrect(String newValue) async {
+    state = state.copyWith(isDeductionCorrect: newValue);
+    await _databaseRef
+        .child('games/${state.gameId}/isDeductionCorrect')
+        .set(newValue);
+    return 1;
+  }
+
   Future<int> setCurrentRoundWinner(String gameId, String winner) async {
     print('${gameId}----------${winner}');
     if (winner == '') {
@@ -235,15 +247,17 @@ class GameNotifier extends Notifier<GameState> {
           .toList();
       final greenWinnerCount = data['greenWinnerCount'] as String;
       final redWinnerCount = data['redWinnerCount'] as String;
+      final isDeductionCorrect = data['isDeductionCorrect'] as String;
       state = state.copyWith(
-          gameId: gameId,
-          currentPhase: currentPhase,
-          currentLevel: currentLevel,
-          playerList: playerList,
-          greenWinnerCount: greenWinnerCount,
-          redWinnerCount: redWinnerCount
-          // teamSelector: teamSelector,
-          );
+        gameId: gameId,
+        currentPhase: currentPhase,
+        currentLevel: currentLevel,
+        playerList: playerList,
+        greenWinnerCount: greenWinnerCount,
+        redWinnerCount: redWinnerCount,
+        isDeductionCorrect: isDeductionCorrect,
+        // teamSelector: teamSelector,
+      );
     });
   }
 
@@ -308,6 +322,7 @@ class GameNotifier extends Notifier<GameState> {
         .set(0);
     await setGreenVotes(0);
     await setRedVotes(0);
+    await setIsDeductionCorrect('');
     print("Phase count set to $currentLevel");
   }
 

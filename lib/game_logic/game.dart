@@ -39,11 +39,15 @@ class Game {
 
   void assignUniqueCardsToPlayers(List<Player> players) {
     int playerCount = players.length;
-    List<PlayerCard> greenCards =
-        cards.where((card) => card.team == 'green').toList();
-    List<PlayerCard> redCards =
-        cards.where((card) => card.team == 'red').toList();
-    List<PlayerCard> assignedCards = [];
+    List<PlayerCard> greenCards = cards
+        .where((card) => card.team == 'green' && card.name != 'Mir Madan')
+        .toList();
+    List<PlayerCard> redCards = cards
+        .where((card) => card.team == 'red' && card.name != 'Mir Zafar')
+        .toList();
+    List<PlayerCard> assignedCards = cards
+        .where((card) => card.name == 'Mir Madan' || card.name == 'Mir Madan')
+        .toList();
 
     redCards.shuffle(Random());
     greenCards.shuffle(Random());
@@ -51,17 +55,17 @@ class Game {
     if (playerCount >= 5) {
       // Distribution according to the given table
       if (playerCount == 5) {
-        assignedCards = [...greenCards.take(3), ...redCards.take(2)];
+        assignedCards = [...greenCards.take(1)];
       } else if (playerCount == 6) {
-        assignedCards = [...greenCards.take(4), ...redCards.take(2)];
+        assignedCards = [...greenCards.take(3), ...redCards.take(1)];
       } else if (playerCount == 7) {
-        assignedCards = [...greenCards.take(4), ...redCards.take(3)];
+        assignedCards = [...greenCards.take(3), ...redCards.take(2)];
       } else if (playerCount == 8) {
-        assignedCards = [...greenCards.take(5), ...redCards.take(3)];
+        assignedCards = [...greenCards.take(4), ...redCards.take(2)];
       } else if (playerCount == 9) {
-        assignedCards = [...greenCards.take(6), ...redCards.take(3)];
+        assignedCards = [...greenCards.take(5), ...redCards.take(2)];
       } else if (playerCount == 10) {
-        assignedCards = [...greenCards.take(6), ...redCards.take(4)];
+        assignedCards = [...greenCards.take(5), ...redCards.take(3)];
       }
     } else {
       // Ensure no of green cards >= no of red cards

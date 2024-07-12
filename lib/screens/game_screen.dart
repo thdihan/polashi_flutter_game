@@ -32,6 +32,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
 
   // List<Player> playerList = [];
   List<Player> selectedPlayers = [];
+  List<Player> deductedPlayers = [];
   final game = Game();
   late PlayerCard card;
   late int teamVote = 0;
@@ -41,6 +42,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   late Future<Player> player;
   late bool hasVoted = false;
   late bool hasVotedRedGreen = false;
+  late String isDeductionCorrect = '';
   @override
   void initState() {
     super.initState();
@@ -74,6 +76,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     return selectedPlayers.contains(player);
   }
 
+  bool isPlayerSelectedForDeduction(Player player) {
+    return deductedPlayers.contains(player);
+  }
+
   //   bool _isSelectionEnabled(Player player) {
   //   return widget.currentElector ==
   //           widget.players
@@ -92,6 +98,19 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         if (selectedPlayers.length < 3) {
           // Adjust logic based on player count
           selectedPlayers.add(player);
+        }
+      }
+    });
+  }
+
+  void togglePlayerDeduction(Player player, List<Player> deductedPlayers) {
+    setState(() {
+      if (deductedPlayers.contains(player)) {
+        deductedPlayers.remove(player);
+      } else {
+        if (deductedPlayers.length < 1) {
+          // Adjust logic based on player count
+          deductedPlayers.add(player);
         }
       }
     });
@@ -321,64 +340,23 @@ class _GameScreenState extends ConsumerState<GameScreen> {
               game.chooseTeamElector(
                   gameState.playerList, gameState.teamSelector, gameState));
         });
-      // if (greenCount > redCount) {
-      // } else {
-      //   currentRoundWinner.add('red');
-      // }
-      // List<Widget> boxes = currentRoundWinner.map((winner) {
-      //   Color color = winner == 'green' ? Colors.green : Colors.red;
-      //   return Container(
-      //     width: 50,
-      //     height: 50,
-      //     margin: EdgeInsets.all(8),
-      //     decoration: BoxDecoration(
-      //       color: color,
-      //       border: Border.all(color: Colors.black),
-      //     ),
-      //   );
-      // }).toList();
-
-      // return Container(
-      //     alignment: Alignment.center,
-      //     height: 200, // Adjust the height as per your UI needs
-      //     child: Column(children: [
-      //       Row(
-      //         mainAxisAlignment: MainAxisAlignment.center,
-      //         children: boxes,
-      //       ),
-      //       ElevatedButton(
-      //         onPressed: () {
-      //           setState(() {
-      //             currentPhase = 0;
-      //             greenCount = 0;
-      //             redCount = 0;
-      //             if (currentRound == 4) {
-      //               currentPhase = 6;
-      //             } else {
-      //               currentRound += 1;
-      //             }
-      //           });
-      //         },
-      //         child: Text("Continue"),
-      //       ),
-      //     ]));
       case 7:
-        return winnerBoard(gameState);
-      // int greenCount =
-      //     currentRoundWinner.where((winner) => winner == 'green').length;
-      // int redCount =
-      //     currentRoundWinner.where((winner) => winner == 'red').length;
-      // Color color = greenCount > redCount ? Colors.green : Colors.red;
-
-      // return Container(
-      //   alignment: Alignment.center,
-      //   height: 200, // Adjust the height as per your UI needs
-      //   color: color,
-      //   child: Text(
-      //     greenCount > redCount ? 'Green Wins!' : 'Red Wins!',
-      //     style: TextStyle(color: Colors.white, fontSize: 24),
-      //   ),
-      // );
+        return winnerBoard(gameState, togglePlayerDeduction,
+            isPlayerSelectedForDeduction, deductedPlayers, () {
+          int indexOfMirMadan = gameState.playerList
+              .indexWhere((player) => player.card?.name == "Mir Madan");
+          deductedPlayers[0].email ==
+                  gameState.playerList[indexOfMirMadan].email
+              ? setState(() {
+                  isDeductionCorrect = 'true';
+                })
+              : setState(() {
+                  isDeductionCorrect = 'false';
+                });
+          ref
+              .read(gameNotifierProvider.notifier)
+              .setIsDeductionCorrect(isDeductionCorrect);
+        });
       default:
         return Container();
     }
