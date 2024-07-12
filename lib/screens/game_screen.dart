@@ -249,7 +249,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         currentSelectedPlayers.length == 1
             ? isSelected = true
             : isSelected = false;
-        print(isSelected);
         return roundEndVote(isSelected, hasVotedRedGreen, gameState, () {
           setState(() {
             hasVotedRedGreen = true;

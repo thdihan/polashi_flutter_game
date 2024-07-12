@@ -118,16 +118,22 @@ class GameNotifier extends Notifier<GameState> {
     return 1;
   }
 
-  void addToVotes() {
-    final newVotes = state.positiveVotes + 1;
-    state = state.copyWith(positiveVotes: newVotes);
-    setPositiveVotes(newVotes);
+  Future<int> addToVotes() async {
+    state = state.copyWith(positiveVotes: state.positiveVotes + 1);
+    await _databaseRef
+        .child(
+            'games/${state.gameId}/levels/${state.currentLevel}/positiveVotes')
+        .set(ServerValue.increment(1));
+    return 1;
   }
 
-  void subtractFomVotes() {
-    final newVotes = state.negativeVotes + 1;
-    state = state.copyWith(negativeVotes: newVotes);
-    setNegativeVotes(newVotes);
+  Future<int> subtractFomVotes() async {
+    state = state.copyWith(negativeVotes: state.negativeVotes + 1);
+    await _databaseRef
+        .child(
+            'games/${state.gameId}/levels/${state.currentLevel}/negativeVotes')
+        .set(ServerValue.increment(1));
+    return 1;
   }
 
   Future<int> addToGreenVotes() async {
@@ -168,7 +174,7 @@ class GameNotifier extends Notifier<GameState> {
     state = state.copyWith(greenVotes: votes);
     await _databaseRef
         .child('games/${state.gameId}/levels/${state.currentLevel}/greenVotes')
-        .set(ServerValue.increment(1));
+        .set(votes);
     return 1;
   }
 
@@ -259,14 +265,8 @@ class GameNotifier extends Notifier<GameState> {
     await _databaseRef
         .child('games/${state.gameId}/levels/$currentLevel/negativeVotes')
         .set(0);
-    await _databaseRef
-        .child('games/${state.gameId}/levels/$currentLevel/greenVotes')
-        .set(0);
-    await _databaseRef
-        .child('games/${state.gameId}/levels/$currentLevel/redVotes')
-        .set(0);
-    setGreenVotes(0);
-    setRedVotes(0);
+    await setGreenVotes(0);
+    await setRedVotes(0);
     print("Phase count set to $currentLevel");
   }
 
