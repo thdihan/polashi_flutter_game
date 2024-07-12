@@ -86,7 +86,7 @@ class GameCodeScreen extends ConsumerWidget {
               CustomButton(
                   label: "Enter Game",
                   onPressed: () {
-                    if (gameState.currentPhase != 0) {
+                    if (gameState.currentPhase == 0) {
                       ref
                           .read(gameNotifierProvider.notifier)
                           .setGameId(_gameIdController.text);
