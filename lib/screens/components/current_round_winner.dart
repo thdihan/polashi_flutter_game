@@ -11,6 +11,7 @@ Container currentRoundWinner(
     resetTeam,
     updateWinners,
     chooseNextTeamElector) {
+  var tempCurrentLevel = gameState.currentLevel + 1;
   return Container(
     alignment: Alignment.center,
     height: 200,
@@ -32,7 +33,6 @@ Container currentRoundWinner(
         SizedBox(height: 20),
         gameState.currentPlayer.role == 'admin'
             ? continueButton(gameState.currentPhase, () {
-                var tempCurrentLevel = gameState.currentLevel + 1;
                 changeLevel();
                 print("/////////////////////$gameState.currentLevel");
                 if (tempCurrentLevel < 5) {
@@ -44,18 +44,19 @@ Container currentRoundWinner(
                 resetTeam();
                 chooseNextTeamElector();
               })
-            : continueButton(gameState.currentPhase, () {
-                if (gameState.currentLevel < 5) {
-                  decreaseLocalPhase();
-                } else {
-                  changeLocalPhase();
-                }
-                // gameState = gameState.copyWith(
-                //     currentLevel: gameState.currentLevel + 1);
-                updateWinners();
-                resetTeam();
-                chooseNextTeamElector();
-              })
+            : tempCurrentLevel == gameState.currentLevel
+                ? continueButton(gameState.currentPhase, () {
+                    if (gameState.currentLevel < 5) {
+                      decreaseLocalPhase();
+                    } else {
+                      changeLocalPhase();
+                    }
+                    // gameState = gameState.copyWith(
+                    //     currentLevel: gameState.currentLevel + 1);
+                    resetTeam();
+                    chooseNextTeamElector();
+                  })
+                : Text('Waitning for admin to continue...')
       ],
     ),
   );
