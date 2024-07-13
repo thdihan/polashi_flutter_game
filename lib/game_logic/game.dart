@@ -162,7 +162,11 @@ class Game {
     ];
     // Validate input
     if (numberOfPlayers < 5) {
-      return numberOfPlayers;
+      if (numberOfPlayers <= 3)
+        return numberOfPlayers - 1;
+      else {
+        return numberOfPlayers - 2;
+      }
     }
 
     int playerIndex =
