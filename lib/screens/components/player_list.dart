@@ -19,8 +19,7 @@ Container showPlayerList(final gameState, changeStateValue, changeLocalPhase) {
                     child: Container(
                       decoration: BoxDecoration(
                         color: Colors.white.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(
-                            10), // Set the desired border radius here
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(

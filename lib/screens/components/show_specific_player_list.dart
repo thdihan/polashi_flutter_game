@@ -4,16 +4,30 @@ import 'package:polashi_flutter_game/screens/components/continue_button.dart';
 
 import '../../game_logic/player.dart';
 
-Container showSpecificPlayerList(
-    gameState, List<Player> players, changeLocalPhase, changeGamePhase) {
+Container showSpecificPlayerList(gameState, players, String specificText,
+    changeLocalPhase, changeGamePhase) {
   return Container(
-      height: 200,
-      width: 200,
+      height: 570,
       child: Column(
         children: [
-          const Text(
-            'Others:',
-            style: TextStyle(
+          Gap(20),
+          const Text("Specific Players: ",
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+                fontFamily: 'Stylish',
+                shadows: [
+                  Shadow(
+                    color: Colors.black54,
+                    offset: Offset(2, 2),
+                    blurRadius: 4,
+                  ),
+                ],
+              )),
+          Text(
+            specificText,
+            style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
               color: Colors.white,
@@ -33,21 +47,33 @@ Container showSpecificPlayerList(
             itemCount: players.length,
             itemBuilder: (context, index) {
               return Center(
-                child: Text(
-                  "${players[index].card?.name}",
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                    fontFamily:
-                        'Stylish', // Use a historical or mythological style font
-                    shadows: [
-                      Shadow(
-                        color: Colors.black54,
-                        offset: Offset(2, 2),
-                        blurRadius: 4,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 80, vertical: 3),
+                      child: Text(
+                        players[index].name,
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          fontFamily: 'Stylish',
+                          shadows: [
+                            Shadow(
+                              color: Colors.black,
+                              offset: Offset(2, 2),
+                              blurRadius: 4,
+                            ),
+                          ],
+                        ),
                       ),
-                    ],
+                    ),
                   ),
                 ),
               );

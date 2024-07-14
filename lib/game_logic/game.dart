@@ -85,46 +85,98 @@ class Game {
     List<Player> specificPlayers = [];
 
     switch (currentPlayer?.card?.name) {
-      case 'Mohonlal':
-        specificPlayers = players
-            .where((player) =>
-                player.card?.name == 'Mir Madan' ||
-                player.card?.name == 'Ghosheti Begum')
-            .toList();
-        break;
-      case 'Mir Zafar':
-        specificPlayers = players
-            .where((player) =>
-                player.card?.name == 'Ghosheti Begum' ||
-                player.card?.name == 'Ray Durlov')
-            .toList();
-        break;
-      case 'Ghosheti Begum':
-        specificPlayers = players
-            .where((player) =>
-                player.card?.name == 'Mir Zafar' ||
-                player.card?.name == 'Ray Durlov')
-            .toList();
-        break;
-      case 'Ray Durlov':
-        specificPlayers = players
-            .where((player) =>
-                player.card?.name == 'Mir Zafar' ||
-                player.card?.name == 'Ghosheti Begum')
-            .toList();
-        break;
-      case 'Mir Madan':
-        specificPlayers = players
-            .where((player) =>
-                player.card?.name == 'Mir Zafar' ||
-                player.card?.name == 'Ghosheti Begum')
-            .toList();
-        break;
+      // case 'Mohonlal':
+      //   specificPlayers = players
+      //       .where((player) =>
+      //           player.card?.name == 'Mir Madan' ||
+      //           player.card?.name == 'Ghosheti Begum')
+      //       .toList();
+      //   break;
+      // case 'Mir Zafar':
+      //   specificPlayers = players
+      //       .where((player) =>
+      //           player.card?.name == 'Ghosheti Begum' ||
+      //           player.card?.name == 'Ray Durlov')
+      //       .toList();
+      //   break;
+      // case 'Ghosheti Begum':
+      //   specificPlayers = players
+      //       .where((player) =>
+      //           player.card?.name == 'Mir Zafar' ||
+      //           player.card?.name == 'Ray Durlov')
+      //       .toList();
+      //   break;
+      // case 'Ray Durlov':
+      //   specificPlayers = players
+      //       .where((player) =>
+      //           player.card?.name == 'Mir Zafar' ||
+      //           player.card?.name == 'Ghosheti Begum')
+      //       .toList();
+      //   break;
+      // case 'Mir Madan':
+      //   specificPlayers = players
+      //       .where((player) =>
+      //           player.card?.name == 'Mir Zafar' ||
+      //           player.card?.name == 'Ghosheti Begum')
+      //       .toList();
+      //   break;
       default:
-        specificPlayers = [];
+        specificPlayers = players;
     }
 
     return specificPlayers;
+  }
+
+  String showSpecificText(List<Player> players, Player? currentPlayer) {
+    String specificText = '';
+
+    switch (currentPlayer?.card?.name) {
+      case 'Mohonlal':
+        // specificPlayers = players
+        //     .where((player) =>
+        //         player.card?.name == 'Mir Madan' ||
+        //         player.card?.name == 'Ghosheti Begum')
+        //     .toList();
+        specificText = 'Mir Madan and Ghosheti Begum';
+        break;
+      case 'Mir Zafar':
+        // specificPlayers = players
+        //     .where((player) =>
+        //         player.card?.name == 'Ghosheti Begum' ||
+        //         player.card?.name == 'Ray Durlov')
+        //     .toList();
+        specificText = 'Ghosheti Begum and Ray Durlov';
+        break;
+      case 'Ghosheti Begum':
+        // specificPlayers = players
+        //     .where((player) =>
+        //         player.card?.name == 'Mir Zafar' ||
+        //         player.card?.name == 'Ray Durlov')
+        //     .toList();
+
+        specificText = 'Mir Zafar and Ray Durlov';
+        break;
+      case 'Ray Durlov':
+        // specificPlayers = players
+        //     .where((player) =>
+        //         player.card?.name == 'Mir Zafar' ||
+        //         player.card?.name == 'Ghosheti Begum')
+        //     .toList();
+        specificText = 'Mir Zafar and Ghosheti Begum';
+        break;
+      case 'Mir Madan':
+        // specificPlayers = players
+        //     .where((player) =>
+        //         player.card?.name == 'Mir Zafar' ||
+        //         player.card?.name == 'Ghosheti Begum')
+        //     .toList();
+        specificText = 'Mir Zafar and Ghosheti Begum';
+        break;
+      default:
+        specificText = "You can't see any specific player";
+    }
+
+    return specificText;
   }
 
   PlayerCard getRandomCard() {

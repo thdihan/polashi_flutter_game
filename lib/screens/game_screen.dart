@@ -232,7 +232,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         // chosenTeamElector = game.chooseTeamElector(gameState.playerList);
         List<Player> specificPlayers = game.showSpecificPlayer(
             gameState.playerList, gameState.currentPlayer);
-        return showSpecificPlayerList(gameState, specificPlayers, () {
+        String specificText = game.showSpecificText(
+            gameState.playerList, gameState.currentPlayer);
+        return showSpecificPlayerList(gameState, specificPlayers, specificText,
+            () {
           ref
               .read(gameNotifierProvider.notifier)
               .setLocalCurrentPhase(gameState.localCurrentPhase + 1);
