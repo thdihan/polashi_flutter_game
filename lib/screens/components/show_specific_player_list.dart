@@ -42,6 +42,7 @@ Container showSpecificPlayerList(gameState, players, String specificText,
               ],
             ),
           ),
+          Gap(20),
           ListView.builder(
             shrinkWrap: true,
             itemCount: players.length,
@@ -53,6 +54,10 @@ Container showSpecificPlayerList(gameState, players, String specificText,
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.2),
+                        width: 2,
+                      ),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(

@@ -20,6 +20,10 @@ Container showPlayerList(final gameState, changeStateValue, changeLocalPhase) {
                       decoration: BoxDecoration(
                         color: Colors.white.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: Colors.white.withOpacity(0.2),
+                          width: 2,
+                        ),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
