@@ -6,45 +6,58 @@ import 'continue_button.dart';
 
 Container showPlayerList(final gameState, changeStateValue, changeLocalPhase) {
   return Container(
-      height: 400,
+      height: 570,
       child: Column(
         children: [
           Flexible(
             child: ListView.builder(
               itemCount: gameState.playerList.length,
               itemBuilder: (context, index) {
-                return ListTile(
-                  title: Text(
-                    "${gameState.playerList[index].name}",
-                    style: gameState.playerList[index].role == 'admin'
-                        ? const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.green,
-                            fontFamily:
-                                'Stylish', // Use a historical or mythological style font
-                            shadows: [
-                              Shadow(
-                                color: Colors.black54,
-                                offset: Offset(2, 2),
-                                blurRadius: 4,
-                              ),
-                            ],
-                          )
-                        : const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                            fontFamily:
-                                'Stylish', // Use a historical or mythological style font
-                            shadows: [
-                              Shadow(
-                                color: Colors.black54,
-                                offset: Offset(2, 2),
-                                blurRadius: 4,
-                              ),
-                            ],
-                          ),
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(
+                            10), // Set the desired border radius here
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 80, vertical: 3),
+                        child: Text(
+                          "${gameState.playerList[index].name}",
+                          style: gameState.playerList[index].role == 'admin'
+                              ? const TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color.fromARGB(255, 0, 179, 6),
+                                  fontFamily:
+                                      'Stylish', // Use a historical or mythological style font
+                                  shadows: [
+                                    Shadow(
+                                      color: Colors.black,
+                                      offset: Offset(2, 2),
+                                      blurRadius: 4,
+                                    ),
+                                  ],
+                                )
+                              : const TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                  fontFamily: 'Stylish',
+                                  shadows: [
+                                    Shadow(
+                                      color: Colors.black,
+                                      offset: Offset(2, 2),
+                                      blurRadius: 4,
+                                    ),
+                                  ],
+                                ),
+                        ),
+                      ),
+                    ),
                   ),
                 );
               },

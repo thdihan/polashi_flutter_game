@@ -119,23 +119,41 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // CardScreen(card: card),
-              Text(
-                'Current Level: ${gameState.currentLevel + 1}',
-                style: const TextStyle(
-                  fontSize: 40,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                  fontFamily:
-                      'Stylish', // Use a historical or mythological style font
-                  shadows: [
-                    Shadow(
-                      color: Colors.black54,
-                      offset: Offset(2, 2),
-                      blurRadius: 4,
+              gameState.currentLevel == 5
+                  ? const Text(
+                      'Game Finished',
+                      style: TextStyle(
+                        fontSize: 40,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        fontFamily:
+                            'Stylish', // Use a historical or mythological style font
+                        shadows: [
+                          Shadow(
+                            color: Colors.black54,
+                            offset: Offset(2, 2),
+                            blurRadius: 4,
+                          ),
+                        ],
+                      ),
+                    )
+                  : Text(
+                      'Current Level: ${gameState.currentLevel + 1}',
+                      style: const TextStyle(
+                        fontSize: 40,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        fontFamily:
+                            'Stylish', // Use a historical or mythological style font
+                        shadows: [
+                          Shadow(
+                            color: Colors.black54,
+                            offset: Offset(2, 2),
+                            blurRadius: 4,
+                          ),
+                        ],
+                      ),
                     ),
-                  ],
-                ),
-              ),
               Text(
                 'Game ID: $gameId',
                 style: const TextStyle(
