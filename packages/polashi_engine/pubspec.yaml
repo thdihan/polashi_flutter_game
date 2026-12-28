@@ -1,0 +1,11 @@
+name: polashi_engine
+description: The rules of Polashi in pure Dart, with no UI or networking.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.1 <4.0.0"
+
+dev_dependencies:
+  lints: ">=4.0.0 <7.0.0"
+  test: ^1.25.0
