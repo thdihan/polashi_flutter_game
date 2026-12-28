@@ -3,6 +3,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:polashi_session/polashi_session.dart';
 
 import '../design/theme.dart';
+import '../l10n/l10n.dart';
 
 /// Reads the QR code on the host's screen and pops with its [JoinCode].
 class ScanScreen extends StatefulWidget {
@@ -42,12 +43,9 @@ class _ScanScreenState extends State<ScanScreen> {
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const Align(alignment: Alignment.centerLeft, child: BackButton()),
           const SizedBox(height: 8),
-          Text('Scan to join', style: Type.display(36)),
+          Text(context.t.scanTitle, style: Type.display(36)),
           const SizedBox(height: 6),
-          Text(
-              _wrongCode
-                  ? 'That isn’t a Polashi code. Try the one on the host’s screen.'
-                  : 'Point the camera at the code on the host’s screen.',
+          Text(_wrongCode ? context.t.scanWrong : context.t.scanHint,
               style: Type.body(17, color: Palette.muted)),
           const SizedBox(height: 20),
           Expanded(
@@ -66,10 +64,8 @@ class _ScanScreenState extends State<ScanScreen> {
                       child: Text(
                           error.errorCode ==
                                   MobileScannerErrorCode.permissionDenied
-                              ? 'Polashi may not use the camera. Allow it in '
-                                  'your phone’s settings, or type the code.'
-                              : 'The camera isn’t available. Type the code '
-                                  'instead.',
+                              ? context.t.cameraDenied
+                              : context.t.cameraMissing,
                           textAlign: TextAlign.center,
                           style: Type.body(17)),
                     ),
@@ -81,7 +77,7 @@ class _ScanScreenState extends State<ScanScreen> {
           const SizedBox(height: 16),
           OutlinedButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Type the code instead')),
+              child: Text(context.t.typeInstead)),
           const SizedBox(height: 16),
         ]),
       );

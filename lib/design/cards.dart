@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:polashi_engine/polashi_engine.dart';
 
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 const cardSize = Size(280, 392);
 
@@ -12,7 +13,7 @@ const cardSize = Size(280, 392);
 const secretCardSize = Size(280, 462);
 
 extension RoleText on Role {
-  String get title => switch (this) {
+  String get english => switch (this) {
         Role.mirMadan => 'Mir Madan',
         Role.mohonlal => 'Mohonlal',
         Role.shirazuddoula => 'Shirazuddoula',
@@ -38,14 +39,18 @@ extension RoleText on Role {
         Role.umichad => 'উমিচাঁদ',
       };
 
-  String get ability => switch (this) {
-        Role.mirMadan => 'You know the traitors,\nexcept Ray Durlov',
-        Role.mohonlal => 'One of the two you\nsee is Mir Madan',
-        Role.mirZafar => 'Find Mir Madan at the\nend to steal the win',
-        Role.ghoshetiBegum => 'You appear as Mir\nMadan to Mohonlal',
-        Role.rayDurlov => 'Mir Madan cannot see you',
-        Role.umichad => 'You and the other traitors\ndon’t know each other',
-        _ => 'Loyal to Bengal',
+  /// The name in the player's language.
+  String title(BuildContext context) =>
+      context.t.localeName == 'bn' ? bangla : english;
+
+  String ability(AppLocalizations t) => switch (this) {
+        Role.mirMadan => t.abilityMirMadan,
+        Role.mohonlal => t.abilityMohonlal,
+        Role.mirZafar => t.abilityMirZafar,
+        Role.ghoshetiBegum => t.abilityGhosheti,
+        Role.rayDurlov => t.abilityRayDurlov,
+        Role.umichad => t.abilityUmichad,
+        _ => t.abilityLoyal,
       };
 
   String get _art => switch (this) {
@@ -147,10 +152,10 @@ typedef Secret = ({String label, String names});
 
 /// Every role gets something here, so the shape of a card seen from across the
 /// table doesn't tell plain roles from the ones with secrets.
-Secret secretOf(PlayerView view) {
+Secret secretOf(PlayerView view, AppLocalizations t) {
   final knowledge = view.knowledge;
   if (knowledge == null) {
-    return (label: 'You know no one’s side', names: 'Watch and listen');
+    return (label: t.knowsNothing, names: t.watchAndListen);
   }
   final names = [
     for (final p in view.players)
@@ -158,13 +163,12 @@ Secret secretOf(PlayerView view) {
   ];
   return switch (knowledge.kind) {
     KnowledgeKind.mirMadanCandidates => (
-        label: 'One of these two is Mir Madan',
-        names: names.join(' or '),
+        label: t.oneIsMadan,
+        names: t.nameOr(names.first, names.last),
       ),
     KnowledgeKind.traitors => (
-        label: view.role.team == Team.red
-            ? 'Your fellow traitors'
-            : 'These are traitors',
+        label:
+            view.role.team == Team.red ? t.fellowTraitors : t.theseAreTraitors,
         names: names.join(', '),
       ),
   };
@@ -181,6 +185,7 @@ class RoleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final green = role.team == Team.green;
+    final bangla = context.t.localeName == 'bn';
     final secret = this.secret;
     return _Scaled(
       size: secret != null ? secretCardSize : cardSize,
@@ -196,11 +201,21 @@ class RoleCard extends StatelessWidget {
             ]),
           ),
           const SizedBox(height: 6),
-          Text(role.title,
-              style: Type.display(role.title.length < 14 ? 31 : 27)),
-          ExcludeSemantics(child: Text(role.bangla, style: Type.bangla(20))),
+          Text(bangla ? role.bangla : role.english,
+              style: bangla
+                  ? Type.bangla(29, color: Palette.ivory)
+                  : Type.display(role.english.length < 14 ? 31 : 27)),
+          ExcludeSemantics(
+              child: Text(bangla ? role.english : role.bangla,
+                  style: bangla
+                      ? Type.display(18, color: Palette.brassLight)
+                      : Type.bangla(20))),
           const SizedBox(height: 6),
-          Text(role.ability, textAlign: TextAlign.center, style: Type.body(16)),
+          SizedBox(
+            width: 200,
+            child: Text(role.ability(context.t),
+                textAlign: TextAlign.center, style: Type.body(16)),
+          ),
           if (secret != null) ...[
             const Spacer(),
             Container(
@@ -245,14 +260,20 @@ class CardBack extends StatelessWidget {
 }
 
 enum CardFace {
-  approve('Approve', Palette.ivory, Palette.night),
-  reject('Reject', Color(0xFF2A2622), Palette.ivory),
-  loyal('Loyal', Palette.green, Palette.ivory),
-  betray('Betray', Palette.red, Palette.ivory);
+  approve(Palette.ivory, Palette.night),
+  reject(Color(0xFF2A2622), Palette.ivory),
+  loyal(Palette.green, Palette.ivory),
+  betray(Palette.red, Palette.ivory);
 
-  const CardFace(this.label, this._ground, this._ink);
+  const CardFace(this._ground, this._ink);
 
-  final String label;
+  String label(BuildContext context) => switch (this) {
+        CardFace.approve => context.t.approve,
+        CardFace.reject => context.t.reject,
+        CardFace.loyal => context.t.loyal,
+        CardFace.betray => context.t.betray,
+      };
+
   final Color _ground;
   final Color _ink;
 }
@@ -273,7 +294,11 @@ class ActionCard extends StatelessWidget {
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             SvgPicture.asset(_path(face.name),
                 width: 250, height: 246, excludeFromSemantics: true),
-            Text(face.label, style: Type.display(46, color: face._ink)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(face.label(context),
+                  style: Type.display(46, color: face._ink)),
+            ),
             const SizedBox(height: 16),
           ]),
         ),
@@ -375,8 +400,8 @@ class _HoldToRevealState extends State<HoldToReveal>
                 builder: (context, _) => FlipCard(
                   turn: Curves.easeOutCubic.transform(_turn.value),
                   back: const CardBack(tall: true),
-                  front:
-                      RoleCard(widget.view.role, secret: secretOf(widget.view)),
+                  front: RoleCard(widget.view.role,
+                      secret: secretOf(widget.view, context.t)),
                 ),
               ),
             ),
@@ -386,7 +411,7 @@ class _HoldToRevealState extends State<HoldToReveal>
         // Screen readers can't hold, so for them it switches.
         Semantics(
           button: true,
-          label: open ? 'Hide my role' : 'Show my role',
+          label: open ? context.t.hideRole : context.t.showRole,
           onTap: open ? _hide : _show,
           excludeSemantics: true,
           child: Container(
@@ -397,7 +422,7 @@ class _HoldToRevealState extends State<HoldToReveal>
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: Palette.brass, width: 1.5),
             ),
-            child: Text(open ? 'Let go to hide' : 'Hold to look',
+            child: Text(open ? context.t.letGo : context.t.holdToLook,
                 style: Type.body(18,
                     strong: true, color: open ? Palette.night : Palette.ivory)),
           ),

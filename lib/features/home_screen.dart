@@ -6,7 +6,10 @@ import '../app/app_controller.dart';
 import '../design/cards.dart';
 import '../design/theme.dart';
 import 'gallery_screen.dart';
+import 'help_screen.dart';
 import 'join_screen.dart';
+import 'settings_screen.dart';
+import '../l10n/l10n.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -48,12 +51,17 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _open(
-      AppController app, Future<String?> Function() start) async {
+      AppController app, Future<OpenProblem?> Function() start) async {
     if (!_hasName(app)) return;
     final messenger = ScaffoldMessenger.of(context);
+    final t = context.t;
     final problem = await start();
     if (problem != null) {
-      messenger.showSnackBar(SnackBar(content: Text(problem)));
+      messenger.showSnackBar(SnackBar(
+          content: Text(switch (problem) {
+        OpenProblem.saveBroken => t.saveBroken,
+        OpenProblem.cannotHost => t.cannotHost,
+      })));
     }
   }
 
@@ -62,16 +70,15 @@ class _HomeScreenState extends State<HomeScreen> {
       final replace = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Replace your saved game?'),
-          content: const Text(
-              'Hosting a new game deletes the one you paused earlier.'),
+          title: Text(context.t.replaceTitle),
+          content: Text(context.t.replaceBody),
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Keep it')),
+                child: Text(context.t.keepIt)),
             FilledButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: const Text('Replace')),
+                child: Text(context.t.replace)),
           ],
         ),
       );
@@ -106,9 +113,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: const _CardFan(),
                 ),
                 const SizedBox(height: 12),
-                Text('Polashi',
+                Text(context.t.appName,
                     textAlign: TextAlign.center, style: Type.display(56)),
-                Text('Loyalty and betrayal, 1757',
+                Text(context.t.subtitle,
                     textAlign: TextAlign.center,
                     style: Type.body(17, color: Palette.muted)),
                 const SizedBox(height: 28),
@@ -122,17 +129,16 @@ class _HomeScreenState extends State<HomeScreen> {
                     if (_nameMissing) setState(() => _nameMissing = false);
                   },
                   decoration: InputDecoration(
-                    labelText: 'Your name',
+                    labelText: context.t.yourName,
                     counterText: '',
-                    errorText:
-                        _nameMissing ? 'Enter a name other players know' : null,
+                    errorText: _nameMissing ? context.t.nameNeeded : null,
                   ),
                 ),
                 const SizedBox(height: 16),
                 if (canShare && app.hasSavedGame) ...[
                   FilledButton(
                       onPressed: () => _open(app, app.resumeHosting),
-                      child: const Text('Resume your game')),
+                      child: Text(context.t.resumeGame)),
                   const SizedBox(height: 12),
                 ],
                 if (canShare && lastGame != null) ...[
@@ -140,7 +146,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       onPressed: () {
                         if (_hasName(app)) app.join(lastGame);
                       },
-                      child: const Text('Return to your seat')),
+                      child: Text(context.t.returnToSeat)),
                   const SizedBox(height: 12),
                 ],
                 if (canShare) ...[
@@ -149,10 +155,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: app.hasSavedGame || lastGame != null
                           ? OutlinedButton(
                               onPressed: () => _host(app),
-                              child: const Text('Host'))
+                              child: Text(context.t.host))
                           : FilledButton(
                               onPressed: () => _host(app),
-                              child: const Text('Host')),
+                              child: Text(context.t.host)),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -164,14 +170,30 @@ class _HomeScreenState extends State<HomeScreen> {
                                 MaterialPageRoute<void>(
                                     builder: (_) => const JoinScreen()));
                           },
-                          child: const Text('Join')),
+                          child: Text(context.t.join)),
                     ),
                   ]),
                   const SizedBox(height: 8),
                 ],
                 TextButton(
                     onPressed: () => _open(app, app.practice),
-                    child: const Text('Practice with bots')),
+                    child: Text(context.t.practice)),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    TextButton.icon(
+                        onPressed: () => HelpScreen.open(context),
+                        icon: const Icon(Icons.help_outline, size: 20),
+                        label: Text(context.t.howToPlay)),
+                    TextButton.icon(
+                        onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                                builder: (_) => const SettingsScreen())),
+                        icon: const Icon(Icons.settings, size: 20),
+                        label: Text(context.t.settings)),
+                  ],
+                ),
                 const SizedBox(height: 16),
               ],
             ),

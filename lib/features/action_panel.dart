@@ -3,11 +3,8 @@ import 'package:polashi_engine/polashi_engine.dart';
 
 import '../design/cards.dart';
 import '../design/theme.dart';
-import 'game_screen.dart';
 
-/// Shown small and dark on the button. A banner would tell the whole table
-/// which side this player is on.
-const loyalOnlyMessage = 'You can only play Loyal';
+import '../l10n/l10n.dart';
 
 /// The one thing this player can do now, or what they're waiting for.
 class ActionPanel extends StatelessWidget {
@@ -30,22 +27,22 @@ class ActionPanel extends StatelessWidget {
         width: double.infinity,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(8, 8, 8, 14),
-          child: view.mustAct ? _action() : _waiting(),
+          child: view.mustAct ? _action(context) : _waiting(context),
         ),
       );
 
-  Widget _action() {
+  Widget _action(BuildContext context) {
     final act = this.act;
     switch (view.phase) {
       case GamePhase.teamBuilding:
         final left = view.teamSize - picked.length;
         return _Confirm(
           hint: view.rejections == maxRejections - 1
-              ? 'Last chance: if this team is rejected, the traitors win.'
+              ? context.t.lastChance
               : betrayalsNeeded(view.players.length, view.round) == 2
-                  ? 'This mission fails only if two players betray it.'
-                  : 'Everyone will vote on your team.',
-          label: left > 0 ? 'Pick $left more' : 'Call the vote',
+                  ? context.t.needsTwo
+                  : context.t.everyoneVotes,
+          label: left > 0 ? context.t.pickMore(left) : context.t.callVote,
           onPressed: left > 0 || act == null
               ? null
               : () => act(ProposeTeam(view.stage, picked)),
@@ -65,7 +62,7 @@ class ActionPanel extends StatelessWidget {
           // only offers Loyal can't give anyone away.
           refuse: (face) =>
               face == CardFace.betray && view.role.team == Team.green
-                  ? loyalOnlyMessage
+                  ? context.t.loyalOnly
                   : null,
           onPlay: act == null
               ? null
@@ -78,8 +75,8 @@ class ActionPanel extends StatelessWidget {
             if (picked.contains(p.id)) p.name,
         ].firstOrNull;
         return _Confirm(
-          hint: 'You get one guess. Find Mir Madan and the traitors win.',
-          label: name == null ? 'Pick a player' : 'It’s $name',
+          hint: context.t.oneGuess,
+          label: name == null ? context.t.pickPlayer : context.t.itsName(name),
           onPressed: name == null || act == null
               ? null
               : () => act(GuessMirMadan(view.stage, picked.single)),
@@ -89,21 +86,20 @@ class ActionPanel extends StatelessWidget {
     }
   }
 
-  Widget _waiting() {
+  Widget _waiting(BuildContext context) {
     final team = [
       for (final p in view.players)
-        if (view.team.contains(p.id)) p.id == view.playerId ? 'you' : p.name,
+        if (view.team.contains(p.id))
+          p.id == view.playerId ? context.t.youInList : p.name,
     ].join(', ');
     final text = switch (view.phase) {
-      GamePhase.teamBuilding =>
-        'Talk it over. Who can be trusted with this mission?',
-      GamePhase.teamVote => 'Your vote is in. Waiting for '
-          '${countOf(view.players.length - view.actedIds.length, 'player')}.',
+      GamePhase.teamBuilding => context.t.talkItOver,
+      GamePhase.teamVote =>
+        '${context.t.voteIn} ${context.t.waitingForPlayers(view.players.length - view.actedIds.length)}',
       GamePhase.mission when view.team.contains(view.playerId) =>
-        'Your card is in. Waiting for '
-            '${countOf(view.team.length - view.actedIds.length, 'player')}.',
-      GamePhase.mission => 'On the mission: $team.',
-      _ => 'Bengal won three missions, but one guess can undo it all.',
+        '${context.t.cardIn} ${context.t.waitingForPlayers(view.team.length - view.actedIds.length)}',
+      GamePhase.mission => context.t.onMission(team),
+      _ => context.t.guessPending,
     };
     return Center(
       child: Text(text,
@@ -143,7 +139,8 @@ class _CardChoice extends StatefulWidget {
   final List<CardFace> options;
   final void Function(CardFace face)? onPlay;
 
-  /// Why a card can't be chosen, or null if it can.
+  /// Why a card can't be chosen, or null if it can. Shown small and dark on
+  /// the button: a banner would tell the whole table this player's side.
   final String? Function(CardFace face)? refuse;
 
   @override
@@ -176,7 +173,7 @@ class _CardChoiceState extends State<_CardChoice> {
               child: Semantics(
                 button: true,
                 selected: chosen == face,
-                label: face.label,
+                label: face.label(context),
                 excludeSemantics: true,
                 onTap: () => _choose(face),
                 child: GestureDetector(
@@ -208,8 +205,8 @@ class _CardChoiceState extends State<_CardChoice> {
                   onPlay(chosen);
                 },
           child: Text(chosen == null
-              ? _problem ?? 'Choose a card'
-              : 'Play ${chosen.label}'),
+              ? _problem ?? context.t.chooseCard
+              : context.t.playCard(chosen.label(context))),
         ),
       ),
     ]);

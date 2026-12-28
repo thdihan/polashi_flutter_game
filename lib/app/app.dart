@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../design/theme.dart';
 import '../features/home_screen.dart';
 import '../features/session_screen.dart';
+import '../l10n/l10n.dart';
 import 'app_controller.dart';
 
 class PolashiApp extends StatelessWidget {
@@ -13,15 +15,26 @@ class PolashiApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AppScope(
         controller: controller,
-        child: MaterialApp(
-          title: 'Polashi',
-          debugShowCheckedModeBanner: false,
-          theme: polashiTheme(),
-          // Larger text is welcome, up to where the table stops fitting.
-          builder: (context, child) => MediaQuery.withClampedTextScaling(
-              maxScaleFactor: 1.3, child: child!),
-          home: const _Root(),
-        ),
+        child: Builder(
+            builder: (context) => MaterialApp(
+                  title: 'Polashi',
+                  debugShowCheckedModeBanner: false,
+                  theme: polashiTheme(),
+                  locale: switch (AppScope.of(context).language) {
+                    final code? => Locale(code),
+                    null => null,
+                  },
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  localizationsDelegates: const [
+                    AppLocalizations.delegate,
+                    ...GlobalMaterialLocalizations.delegates,
+                  ],
+                  // Larger text is welcome, up to where the table stops fitting.
+                  builder: (context, child) =>
+                      MediaQuery.withClampedTextScaling(
+                          maxScaleFactor: 1.3, child: child!),
+                  home: const _Root(),
+                )),
       );
 }
 

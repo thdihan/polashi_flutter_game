@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:polashi_session/polashi_session.dart' show ClientStatus;
 
 import 'theme.dart';
+import '../l10n/l10n.dart';
+
+/// [number] in the digits of the player's language.
+String numberText(BuildContext context, int number) =>
+    NumberFormat.decimalPattern(context.t.localeName).format(number);
 
 /// A player's initial on a colour that stays theirs all game.
 class Avatar extends StatelessWidget {
@@ -117,7 +123,7 @@ class OfflineBanner extends StatelessWidget {
                   color: Palette.ivory,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Text('Lost the host. Reconnecting…',
+                child: Text(context.t.reconnecting,
                     textAlign: TextAlign.center,
                     style: Type.body(16, color: Palette.night, strong: true)),
               ),

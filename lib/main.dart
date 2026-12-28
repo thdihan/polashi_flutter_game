@@ -10,6 +10,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'app/app.dart';
 import 'app/app_controller.dart';
+import 'app/sounds.dart';
 import 'design/cards.dart';
 
 Future<void> main() async {
@@ -21,11 +22,15 @@ Future<void> main() async {
     _saveStore(),
     loadCardArt(),
   ).wait;
+  final sounds = Sounds();
+  // Silent until loaded, and for good if the phone refuses.
+  sounds.load().ignore();
   runApp(PolashiApp(
     controller: AppController(
       preferences: preferences,
       store: store,
       keepAwake: (on) => WakelockPlus.toggle(enable: on),
+      playSound: sounds.play,
     ),
   ));
 }

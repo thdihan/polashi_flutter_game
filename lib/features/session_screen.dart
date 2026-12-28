@@ -5,6 +5,7 @@ import '../app/app_controller.dart';
 import '../design/theme.dart';
 import 'game_screen.dart';
 import 'lobby_screen.dart';
+import '../l10n/l10n.dart';
 
 /// Shows whichever part of a game the session is in.
 class SessionScreen extends StatelessWidget {
@@ -43,22 +44,23 @@ Future<void> askToLeave(BuildContext context) async {
   final choice = await showDialog<String>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text(canPause ? 'Stop hosting?' : 'Leave the game?'),
+      title: Text(canPause ? context.t.stopHosting : context.t.leaveTitle),
       content: Text(canPause
-          ? 'Pause to pick it up later from this phone, or end it for everyone.'
+          ? context.t.stopHostingBody
           : hosting || !playing
-              ? 'You’ll go back to the home screen.'
-              : 'Your seat stays yours, so you can come back.'),
+              ? context.t.leaveBody
+              : context.t.leaveSeatBody),
       actions: [
         TextButton(
-            onPressed: () => Navigator.pop(context), child: const Text('Stay')),
+            onPressed: () => Navigator.pop(context),
+            child: Text(context.t.stay)),
         if (canPause)
           TextButton(
               onPressed: () => Navigator.pop(context, 'end'),
-              child: const Text('End for all')),
+              child: Text(context.t.endForAll)),
         FilledButton(
             onPressed: () => Navigator.pop(context, 'leave'),
-            child: Text(canPause ? 'Pause' : 'Leave')),
+            child: Text(canPause ? context.t.pause : context.t.leave)),
       ],
     ),
   );
@@ -78,16 +80,14 @@ class _Connecting extends StatelessWidget {
           children: [
             const Center(child: CircularProgressIndicator()),
             const SizedBox(height: 28),
-            Text('Looking for the game',
+            Text(context.t.connecting,
                 textAlign: TextAlign.center, style: Type.display(30)),
             const SizedBox(height: 8),
-            Text(
-                'If this takes long, check that you’re on the same Wi-Fi as '
-                'the host and that their game is open.',
+            Text(context.t.connectingHint,
                 textAlign: TextAlign.center,
                 style: Type.body(16, color: Palette.muted)),
             const SizedBox(height: 28),
-            OutlinedButton(onPressed: onCancel, child: const Text('Cancel')),
+            OutlinedButton(onPressed: onCancel, child: Text(context.t.cancel)),
           ],
         ),
       );
@@ -103,36 +103,33 @@ class _Ended extends StatelessWidget {
   Widget build(BuildContext context) {
     final (title, detail) = switch (reason) {
       EndedReason.wrongCode => (
-          'That code didn’t work',
-          'Check the code on the host’s screen and try again.'
+          context.t.endedWrongCode,
+          context.t.endedWrongCodeBody
         ),
       EndedReason.differentVersion => (
-          'Different app versions',
-          'Everyone needs the same version of Polashi. Update and try again.'
+          context.t.endedVersion,
+          context.t.endedVersionBody
         ),
-      EndedReason.gameFull => (
-          'The table is full',
-          'A game holds ten players.'
-        ),
+      EndedReason.gameFull => (context.t.endedFull, context.t.endedFullBody),
       EndedReason.gameInProgress => (
-          'The game has started',
-          'Ask the host to let you in before the next one.'
+          context.t.endedStarted,
+          context.t.endedStartedBody
         ),
       EndedReason.removed => (
-          'You left the table',
-          'The host removed you from the lobby.'
+          context.t.endedRemoved,
+          context.t.endedRemovedBody
         ),
       EndedReason.replaced => (
-          'Playing on another device',
-          'Your seat is open somewhere else.'
+          context.t.endedReplaced,
+          context.t.endedReplacedBody
         ),
       EndedReason.hostEnded => (
-          'The host ended the game',
-          'Thanks for playing.'
+          context.t.endedByHost,
+          context.t.endedByHostBody
         ),
       EndedReason.badMessage || null => (
-          'The game closed',
-          'Something went wrong. Try joining again.'
+          context.t.endedError,
+          context.t.endedErrorBody
         ),
     };
     return PolashiPage(
@@ -146,7 +143,7 @@ class _Ended extends StatelessWidget {
               textAlign: TextAlign.center,
               style: Type.body(17, color: Palette.muted)),
           const SizedBox(height: 28),
-          FilledButton(onPressed: onLeave, child: const Text('Back to home')),
+          FilledButton(onPressed: onLeave, child: Text(context.t.backHome)),
         ],
       ),
     );

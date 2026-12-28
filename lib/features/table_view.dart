@@ -7,6 +7,7 @@ import 'package:polashi_session/polashi_session.dart';
 import '../design/cards.dart';
 import '../design/theme.dart';
 import '../design/widgets.dart';
+import '../l10n/l10n.dart';
 
 /// The five missions and how many teams have been turned down this round.
 class MissionTrack extends StatelessWidget {
@@ -36,31 +37,55 @@ class MissionTrack extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Semantics(
-          label: '${view.rejections} of $maxRejections teams rejected',
+          label: context.t.rejectedTeams(view.rejections, maxRejections),
           excludeSemantics: true,
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Text('Rejected', style: Type.body(14, color: Palette.muted)),
+            Text(context.t.rejectedLabel,
+                style: Type.body(14, color: Palette.muted)),
             const SizedBox(width: 8),
             for (var i = 0; i < maxRejections; i++)
-              AnimatedContainer(
-                duration: motion(context, const Duration(milliseconds: 600)),
-                width: 11,
-                height: 11,
-                margin: const EdgeInsets.symmetric(horizontal: 3),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color:
-                      i < view.rejections ? Palette.redBright : Palette.night,
-                  border: Border.all(
-                      color: i < view.rejections
-                          ? Palette.redBright
-                          : Palette.muted,
-                      width: 1.5),
+              _Warning(
+                active: view.rejections == maxRejections - 1 &&
+                    i == maxRejections - 1,
+                child: AnimatedContainer(
+                  duration: motion(context, const Duration(milliseconds: 600)),
+                  width: 11,
+                  height: 11,
+                  margin: const EdgeInsets.symmetric(horizontal: 3),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color:
+                        i < view.rejections ? Palette.redBright : Palette.night,
+                    border: Border.all(
+                        color: i < view.rejections
+                            ? Palette.redBright
+                            : Palette.muted,
+                        width: 1.5),
+                  ),
                 ),
               ),
           ]),
         ),
       ]);
+}
+
+/// Pulses three times when one more rejection would lose the game.
+class _Warning extends StatelessWidget {
+  const _Warning({required this.active, required this.child});
+
+  final bool active;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder(
+        tween: Tween(end: active ? 1.0 : 0.0),
+        duration: active
+            ? motion(context, const Duration(milliseconds: 2400))
+            : Duration.zero,
+        builder: (context, time, child) => Transform.scale(
+            scale: 1 + 0.6 * sin(time * 3 * pi).abs(), child: child),
+        child: child,
+      );
 }
 
 class _Mission extends StatelessWidget {
@@ -79,13 +104,13 @@ class _Mission extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final winner = record?.winner;
-    final result = switch (winner) {
-      Team.green => 'succeeded',
-      Team.red => 'failed',
-      null => 'needs $size players',
+    final label = switch (winner) {
+      Team.green => context.t.missionWonLabel(round),
+      Team.red => context.t.missionLostLabel(round),
+      null => context.t.missionNeedsLabel(round, size),
     };
     return Semantics(
-      label: 'Mission $round $result',
+      label: label,
       excludeSemantics: true,
       child: Container(
         width: 50,
@@ -104,7 +129,7 @@ class _Mission extends StatelessWidget {
           ),
         ),
         child: winner == null
-            ? Text('$size',
+            ? Text(numberText(context, size),
                 textScaler: TextScaler.noScaling,
                 style: Type.display(22,
                     color: isCurrent ? Palette.ivory : Palette.muted))
@@ -177,7 +202,7 @@ class TableView extends StatelessWidget {
                       child: Center(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 34),
-                          child: Text(_status,
+                          child: Text(_status(context.t),
                               textAlign: TextAlign.center,
                               style: Type.body(18, strong: true)),
                         ),
@@ -222,23 +247,21 @@ class TableView extends StatelessWidget {
       (view.phase == GamePhase.teamBuilding ||
           view.phase == GamePhase.finalGuess && id != view.playerId);
 
-  String get _status {
+  String _status(AppLocalizations t) {
     // Only name someone the game is truly stuck on.
     final away = [
       for (final p in view.players)
         if (!_isOnline(p.id) && _isAwaited(p.id)) p.name,
     ];
-    if (away.isNotEmpty) return 'Waiting for ${away.join(' and ')} to return';
+    if (away.isNotEmpty) return t.waitingReturn(away.join(', '));
     final leader = view.players.firstWhere((p) => p.id == view.leaderId).name;
     return switch (view.phase) {
       GamePhase.teamBuilding => view.mustAct
-          ? 'You lead. Tap ${view.teamSize} players for the mission'
-          : '$leader is picking ${view.teamSize} players',
-      GamePhase.teamVote => 'Vote on this team',
-      GamePhase.mission => 'The team is on its mission',
-      GamePhase.finalGuess => view.mustAct
-          ? 'Tap the player you think is Mir Madan'
-          : 'Mir Zafar is looking for Mir Madan',
+          ? t.youLead(view.teamSize)
+          : t.picking(leader, view.teamSize),
+      GamePhase.teamVote => t.voteOnTeam,
+      GamePhase.mission => t.teamAway,
+      GamePhase.finalGuess => view.mustAct ? t.tapMirMadan : t.zafarLooking,
       GamePhase.roleReveal || GamePhase.gameOver => '',
     };
   }
@@ -276,11 +299,11 @@ class _Seat extends StatelessWidget {
         button: onTap != null,
         selected: isPicked,
         label: [
-          isMe ? 'You' : player.name,
-          if (isLeader) 'leader',
-          if (isPicked) 'picked',
-          if (hasActed) 'done',
-          if (!online) 'offline',
+          isMe ? context.t.you : player.name,
+          if (isLeader) context.t.seatLeader,
+          if (isPicked) context.t.seatPicked,
+          if (hasActed) context.t.seatDone,
+          if (!online) context.t.seatOffline,
         ].join(', '),
         excludeSemantics: true,
         onTap: onTap,
@@ -330,7 +353,7 @@ class _Seat extends StatelessWidget {
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 5),
-                child: Text(isMe ? 'You' : player.name,
+                child: Text(isMe ? context.t.you : player.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textScaler: TextScaler.noScaling,

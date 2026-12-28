@@ -1,9 +1,19 @@
 import 'dart:async';
 import 'dart:io' show InternetAddress, SocketException;
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:polashi_session/polashi_session.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'sounds.dart';
+
+/// Why a game couldn't be opened.
+enum OpenProblem { saveBroken, cannotHost }
+
+/// Whether this phone makes sounds. With ten phones in one room, only the
+/// host's does unless a player asks for more.
+enum SoundWhen { hosting, always, off }
 
 /// Starts, joins and leaves games, and remembers enough to get back into one.
 ///
@@ -15,8 +25,10 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
     this.botThinkingTime = const Duration(milliseconds: 2500),
     this.findAddresses = localAddresses,
     Future<void> Function(bool on)? keepAwake,
+    Future<void> Function(Cue cue)? playSound,
   })  : _preferences = preferences,
-        _keepAwake = keepAwake {
+        _keepAwake = keepAwake,
+        _playSound = playSound {
     WidgetsBinding.instance.addObserver(this);
     unawaited(_checkSave());
   }
@@ -30,10 +42,14 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
   /// How other phones could reach this one, best guess first.
   final Future<List<InternetAddress>> Function() findAddresses;
   final Future<void> Function(bool on)? _keepAwake;
+  final Future<void> Function(Cue cue)? _playSound;
 
   static const _nameKey = 'name';
   static const _codeKey = 'join.code';
   static const _tokenKey = 'join.token';
+  static const _languageKey = 'language';
+  static const _soundKey = 'sound';
+  static const _vibrationKey = 'vibration';
 
   ClientSession? _session;
   HostSession? _host;
@@ -60,6 +76,47 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+  /// 'en', 'bn', or null to follow the phone.
+  String? get language => _preferences.getString(_languageKey);
+
+  set language(String? value) {
+    unawaited(value == null
+        ? _preferences.remove(_languageKey)
+        : _preferences.setString(_languageKey, value));
+    notifyListeners();
+  }
+
+  SoundWhen get soundWhen =>
+      SoundWhen.values.asNameMap()[_preferences.getString(_soundKey)] ??
+      SoundWhen.hosting;
+
+  set soundWhen(SoundWhen value) {
+    unawaited(_preferences.setString(_soundKey, value.name));
+    notifyListeners();
+  }
+
+  bool get vibrates => _preferences.getBool(_vibrationKey) ?? true;
+
+  set vibrates(bool value) {
+    unawaited(_preferences.setBool(_vibrationKey, value));
+    notifyListeners();
+  }
+
+  void play(Cue cue) {
+    final audible = switch (soundWhen) {
+      SoundWhen.hosting => _host != null,
+      SoundWhen.always => true,
+      SoundWhen.off => false,
+    };
+    if (audible) _playSound?.call(cue).ignore();
+  }
+
+  /// Buzzes. Others at the table can hear it, so it must only ever tell them
+  /// something they already know.
+  void buzz() {
+    if (vibrates) HapticFeedback.vibrate().ignore();
+  }
+
   /// The game this phone was in, if it can still go back.
   JoinCode? get lastGame {
     final code = _preferences.getString(_codeKey);
@@ -78,25 +135,25 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
-  /// Opens a lobby. Returns a message for the player if that fails.
-  Future<String?> hostGame() => _once(() => _openHost(
+  /// Opens a lobby. Returns what went wrong, if anything did.
+  Future<OpenProblem?> hostGame() => _once(() => _openHost(
       HostSession.create(
           hostName: name, store: store, botThinkingTime: botThinkingTime),
       shared: true));
 
-  Future<String?> resumeHosting() => _once(() async {
+  Future<OpenProblem?> resumeHosting() => _once(() async {
         final host =
             await HostSession.resume(store!, botThinkingTime: botThinkingTime);
         if (host == null) {
           _hasSavedGame = false;
           notifyListeners();
-          return 'That saved game can’t be opened.';
+          return OpenProblem.saveBroken;
         }
         return _openHost(host, shared: true);
       });
 
   /// A table on this phone alone, filled with bots.
-  Future<String?> practice() => _once(() {
+  Future<OpenProblem?> practice() => _once(() {
         final host = HostSession.create(
             hostName: name, botThinkingTime: botThinkingTime);
         for (var i = 0; i < 4; i++) {
@@ -105,7 +162,8 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
         return _openHost(host, shared: false);
       });
 
-  Future<String?> _openHost(HostSession host, {required bool shared}) async {
+  Future<OpenProblem?> _openHost(HostSession host,
+      {required bool shared}) async {
     if (shared) {
       try {
         _server = await LanServer.start(host);
@@ -113,7 +171,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
       } on SocketException {
         await host.suspend();
         await _checkSave();
-        return 'This phone couldn’t open a game. Check that Wi-Fi is on.';
+        return OpenProblem.cannotHost;
       }
     }
     _host = host;
@@ -193,7 +251,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   /// Ignores a second tap while the first is still working.
-  Future<String?> _once(Future<String?> Function() open) async {
+  Future<OpenProblem?> _once(Future<OpenProblem?> Function() open) async {
     if (_busy || _session != null) return null;
     _busy = true;
     try {
@@ -246,4 +304,8 @@ class AppScope extends InheritedNotifier<AppController> {
 
   static AppController of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
+
+  /// For events, which don't need a rebuild when something changes.
+  static AppController read(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
 }

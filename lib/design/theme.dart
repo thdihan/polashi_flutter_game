@@ -21,6 +21,8 @@ abstract final class Type {
   static TextStyle display(double size, {Color color = Palette.ivory}) =>
       TextStyle(
         fontFamily: 'Rozha One',
+        // Rozha One has no Bangla letters.
+        fontFamilyFallback: const ['Tiro Bangla'],
         fontSize: size,
         height: 1.1,
         color: color,
@@ -109,6 +111,13 @@ ThemeData polashiTheme() {
         borderRadius: BorderRadius.circular(14),
         borderSide: const BorderSide(color: Palette.brass, width: 2),
       ),
+    ),
+    chipTheme: const ChipThemeData(
+      backgroundColor: Palette.panel,
+      selectedColor: Palette.brass,
+      showCheckmark: false,
+      side: BorderSide(color: Palette.line),
+      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: Palette.panel,

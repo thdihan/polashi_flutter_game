@@ -1,7 +1,7 @@
 name: polashi_flutter_game
 description: "Polashi, a game of loyalty and betrayal for 5 to 10 players on one Wi-Fi."
 publish_to: "none"
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ">=3.4.1 <4.0.0"
@@ -10,6 +10,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  audioplayers: ^6.0.0
 
   polashi_session:
     path: packages/polashi_session
@@ -28,6 +33,7 @@ dev_dependencies:
   flutter_lints: ^3.0.0
 
 flutter:
+  generate: true
   uses-material-design: true
   fonts:
     - family: Rozha One
@@ -44,3 +50,4 @@ flutter:
   assets:
     - assets/cards/
     - assets/fonts/
+    - assets/sounds/
