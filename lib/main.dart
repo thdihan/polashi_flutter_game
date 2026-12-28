@@ -1,48 +1,48 @@
-import 'package:firebase_core/firebase_core.dart';
+import 'dart:io' show File;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:polashi_flutter_game/wrapper.dart';
+import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:polashi_session/polashi_session.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
-import 'auth/login_screen.dart';
+import 'app/app.dart';
+import 'app/app_controller.dart';
+import 'design/cards.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // if (kIsWeb) {
-  //   await Firebase.initializeApp(
-  //       options: const FirebaseOptions(
-  //           apiKey: "AIzaSyA22pEicq86EeGSVfrwCs2c0eL5Q64TfMc",
-  //           databaseURL:
-  //               "https://polashi-bli-default-rtdb.asia-southeast1.firebasedatabase.app",
-  //           authDomain: "polashi-bli.firebaseapp.com",
-  //           projectId: "polashi-bli",
-  //           storageBucket: "polashi-bli.appspot.com",
-  //           messagingSenderId: "1093883538672",
-  //           appId: "1:1093883538672:web:342e69f8e54b9c7a46a635"));
-  // } else {
-  //   await Firebase.initializeApp();
-  // }
-
-  await Firebase.initializeApp(
-      options: const FirebaseOptions(
-          apiKey: "AIzaSyA22pEicq86EeGSVfrwCs2c0eL5Q64TfMc",
-          databaseURL:
-              "https://polashi-bli-default-rtdb.asia-southeast1.firebasedatabase.app",
-          authDomain: "polashi-bli.firebaseapp.com",
-          projectId: "polashi-bli",
-          storageBucket: "polashi-bli.appspot.com",
-          messagingSenderId: "1093883538672",
-          appId: "1:1093883538672:web:342e69f8e54b9c7a46a635"));
-
-  runApp(const ProviderScope(child: MainApp()));
+  LicenseRegistry.addLicense(_fontLicenses);
+  final (preferences, store, _) = await (
+    SharedPreferences.getInstance(),
+    _saveStore(),
+    loadCardArt(),
+  ).wait;
+  runApp(PolashiApp(
+    controller: AppController(
+      preferences: preferences,
+      store: store,
+      keepAwake: (on) => WakelockPlus.toggle(enable: on),
+    ),
+  ));
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+/// Browsers have no files, so a game there can't be resumed.
+Future<SaveStore?> _saveStore() async {
+  if (kIsWeb) return null;
+  final folder = await getApplicationSupportDirectory();
+  return FileSaveStore(File('${folder.path}/hosted_game.json'));
+}
 
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-        debugShowCheckedModeBanner: false, home: Wrapper());
+Stream<LicenseEntry> _fontLicenses() async* {
+  for (final (font, file) in [
+    ('Rozha One', 'rozha-one'),
+    ('Tiro Bangla', 'tiro-bangla'),
+    ('Hind Siliguri', 'hind-siliguri'),
+  ]) {
+    yield LicenseEntryWithLineBreaks(
+        [font], await rootBundle.loadString('assets/fonts/$file-OFL.txt'));
   }
 }

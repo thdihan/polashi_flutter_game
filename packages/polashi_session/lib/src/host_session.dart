@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:polashi_engine/polashi_engine.dart';
 
+import 'bot.dart';
 import 'client_session.dart';
 import 'connection.dart';
 import 'join_code.dart';
@@ -11,11 +12,16 @@ import 'messages.dart';
 import 'save_store.dart';
 
 final class _Seat {
-  _Seat({required this.id, required this.name, required this.token});
+  _Seat(
+      {required this.id,
+      required this.name,
+      required this.token,
+      this.isBot = false});
 
   final String id;
   final String name;
   final String token;
+  final bool isBot;
   Connection? connection;
 }
 
@@ -26,24 +32,31 @@ final class _Seat {
 /// phone can start, end or rearrange a game.
 final class HostSession {
   HostSession._(this._store, this._random, this.key, this._seats, this._nextId,
-      this._game);
+      this._game, this.botThinkingTime) {
+    for (final s in _seats) {
+      if (s.isBot) _wakeBot(s);
+    }
+  }
 
   /// Opens a lobby with the host in the first seat.
   factory HostSession.create({
     required String hostName,
     SaveStore? store,
     Random? random,
+    Duration botThinkingTime = _botThinkingTime,
   }) {
     final rng = random ?? Random.secure();
     final host =
         _Seat(id: _hostId, name: _cleanName(hostName), token: newToken());
-    return HostSession._(store, rng, JoinCode.randomKey(rng), [host], 2, null)
+    return HostSession._(
+        store, rng, JoinCode.randomKey(rng), [host], 2, null, botThinkingTime)
       .._save();
   }
 
   /// Reopens the game in [store], or returns null if there is none to reopen.
   /// Players return to their seats as their phones reconnect.
-  static Future<HostSession?> resume(SaveStore store, {Random? random}) async {
+  static Future<HostSession?> resume(SaveStore store,
+      {Random? random, Duration botThinkingTime = _botThinkingTime}) async {
     final json = await store.load();
     if (json == null || json['version'] != _saveVersion) return null;
     try {
@@ -58,10 +71,12 @@ final class HostSession {
               id: s['id'] as String,
               name: s['name'] as String,
               token: s['token'] as String,
+              isBot: s['bot'] as bool,
             ),
         ],
         json['nextId'] as int,
         game == null ? null : GameState.fromJson(game.cast()),
+        botThinkingTime,
       );
     } on Object {
       // A damaged save can fail in any of these steps. It is no use either way.
@@ -74,9 +89,13 @@ final class HostSession {
   static const _maxStrangers = 20;
   static const _helloTimeout = Duration(seconds: 10);
   static const _maxNameLength = 20;
+  static const _botThinkingTime = Duration(milliseconds: 2500);
 
   final SaveStore? _store;
   final Random _random;
+
+  /// The longest a bot waits before acting.
+  final Duration botThinkingTime;
 
   /// What a [JoinCode] for this game must carry.
   final int key;
@@ -84,6 +103,8 @@ final class HostSession {
   int _nextId;
   GameState? _game;
   bool _closed = false;
+
+  final List<ClientSession> _bots = [];
 
   /// Phones that are connected but have not said hello.
   final Set<Connection> _strangers = {};
@@ -94,7 +115,11 @@ final class HostSession {
   Lobby get lobby {
     return Lobby(hostId: _hostId, players: [
       for (final s in _seats)
-        LobbyPlayer(id: s.id, name: s.name, online: s.connection != null),
+        LobbyPlayer(
+            id: s.id,
+            name: s.name,
+            online: s.connection != null,
+            isBot: s.isBot),
     ]);
   }
 
@@ -103,15 +128,17 @@ final class HostSession {
   bool get isPlaying => _game != null;
 
   /// The host's own player, connected without a network.
-  ClientSession joinAsHost() => ClientSession(
+  ClientSession joinAsHost() => _joinLocally(_hostSeat);
+
+  ClientSession _joinLocally(_Seat seat) => ClientSession(
         connect: () async {
           final (mine, theirs) = MemoryConnection.pair();
           accept(theirs);
           return mine;
         },
         key: key,
-        token: _hostSeat.token,
-        name: _hostSeat.name,
+        token: seat.token,
+        name: seat.name,
       );
 
   /// Takes a new connection. Its first message must be a valid hello.
@@ -213,6 +240,28 @@ final class HostSession {
     }
   }
 
+  /// Seats a computer player.
+  void addBot() {
+    if (isPlaying || _seats.length >= maxPlayers) {
+      throw StateError('There is no seat for a bot');
+    }
+    final seat = _Seat(
+      id: 'p${_nextId++}',
+      name: _freeName(botName(_seats.map((s) => s.name))),
+      token: newToken(),
+      isBot: true,
+    );
+    _seats.add(seat);
+    _save();
+    _wakeBot(seat);
+  }
+
+  void _wakeBot(_Seat seat) {
+    final session = _joinLocally(seat);
+    _bots.add(session);
+    Bot(session, random: _random, thinkingTime: botThinkingTime);
+  }
+
   /// Deals a new game. Check [Lobby.canStart] first.
   void start() {
     if (_closed || isPlaying || !lobby.canStart) {
@@ -264,6 +313,9 @@ final class HostSession {
   Future<void> suspend() async {
     if (_closed) return;
     _closed = true;
+    for (final bot in _bots) {
+      unawaited(bot.close());
+    }
     for (final c in _allConnections()) {
       unawaited(c.close());
     }
@@ -324,7 +376,13 @@ final class HostSession {
       'key': key,
       'nextId': _nextId,
       'seats': [
-        for (final s in _seats) {'id': s.id, 'name': s.name, 'token': s.token},
+        for (final s in _seats)
+          {
+            'id': s.id,
+            'name': s.name,
+            'token': s.token,
+            'bot': s.isBot,
+          },
       ],
       'game': _game?.toJson(),
     })) as Map<String, Object?>;

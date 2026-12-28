@@ -28,11 +28,15 @@ enum EndedReason {
 
 final class LobbyPlayer {
   const LobbyPlayer(
-      {required this.id, required this.name, required this.online});
+      {required this.id,
+      required this.name,
+      required this.online,
+      this.isBot = false});
 
   final String id;
   final String name;
   final bool online;
+  final bool isBot;
 }
 
 /// Everyone at the table, in seating order.
@@ -140,6 +144,7 @@ sealed class HostMessage {
                   id: p['id'] as String,
                   name: p['name'] as String,
                   online: p['online'] as bool,
+                  isBot: p['bot'] as bool,
                 ),
             ],
           ),
@@ -173,7 +178,7 @@ final class Update extends HostMessage {
         'host': lobby.hostId,
         'players': [
           for (final p in lobby.players)
-            {'id': p.id, 'name': p.name, 'online': p.online},
+            {'id': p.id, 'name': p.name, 'online': p.online, 'bot': p.isBot},
         ],
         'view': view?.toJson(),
       };
