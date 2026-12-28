@@ -147,7 +147,7 @@ class _Invitation extends StatelessWidget {
           child: SelectableText('$code',
               style: Type.body(34, strong: true).copyWith(letterSpacing: 3)),
         ),
-        Text('Players on this Wi-Fi enter this code to join.',
+        Text('Players on this Wi-Fi can scan or type this to join.',
             textAlign: TextAlign.center,
             style: Type.body(15, color: Palette.muted)),
         if (app.hasOtherAddress)

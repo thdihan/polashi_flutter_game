@@ -1,6 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Talks to the other phones on the same Wi-Fi. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Scans the host's code. Typing it works without a camera. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <application
-        android:label="polashi_flutter_game"
+        android:label="Polashi"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

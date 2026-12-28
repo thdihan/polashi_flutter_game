@@ -1,24 +1,15 @@
 name: polashi_flutter_game
-description: "A new Flutter project."
+description: "Polashi, a game of loyalty and betrayal for 5 to 10 players on one Wi-Fi."
 publish_to: "none"
-version: 0.1.0
+version: 1.0.0+1
 
 environment:
   sdk: ">=3.4.1 <4.0.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
-
-  firebase_core: ^3.1.1
-  firebase_auth: ^5.1.1
-  firebase_storage: ^12.1.0
-  cloud_firestore: ^5.0.2
-  firebase_database: ^11.0.2
-  image_picker: ^1.1.2
-  flutter_riverpod: ^2.5.1
-  riverpod_annotation: ^2.3.5
-  gap: ^3.0.1
 
   polashi_session:
     path: packages/polashi_session
@@ -29,6 +20,7 @@ dependencies:
   qr_flutter: ^4.1.0
   shared_preferences: ^2.2.3
   wakelock_plus: ^1.2.5
+  mobile_scanner: ^7.5.1
 
 dev_dependencies:
   flutter_test:

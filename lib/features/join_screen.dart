@@ -3,6 +3,7 @@ import 'package:polashi_session/polashi_session.dart';
 
 import '../app/app_controller.dart';
 import '../design/theme.dart';
+import 'scan_screen.dart';
 
 class JoinScreen extends StatefulWidget {
   const JoinScreen({super.key});
@@ -27,6 +28,17 @@ class _JoinScreenState extends State<JoinScreen> {
       setState(() => _problem = 'Check the code on the host’s screen');
       return;
     }
+    _enter(code);
+  }
+
+  Future<void> _scan() async {
+    FocusScope.of(context).unfocus();
+    final code = await Navigator.push(context,
+        MaterialPageRoute<JoinCode>(builder: (_) => const ScanScreen()));
+    if (code != null && mounted) _enter(code);
+  }
+
+  void _enter(JoinCode code) {
     final app = AppScope.of(context);
     Navigator.pop(context);
     app.join(code);
@@ -44,7 +56,6 @@ class _JoinScreenState extends State<JoinScreen> {
           const SizedBox(height: 28),
           TextField(
             controller: _code,
-            autofocus: true,
             autocorrect: false,
             enableSuggestions: false,
             textCapitalization: TextCapitalization.characters,
@@ -62,6 +73,11 @@ class _JoinScreenState extends State<JoinScreen> {
           ),
           const SizedBox(height: 20),
           FilledButton(onPressed: _join, child: const Text('Join')),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+              onPressed: _scan,
+              icon: const Icon(Icons.qr_code_scanner),
+              label: const Text('Scan the code')),
         ]),
       );
 }

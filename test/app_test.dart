@@ -1,12 +1,24 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:polashi_engine/polashi_engine.dart';
 import 'package:polashi_flutter_game/app/app.dart';
 import 'package:polashi_flutter_game/app/app_controller.dart';
 import 'package:polashi_flutter_game/design/cards.dart';
 import 'package:polashi_flutter_game/features/action_panel.dart';
 import 'package:polashi_flutter_game/features/reveals.dart';
+import 'package:polashi_session/polashi_session.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+/// A phone whose host can't be reached.
+class _NoNetwork extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) =>
+      throw const SocketException('No network');
+}
 
 /// Opens a practice table on a screen of [size] with [players] at it.
 Future<AppController> openTable(WidgetTester tester,
@@ -238,5 +250,42 @@ void main() {
     expect(find.textContaining('Check the code'), findsOneWidget);
     expect(app.session, isNull);
     expect(app.name, 'Tanvir');
+  });
+
+  testWidgets('scanning the host’s code joins the game', (tester) async {
+    final usual = HttpOverrides.current;
+    HttpOverrides.global = _NoNetwork();
+    addTearDown(() => HttpOverrides.global = usual);
+    SharedPreferences.setMockInitialValues({'name': 'Tanvir'});
+    final app =
+        AppController(preferences: await SharedPreferences.getInstance());
+    await tester.pumpWidget(PolashiApp(controller: app));
+    await tester.tap(find.text('Join'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Scan the code'));
+    await tester.pumpAndSettle();
+
+    void show(String text) => tester
+        .widget<MobileScanner>(find.byType(MobileScanner))
+        .onDetect!(BarcodeCapture(barcodes: [Barcode(rawValue: text)]));
+
+    show('https://example.com');
+    await tester.pump();
+    expect(find.textContaining('isn’t a Polashi code'), findsOneWidget);
+
+    final code = JoinCode(
+        address: InternetAddress('192.168.1.5'),
+        port: JoinCode.firstPort,
+        key: 7);
+    show(code.uri);
+    show(code.uri); // Cameras report a code many times over.
+    // The connecting screen never settles.
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Looking for the game'), findsOneWidget);
+    expect('${app.lastGame}', '$code');
+    await close(tester, app);
+    // Lets the last wait between attempts run out.
+    await tester.pump(const Duration(seconds: 10));
   });
 }

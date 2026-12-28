@@ -15,6 +15,7 @@ import 'design/cards.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(_fontLicenses);
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final (preferences, store, _) = await (
     SharedPreferences.getInstance(),
     _saveStore(),
