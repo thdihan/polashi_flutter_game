@@ -1,24 +1,26 @@
 name: polashi_flutter_game
-description: "A new Flutter project."
+description: "Polashi, a game of loyalty and betrayal for 5 to 10 players on one Wi-Fi."
 publish_to: "none"
-version: 0.1.0
+version: 1.0.0+1
 
 environment:
   sdk: ">=3.4.1 <4.0.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
-  firebase_core: ^3.1.1
-  firebase_auth: ^5.1.1
-  firebase_storage: ^12.1.0
-  cloud_firestore: ^5.0.2
-  firebase_database: ^11.0.2
-  image_picker: ^1.1.2
-  flutter_riverpod: ^2.5.1
-  riverpod_annotation: ^2.3.5
-  gap: ^3.0.1
+  polashi_session:
+    path: packages/polashi_session
+  polashi_engine:
+    path: packages/polashi_engine
+  flutter_svg: ^2.0.10
+  path_provider: ^2.1.3
+  qr_flutter: ^4.1.0
+  shared_preferences: ^2.2.3
+  wakelock_plus: ^1.2.5
+  mobile_scanner: ^7.5.1
 
 dev_dependencies:
   flutter_test:
@@ -28,14 +30,17 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   fonts:
-    - family: Papyrus
+    - family: Rozha One
       fonts:
-        - asset: assets/Papyrus.ttf
-    - family: Stylish
+        - asset: assets/fonts/RozhaOne-400.ttf
+    - family: Tiro Bangla
       fonts:
-        - asset: assets/Stylish-Regular.ttf
-    - family: MedievalSharp
+        - asset: assets/fonts/TiroBangla-400.ttf
+    - family: Hind Siliguri
       fonts:
-        - asset: assets/MedievalSharp-Regular.ttf
+        - asset: assets/fonts/HindSiliguri-400.ttf
+        - asset: assets/fonts/HindSiliguri-600.ttf
+          weight: 600
   assets:
-    - assets/bg.jpg
+    - assets/cards/
+    - assets/fonts/

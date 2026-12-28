@@ -1,0 +1,15 @@
+name: polashi_session
+description: Hosts and joins Polashi games over a local network.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.1 <4.0.0"
+
+dependencies:
+  polashi_engine:
+    path: ../polashi_engine
+
+dev_dependencies:
+  lints: ">=4.0.0 <7.0.0"
+  test: ^1.25.0

@@ -1,43 +1,63 @@
-# polashi_flutter_game
+# Polashi
 
-A new Flutter project.
+A game of loyalty and betrayal for 5 to 10 players, set around the Battle of
+Polashi in 1757. Everyone plays on their own phone in the same room. One phone
+hosts and the others join over the same Wi-Fi or hotspot. There are no accounts
+and no server.
 
-# Cards
+## How to play
 
-- **Red Team**
-  - Mir Zafar
-    - Gets to deduct who **Mir Madan** is at the end of 5th round
-  - Ghosheti Begum
-    - Confuses **Mohonlal** from recognizing **Mir Madan**
-  - Ray Durlov
-    - **Mir Madan** does not know he is red
-  - Umichad
-    - Does not know who the other reds are
-- **Green Team**
-  - Mir Madan
-    - Knows who the other reds are except **Umichad**
-  - Mohonlal
-    - Knows that either one of **Ghosheti** or **Mir Madan** is actually **Mir Madan**
-  - Saint Frey
-  - Shirazuddoula
-  - Lutfunnesa
-  - Player 10
+Everyone gets a secret role. The loyal side wants three missions to succeed and
+the traitors want three to fail.
 
-# Steps
+1. The leader picks a team for the mission.
+2. Everyone votes on the team. If it is rejected, the next player leads. Five
+   rejected teams in a row and the traitors win.
+3. Each team member secretly plays Loyal or Betray. Only traitors can betray.
+   One betrayal fails the mission, but with 7 or more players the fourth
+   mission takes two.
+4. If the loyal side wins three missions, Mir Zafar gets one guess at who Mir
+   Madan is. If he is right, the traitors win after all.
 
-- Assign a card to each player
-    - Card distribution:
-      ![Card distribution](https://github.com/thdihan/polashi_flutter_game/blob/main/assets/NoOfPlayers.png)
-- only show the red team players who they are
-  - all other read team players except **Umichad** will know who the others are
-- **Mir Madan** will be shown who the red team players except **Ray Durlov** are
-- **Mohonlal** will be shown either **Ghosheti Begum** or **Mir madan** is Mir madan
-- then the team building phase will begin
-- a random player will get to choose the team (how many will form the team is mentioned in the rulebook)
-    -Team distribution:
-    ![Team distribution](https://github.com/thdihan/polashi_flutter_game/blob/main/assets/NoOfTeamMembers.png)
-- other players will chat to decide whether the team should be formed
-- then they will get to vote whether the team should be built or not
-- if the team is formed then the team members will get to vote either green or red.(the rule for # of cards needed to win is in the rulebook)
-- then the game will continue in loop for 5 rounds max
-- if green team is in the lead at the end of 5th round **Mir Zafar** will get to deduct who is **Mir Madan**, if he is correct then red team will win otherewise green team will win.
+| Traitors | |
+| --- | --- |
+| Mir Zafar | Guesses Mir Madan at the end |
+| Ghosheti Begum | Looks like Mir Madan to Mohonlal |
+| Ray Durlov | Mir Madan can't see him |
+| Umichad | He and the other traitors don't know each other |
+
+| Loyal | |
+| --- | --- |
+| Mir Madan | Knows the traitors, except Ray Durlov |
+| Mohonlal | Sees two players, one of whom is Mir Madan |
+| Shirazuddoula, Lutfunnesa, Saint Frey, Debusi | Loyal to Bengal |
+
+| Players | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Loyal | 3 | 4 | 4 | 5 | 6 | 6 |
+| Traitors | 2 | 2 | 3 | 3 | 3 | 4 |
+| Mission 1 team | 2 | 2 | 2 | 3 | 3 | 3 |
+| Mission 2 team | 3 | 3 | 3 | 4 | 4 | 4 |
+| Mission 3 team | 2 | 4 | 3 | 4 | 4 | 4 |
+| Mission 4 team | 3 | 3 | 4 | 5 | 5 | 5 |
+| Mission 5 team | 3 | 4 | 4 | 5 | 5 | 5 |
+
+## The code
+
+| Folder | What it holds |
+| --- | --- |
+| `packages/polashi_engine` | The rules, as plain Dart |
+| `packages/polashi_session` | Hosting, joining, reconnecting and bots, as plain Dart |
+| `lib/design` | Colours, type and cards |
+| `lib/app`, `lib/features` | The app and its screens |
+
+Run it with Flutter 3.50 or newer:
+
+```bash
+flutter run
+```
+
+Run the tests from the folder they belong to: `flutter test` here, and
+`dart test` in each package.
+
+In a debug build, long press the cards on the home screen to see every card.
