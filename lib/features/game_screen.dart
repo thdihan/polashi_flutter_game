@@ -4,20 +4,24 @@ import 'package:flutter/material.dart';
 import 'package:polashi_engine/polashi_engine.dart';
 import 'package:polashi_session/polashi_session.dart';
 
+import '../app/app_controller.dart';
+import '../app/sounds.dart';
 import '../design/cards.dart';
 import '../design/theme.dart';
 import '../design/widgets.dart';
 import 'action_panel.dart';
+import 'help_screen.dart';
 import 'results_screen.dart';
 import 'reveals.dart';
 import 'session_screen.dart';
 import 'table_view.dart';
+import '../l10n/l10n.dart';
 
 /// A running game.
 ///
-/// The latest [view] is always what the screen is built from. Reveals play on
-/// top of it and hold nothing up: skip one, or drop out and come back, and the
-/// table underneath is already right.
+/// Reveals cover the table and hold nothing up: once they are over or skipped,
+/// the table jumps to the latest [view]. Until then it stays as it was, so that
+/// its own animations aren't spent where no one can see them.
 class GameScreen extends StatefulWidget {
   const GameScreen({
     super.key,
@@ -36,6 +40,9 @@ class GameScreen extends StatefulWidget {
 
 class _GameScreenState extends State<GameScreen> {
   final _reveals = <Widget>[];
+
+  /// What the table shows: the latest view with nothing covering it.
+  late PlayerView _shown = widget.view;
   late StreamSubscription<RuleError> _refusals;
 
   /// The leader's picks or Mir Zafar's suspect. Kept here as well as on the
@@ -47,12 +54,18 @@ class _GameScreenState extends State<GameScreen> {
     super.initState();
     _picked = widget.view.team;
     _refusals = widget.session.refusals.listen(_explain);
+    if (_shown.phase == GamePhase.roleReveal) _play(Cue.deal);
   }
 
   @override
   void didUpdateWidget(GameScreen old) {
     super.didUpdateWidget(old);
-    final before = old.view, now = widget.view;
+    _follow(old.view);
+    if (_reveals.isEmpty) _settle();
+  }
+
+  void _follow(PlayerView before) {
+    final now = widget.view;
     if (now.stage != before.stage) _picked = const [];
     if (now.stage < before.stage) {
       _reveals.clear(); // A new game, or one the host restored.
@@ -72,6 +85,30 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
+  /// Uncovers the table, with the sound or buzz that its new state calls for.
+  void _settle() {
+    final before = _shown, now = _shown = widget.view;
+    if (now.stage == before.stage) return;
+    switch (now.phase) {
+      case GamePhase.roleReveal:
+        _play(Cue.deal);
+      case GamePhase.gameOver:
+        _play(now.endReason!.winner == Team.green ? Cue.victory : Cue.defeat);
+      // Buzzing only Mir Zafar's phone would give him away.
+      case GamePhase.finalGuess:
+        AppScope.read(context).buzz();
+      case GamePhase.teamBuilding || GamePhase.teamVote || GamePhase.mission:
+        if (now.mustAct) AppScope.read(context).buzz();
+    }
+  }
+
+  void _play(Cue cue) => AppScope.read(context).play(cue);
+
+  void _uncover() => setState(() {
+        _reveals.removeAt(0);
+        if (_reveals.isEmpty) _settle();
+      });
+
   @override
   void dispose() {
     unawaited(_refusals.cancel());
@@ -82,7 +119,7 @@ class _GameScreenState extends State<GameScreen> {
     final text = switch (error) {
       // Harmless races: the screen has already caught up.
       RuleError.staleAction || RuleError.alreadyActed => null,
-      _ => 'That move isn’t allowed right now.',
+      _ => context.t.notAllowed,
     };
     if (text != null) say(context, text);
   }
@@ -96,7 +133,7 @@ class _GameScreenState extends State<GameScreen> {
         } else if (_picked.length < view.teamSize) {
           setState(() => _picked = [..._picked, id]);
         } else {
-          say(context, 'The team is full. Tap someone to take them off.');
+          say(context, context.t.teamFull);
           return;
         }
         widget.session.act(DraftTeam(view.stage, _picked));
@@ -108,7 +145,7 @@ class _GameScreenState extends State<GameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final view = widget.view;
+    final view = _shown;
     final status = widget.session.state.status;
     final leading = view.phase == GamePhase.teamBuilding && view.mustAct;
     final base = switch (view.phase) {
@@ -145,7 +182,7 @@ class _GameScreenState extends State<GameScreen> {
       ExcludeSemantics(excluding: _reveals.isNotEmpty, child: base),
       if (_reveals.isNotEmpty)
         RevealScope(
-          onDone: () => setState(() => _reveals.removeAt(0)),
+          onDone: _uncover,
           child: _reveals.first,
         ),
     ]);
@@ -165,13 +202,17 @@ class _TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(children: [
         IconButton(
-            tooltip: 'Leave',
+            tooltip: context.t.leave,
             onPressed: () => askToLeave(context),
             icon: const Icon(Icons.close)),
         Expanded(
-          child: Text('Round ${view.round}',
+          child: Text(context.t.round(view.round),
               textAlign: TextAlign.center, style: Type.display(26)),
         ),
+        IconButton(
+            tooltip: context.t.howToPlay,
+            onPressed: () => HelpScreen.open(context),
+            icon: const Icon(Icons.help_outline)),
         TextButton(
           onPressed: () => showModalBottomSheet<void>(
             context: context,
@@ -188,7 +229,7 @@ class _TopBar extends StatelessWidget {
               ),
             ),
           ),
-          child: const Text('My role'),
+          child: Text(context.t.myRole),
         ),
       ]);
 }
@@ -218,18 +259,18 @@ class _RoleScreenState extends State<_RoleScreen> {
         Align(
           alignment: Alignment.centerLeft,
           child: IconButton(
-              tooltip: 'Leave',
+              tooltip: context.t.leave,
               onPressed: () => askToLeave(context),
               icon: const Icon(Icons.close)),
         ),
         OfflineBanner(widget.status),
-        Text('Your secret role',
+        Text(context.t.secretRole,
             textAlign: TextAlign.center, style: Type.display(34)),
         const SizedBox(height: 6),
         Text(
             ready
-                ? 'Waiting for ${countOf(waiting, 'player')}.'
-                : 'Shield your screen, then hold the button.',
+                ? context.t.waitingForPlayers(waiting)
+                : context.t.shieldScreen,
             textAlign: TextAlign.center,
             style: Type.body(16, color: Palette.muted)),
         const SizedBox(height: 16),
@@ -247,12 +288,10 @@ class _RoleScreenState extends State<_RoleScreen> {
           onPressed: ready || !_seen || widget.status != ClientStatus.online
               ? null
               : () => widget.session.act(MarkReady(view.stage)),
-          child: Text(ready ? 'Ready' : 'I know my role'),
+          child: Text(ready ? context.t.ready : context.t.knowMyRole),
         ),
         const SizedBox(height: 16),
       ]),
     );
   }
 }
-
-String countOf(int n, String thing) => n == 1 ? '1 $thing' : '$n ${thing}s';

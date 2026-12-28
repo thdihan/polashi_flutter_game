@@ -4,6 +4,7 @@ import 'package:polashi_session/polashi_session.dart';
 import '../app/app_controller.dart';
 import '../design/theme.dart';
 import 'scan_screen.dart';
+import '../l10n/l10n.dart';
 
 class JoinScreen extends StatefulWidget {
   const JoinScreen({super.key});
@@ -25,7 +26,7 @@ class _JoinScreenState extends State<JoinScreen> {
   void _join() {
     final code = JoinCode.tryParse(_code.text);
     if (code == null) {
-      setState(() => _problem = 'Check the code on the host’s screen');
+      setState(() => _problem = context.t.checkCode);
       return;
     }
     _enter(code);
@@ -49,10 +50,9 @@ class _JoinScreenState extends State<JoinScreen> {
         child: ListView(children: [
           const Align(alignment: Alignment.centerLeft, child: BackButton()),
           const SizedBox(height: 24),
-          Text('Join a game', style: Type.display(40)),
+          Text(context.t.joinTitle, style: Type.display(40)),
           const SizedBox(height: 8),
-          Text('Use the same Wi-Fi as the host, or their hotspot.',
-              style: Type.body(17, color: Palette.muted)),
+          Text(context.t.joinHint, style: Type.body(17, color: Palette.muted)),
           const SizedBox(height: 28),
           TextField(
             controller: _code,
@@ -72,12 +72,12 @@ class _JoinScreenState extends State<JoinScreen> {
                 errorText: _problem),
           ),
           const SizedBox(height: 20),
-          FilledButton(onPressed: _join, child: const Text('Join')),
+          FilledButton(onPressed: _join, child: Text(context.t.join)),
           const SizedBox(height: 12),
           OutlinedButton.icon(
               onPressed: _scan,
               icon: const Icon(Icons.qr_code_scanner),
-              label: const Text('Scan the code')),
+              label: Text(context.t.scanCode)),
         ]),
       );
 }

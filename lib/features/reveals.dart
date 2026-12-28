@@ -3,9 +3,11 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:polashi_engine/polashi_engine.dart';
 
+import '../app/app_controller.dart';
+import '../app/sounds.dart';
 import '../design/cards.dart';
 import '../design/theme.dart';
-import 'game_screen.dart' show countOf;
+import '../l10n/l10n.dart';
 
 /// Tells a reveal what to do once it is over or skipped.
 class RevealScope extends InheritedWidget {
@@ -25,6 +27,7 @@ class RevealScope extends InheritedWidget {
 class _Reveal extends StatefulWidget {
   const _Reveal({
     required this.play,
+    required this.cues,
     required this.builder,
     this.rest = const Duration(milliseconds: 2600),
   });
@@ -32,6 +35,9 @@ class _Reveal extends StatefulWidget {
   /// How long the action takes, before a [rest] to take in the result.
   final Duration play;
   final Duration rest;
+
+  /// Sounds, by when they start in milliseconds. Skipping jumps to the last.
+  final Map<int, Cue> cues;
 
   /// Builds the scene [elapsed] into the action.
   final Widget Function(BuildContext context, Duration elapsed) builder;
@@ -50,6 +56,9 @@ class _RevealState extends State<_Reveal> with SingleTickerProviderStateMixin {
       if (status == AnimationStatus.completed) _finish();
     });
   bool _finished = false;
+  late final _cues = widget.cues.entries.toList()
+    ..sort((a, b) => a.key.compareTo(b.key));
+  int _nextCue = 0;
   bool _started = false;
 
   double get _playShare =>
@@ -60,8 +69,20 @@ class _RevealState extends State<_Reveal> with SingleTickerProviderStateMixin {
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
+    _time.addListener(_playCues);
     _time.forward(
         from: MediaQuery.disableAnimationsOf(context) ? _playShare : 0);
+  }
+
+  void _playCues() {
+    final elapsed = _time.duration! * _time.value;
+    var due = _nextCue;
+    while (due < _cues.length && _cues[due].key <= elapsed.inMilliseconds) {
+      due++;
+    }
+    if (due == _nextCue) return;
+    _nextCue = due;
+    AppScope.read(context).play(_cues[due - 1].value);
   }
 
   void _finish() {
@@ -148,10 +169,11 @@ class VoteReveal extends StatelessWidget {
         min(92.0, (min(MediaQuery.sizeOf(context).width, 520) - 40) / perRow);
     return _Reveal(
       play: const Duration(milliseconds: 1500),
+      cues: {700: Cue.flip, 1150: vote.approved ? Cue.approved : Cue.rejected},
       builder: (context, elapsed) => Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('The vote', style: Type.display(30)),
+          Text(context.t.theVote, style: Type.display(30)),
           const SizedBox(height: 24),
           for (var row = 0; row < n; row += perRow)
             Padding(
@@ -172,7 +194,7 @@ class VoteReveal extends StatelessWidget {
                                 : CardFace.reject),
                           ),
                           const SizedBox(height: 4),
-                          Text(p.id == view.playerId ? 'You' : p.name,
+                          Text(p.id == view.playerId ? context.t.you : p.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: Type.body(15)),
@@ -185,10 +207,10 @@ class VoteReveal extends StatelessWidget {
           const SizedBox(height: 16),
           _Verdict(
             show: _at(elapsed, 1150, 350),
-            title: vote.approved ? 'Approved' : 'Rejected',
+            title: vote.approved ? context.t.approved : context.t.rejected,
             detail: vote.approved
-                ? '$yes for, $no against. The team sets out.'
-                : '$yes for, $no against. The crown moves on.',
+                ? '${context.t.votesFor(yes, no)} ${context.t.teamSetsOut}'
+                : '${context.t.votesFor(yes, no)} ${context.t.crownMoves}',
             color: vote.approved ? Palette.brassLight : Palette.ivory,
           ),
         ],
@@ -214,10 +236,14 @@ class MissionReveal extends StatelessWidget {
     final end = _first + _gap * cards;
     return _Reveal(
       play: Duration(milliseconds: end + 500),
+      cues: {
+        for (var i = 0; i < cards; i++) _first + _gap * i: Cue.flip,
+        end: won ? Cue.won : Cue.lost,
+      },
       builder: (context, elapsed) => Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('The mission', style: Type.display(30)),
+          Text(context.t.theMission, style: Type.display(30)),
           const SizedBox(height: 28),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             for (var i = 0; i < cards; i++)
@@ -238,12 +264,11 @@ class MissionReveal extends StatelessWidget {
           const SizedBox(height: 32),
           _Verdict(
             show: _at(elapsed, end, 400),
-            title: won ? 'Mission won' : 'Mission lost',
+            title: won ? context.t.missionWon : context.t.missionLost,
             detail: switch (mission.betrayals) {
-              0 => 'Everyone stayed loyal.',
-              final n when won =>
-                '${countOf(n, 'betrayal')}, but this mission needed two.',
-              final n => '${countOf(n, 'betrayal')}.',
+              0 => context.t.allLoyal,
+              _ when won => context.t.oneBetrayalSurvived,
+              final n => context.t.betrayals(n),
             },
             color: won ? Palette.greenBright : Palette.redBright,
           ),
@@ -263,18 +288,19 @@ class GuessReveal extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = view.guessedId!;
     final name = id == view.playerId
-        ? 'you'
+        ? context.t.youInList
         : view.players.firstWhere((p) => p.id == id).name;
     final found = view.endReason == EndReason.mirMadanFound;
     return _Reveal(
       play: const Duration(milliseconds: 4000),
+      cues: const {300: Cue.suspense, 2600: Cue.flip},
       rest: const Duration(milliseconds: 3200),
       builder: (context, elapsed) {
         final light = _at(elapsed, 300, 900);
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('Mir Zafar points at', style: Type.body(20)),
+            Text(context.t.zafarPoints, style: Type.body(20)),
             const SizedBox(height: 4),
             Opacity(opacity: light, child: Text(name, style: Type.display(40))),
             const SizedBox(height: 20),
@@ -302,10 +328,9 @@ class GuessReveal extends StatelessWidget {
             const SizedBox(height: 28),
             _Verdict(
               show: _at(elapsed, 3450, 400),
-              title: found ? 'Mir Madan is found' : 'Wrong guess',
-              detail: found
-                  ? 'The traitors steal the win.'
-                  : 'Mir Madan escapes and Bengal is saved.',
+              title: found ? context.t.madanFound : context.t.wrongGuess,
+              detail:
+                  found ? context.t.madanFoundBody : context.t.wrongGuessBody,
               color: found ? Palette.redBright : Palette.greenBright,
             ),
           ],

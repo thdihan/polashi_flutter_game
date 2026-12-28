@@ -6,7 +6,9 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../app/app_controller.dart';
 import '../design/theme.dart';
 import '../design/widgets.dart';
+import 'help_screen.dart';
 import 'session_screen.dart';
+import '../l10n/l10n.dart';
 
 class LobbyScreen extends StatelessWidget {
   const LobbyScreen({super.key, required this.state, required this.lobby});
@@ -23,15 +25,18 @@ class LobbyScreen extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           IconButton(
-              tooltip: 'Leave',
+              tooltip: context.t.leave,
               onPressed: () => askToLeave(context),
               icon: const Icon(Icons.close)),
           Expanded(
-            child: Text('${players.length} of $maxPlayers players',
+            child: Text(context.t.playerCount(players.length, maxPlayers),
                 textAlign: TextAlign.center,
                 style: Type.body(17, strong: true)),
           ),
-          const SizedBox(width: 48),
+          IconButton(
+              tooltip: context.t.howToPlay,
+              onPressed: () => HelpScreen.open(context),
+              icon: const Icon(Icons.help_outline)),
         ]),
         OfflineBanner(state.status),
         Expanded(
@@ -42,7 +47,10 @@ class LobbyScreen extends StatelessWidget {
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  child: Text(host == null ? 'At the table' : 'Practice table',
+                  child: Text(
+                      host == null
+                          ? context.t.atTheTable
+                          : context.t.practiceTable,
                       style: Type.display(34)),
                 ),
               ),
@@ -50,7 +58,7 @@ class LobbyScreen extends StatelessWidget {
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: Text('Drag players to match where they sit.',
+                  child: Text(context.t.dragSeats,
                       style: Type.body(15, color: Palette.muted)),
                 ),
               ),
@@ -72,7 +80,7 @@ class LobbyScreen extends StatelessWidget {
         if (host == null)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
-            child: Text('The host will deal when everyone is here.',
+            child: Text(context.t.hostWillDeal,
                 textAlign: TextAlign.center,
                 style: Type.body(17, color: Palette.muted)),
           )
@@ -81,26 +89,22 @@ class LobbyScreen extends StatelessWidget {
             TextButton.icon(
                 onPressed: host.addBot,
                 icon: const Icon(Icons.add),
-                label: const Text('Add a bot')),
+                label: Text(context.t.addBot)),
           FilledButton(
               onPressed: lobby.canStart ? host.start : null,
-              child: Text(_startLabel)),
+              child: Text(_startLabel(context.t))),
           const SizedBox(height: 16),
         ],
       ]),
     );
   }
 
-  String get _startLabel {
+  String _startLabel(AppLocalizations t) {
     final missing = minPlayers - lobby.players.length;
-    if (missing > 0) {
-      return missing == 1
-          ? 'Needs 1 more player'
-          : 'Needs $missing more players';
-    }
-    if (lobby.canStart) return 'Deal the cards';
+    if (missing > 0) return t.needPlayers(missing);
+    if (lobby.canStart) return t.deal;
     final away = lobby.players.firstWhere((p) => !p.online);
-    return 'Waiting for ${away.name}';
+    return t.waitingFor(away.name);
   }
 }
 
@@ -115,10 +119,7 @@ class _Invitation extends StatelessWidget {
     if (code == null) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 24),
-        child: Text(
-            'No Wi-Fi found. Connect to a network or turn on your hotspot, '
-            'then come back to this screen.',
-            style: Type.body(17)),
+        child: Text(context.t.noWifi, style: Type.body(17)),
       );
     }
     return Padding(
@@ -134,7 +135,7 @@ class _Invitation extends StatelessWidget {
             data: code.uri,
             size: 168,
             padding: EdgeInsets.zero,
-            semanticsLabel: 'QR code for joining',
+            semanticsLabel: context.t.qrLabel,
             eyeStyle: const QrEyeStyle(
                 eyeShape: QrEyeShape.square, color: Palette.night),
             dataModuleStyle: const QrDataModuleStyle(
@@ -147,13 +148,12 @@ class _Invitation extends StatelessWidget {
           child: SelectableText('$code',
               style: Type.body(34, strong: true).copyWith(letterSpacing: 3)),
         ),
-        Text('Players on this Wi-Fi can scan or type this to join.',
+        Text(context.t.shareCode,
             textAlign: TextAlign.center,
             style: Type.body(15, color: Palette.muted)),
         if (app.hasOtherAddress)
           TextButton(
-              onPressed: app.useNextAddress,
-              child: const Text('Not working? Try another code')),
+              onPressed: app.useNextAddress, child: Text(context.t.otherCode)),
       ]),
     );
   }
@@ -179,10 +179,10 @@ class _PlayerRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final host = this.host;
     final note = [
-      if (isMe) 'You',
-      if (isHost && !isMe) 'Host',
-      if (player.isBot) 'Bot',
-      if (!player.online) 'Offline',
+      if (isMe) context.t.you,
+      if (isHost && !isMe) context.t.hostNote,
+      if (player.isBot) context.t.botNote,
+      if (!player.online) context.t.offlineNote,
     ].join(', ');
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -211,7 +211,7 @@ class _PlayerRow extends StatelessWidget {
                 Text(note, style: Type.body(15, color: Palette.muted)),
                 if (host != null && !isHost)
                   IconButton(
-                      tooltip: 'Remove ${player.name}',
+                      tooltip: context.t.removePlayer(player.name),
                       onPressed: () => host.removePlayer(player.id),
                       icon: const Icon(Icons.close, size: 20))
                 else

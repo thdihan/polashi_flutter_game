@@ -8,6 +8,7 @@ import '../design/theme.dart';
 import '../design/widgets.dart';
 import 'session_screen.dart';
 import 'table_view.dart';
+import '../l10n/l10n.dart';
 
 class ResultsScreen extends StatelessWidget {
   const ResultsScreen({super.key, required this.view, required this.status});
@@ -32,7 +33,7 @@ class ResultsScreen extends StatelessWidget {
         Align(
           alignment: Alignment.centerLeft,
           child: IconButton(
-              tooltip: 'Leave',
+              tooltip: context.t.leave,
               onPressed: () => askToLeave(context),
               icon: const Icon(Icons.close)),
         ),
@@ -44,25 +45,23 @@ class ResultsScreen extends StatelessWidget {
               child: Column(children: [
                 TeamCrest(reason.winner, size: 48),
                 const SizedBox(height: 8),
-                Text(greenWon ? 'Bengal is saved' : 'The traitors win',
+                Text(greenWon ? context.t.bengalSaved : context.t.traitorsWin,
                     textAlign: TextAlign.center, style: Type.display(36)),
                 const SizedBox(height: 6),
                 Text(
                     switch (reason) {
-                      EndReason.missionsFailed => 'Three missions were lost.',
-                      EndReason.teamsRejected =>
-                        'Five teams in a row were rejected.',
-                      EndReason.mirMadanFound => 'Mir Zafar found Mir Madan.',
-                      EndReason.mirMadanSafe =>
-                        'Mir Zafar guessed wrong about Mir Madan.',
+                      EndReason.missionsFailed => context.t.reasonMissions,
+                      EndReason.teamsRejected => context.t.reasonRejected,
+                      EndReason.mirMadanFound => context.t.reasonFound,
+                      EndReason.mirMadanSafe => context.t.reasonSafe,
                     },
                     textAlign: TextAlign.center,
                     style: Type.body(17)),
                 const SizedBox(height: 4),
                 Text(
                     roles[view.playerId]!.team == reason.winner
-                        ? 'You won.'
-                        : 'You lost this one.',
+                        ? context.t.youWon
+                        : context.t.youLost,
                     style: Type.body(17, strong: true)),
               ]),
             ),
@@ -78,7 +77,7 @@ class ResultsScreen extends StatelessWidget {
                     child: FlipCard(turn: turn, front: RoleCard(roles[p.id]!)),
                   ),
                   const SizedBox(height: 4),
-                  Text(p.id == view.playerId ? 'You' : p.name,
+                  Text(p.id == view.playerId ? context.t.you : p.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Type.body(16, strong: p.id == view.playerId)),
@@ -92,12 +91,13 @@ class ResultsScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: FilledButton(
-                onPressed: host.returnToLobby, child: const Text('Play again')),
+                onPressed: host.returnToLobby,
+                child: Text(context.t.playAgain)),
           )
         else
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
-            child: Text('The host can start another game.',
+            child: Text(context.t.hostCanRestart,
                 textAlign: TextAlign.center,
                 style: Type.body(16, color: Palette.muted)),
           ),

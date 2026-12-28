@@ -1,0 +1,377 @@
+{
+  "@@locale": "en",
+  "appName": "Polashi",
+  "you": "You",
+  "youInList": "you",
+  "leave": "Leave",
+  "cancel": "Cancel",
+  "join": "Join",
+  "host": "Host",
+  "subtitle": "Loyalty and betrayal, 1757",
+  "yourName": "Your name",
+  "nameNeeded": "Enter a name other players know",
+  "replaceTitle": "Replace your saved game?",
+  "replaceBody": "Hosting a new game deletes the one you paused earlier.",
+  "keepIt": "Keep it",
+  "replace": "Replace",
+  "resumeGame": "Resume your game",
+  "returnToSeat": "Return to your seat",
+  "practice": "Practice with bots",
+  "howToPlay": "How to play",
+  "settings": "Settings",
+  "playerCount": "{n} of {max} players",
+  "@playerCount": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "max": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "atTheTable": "At the table",
+  "practiceTable": "Practice table",
+  "dragSeats": "Drag players to match where they sit.",
+  "hostWillDeal": "The host will deal when everyone is here.",
+  "addBot": "Add a bot",
+  "needPlayers": "{n, plural, =1{Needs 1 more player} other{Needs {n} more players}}",
+  "@needPlayers": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "deal": "Deal the cards",
+  "waitingFor": "Waiting for {name}",
+  "@waitingFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noWifi": "No Wi-Fi found. Connect to a network or turn on your hotspot, then come back to this screen.",
+  "qrLabel": "QR code for joining",
+  "shareCode": "Players on this Wi-Fi can scan or type this to join.",
+  "otherCode": "Not working? Try another code",
+  "hostNote": "Host",
+  "botNote": "Bot",
+  "offlineNote": "Offline",
+  "removePlayer": "Remove {name}",
+  "@removePlayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "joinTitle": "Join a game",
+  "joinHint": "Use the same Wi-Fi as the host, or their hotspot.",
+  "checkCode": "Check the code on the host’s screen",
+  "scanCode": "Scan the code",
+  "scanTitle": "Scan to join",
+  "scanHint": "Point the camera at the code on the host’s screen.",
+  "scanWrong": "That isn’t a Polashi code. Try the one on the host’s screen.",
+  "cameraDenied": "Polashi may not use the camera. Allow it in your phone’s settings, or type the code.",
+  "cameraMissing": "The camera isn’t available. Type the code instead.",
+  "typeInstead": "Type the code instead",
+  "stopHosting": "Stop hosting?",
+  "leaveTitle": "Leave the game?",
+  "stopHostingBody": "Pause to pick it up later from this phone, or end it for everyone.",
+  "leaveBody": "You’ll go back to the home screen.",
+  "leaveSeatBody": "Your seat stays yours, so you can come back.",
+  "stay": "Stay",
+  "endForAll": "End for all",
+  "pause": "Pause",
+  "connecting": "Looking for the game",
+  "connectingHint": "If this takes long, check that you’re on the same Wi-Fi as the host and that their game is open.",
+  "endedWrongCode": "That code didn’t work",
+  "endedWrongCodeBody": "Check the code on the host’s screen and try again.",
+  "endedVersion": "Different app versions",
+  "endedVersionBody": "Everyone needs the same version of Polashi. Update and try again.",
+  "endedFull": "The table is full",
+  "endedFullBody": "A game holds ten players.",
+  "endedStarted": "The game has started",
+  "endedStartedBody": "Ask the host to let you in before the next one.",
+  "endedRemoved": "You left the table",
+  "endedRemovedBody": "The host removed you from the lobby.",
+  "endedReplaced": "Playing on another device",
+  "endedReplacedBody": "Your seat is open somewhere else.",
+  "endedByHost": "The host ended the game",
+  "endedByHostBody": "Thanks for playing.",
+  "endedError": "The game closed",
+  "endedErrorBody": "Something went wrong. Try joining again.",
+  "backHome": "Back to home",
+  "reconnecting": "Lost the host. Reconnecting…",
+  "saveBroken": "That saved game can’t be opened.",
+  "cannotHost": "This phone couldn’t open a game. Check that Wi-Fi is on.",
+  "notAllowed": "That move isn’t allowed right now.",
+  "teamFull": "The team is full. Tap someone to take them off.",
+  "round": "Round {n}",
+  "@round": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "myRole": "My role",
+  "secretRole": "Your secret role",
+  "waitingForPlayers": "{n, plural, =1{Waiting for 1 player.} other{Waiting for {n} players.}}",
+  "@waitingForPlayers": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "shieldScreen": "Shield your screen, then hold the button.",
+  "ready": "Ready",
+  "knowMyRole": "I know my role",
+  "holdToLook": "Hold to look",
+  "letGo": "Let go to hide",
+  "showRole": "Show my role",
+  "hideRole": "Hide my role",
+  "rejectedTeams": "{n} of {max} teams rejected",
+  "@rejectedTeams": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "max": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "rejectedLabel": "Rejected",
+  "missionWonLabel": "Mission {round} succeeded",
+  "@missionWonLabel": {
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "missionLostLabel": "Mission {round} failed",
+  "@missionLostLabel": {
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "missionNeedsLabel": "Mission {round} needs {size} players",
+  "@missionNeedsLabel": {
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "size": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "waitingReturn": "Waiting for {names} to return",
+  "@waitingReturn": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "youLead": "You lead. Tap {n} players for the mission",
+  "@youLead": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "picking": "{name} is picking {n} players",
+  "@picking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "voteOnTeam": "Vote on this team",
+  "teamAway": "The team is on its mission",
+  "tapMirMadan": "Tap the player you think is Mir Madan",
+  "zafarLooking": "Mir Zafar is looking for Mir Madan",
+  "seatLeader": "leader",
+  "seatPicked": "picked",
+  "seatDone": "done",
+  "seatOffline": "offline",
+  "loyalOnly": "You can only play Loyal",
+  "lastChance": "Last chance: if this team is rejected, the traitors win.",
+  "needsTwo": "This mission fails only if two players betray it.",
+  "everyoneVotes": "Everyone will vote on your team.",
+  "pickMore": "Pick {n} more",
+  "@pickMore": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "callVote": "Call the vote",
+  "oneGuess": "You get one guess. Find Mir Madan and the traitors win.",
+  "pickPlayer": "Pick a player",
+  "itsName": "It’s {name}",
+  "@itsName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "talkItOver": "Talk it over. Who can be trusted with this mission?",
+  "voteIn": "Your vote is in.",
+  "cardIn": "Your card is in.",
+  "onMission": "On the mission: {names}.",
+  "@onMission": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "guessPending": "Bengal won three missions, but one guess can undo it all.",
+  "chooseCard": "Choose a card",
+  "playCard": "Play {card}",
+  "@playCard": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "approve": "Approve",
+  "reject": "Reject",
+  "loyal": "Loyal",
+  "betray": "Betray",
+  "theVote": "The vote",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "votesFor": "{yes} for, {no} against.",
+  "@votesFor": {
+    "placeholders": {
+      "yes": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "no": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "teamSetsOut": "The team sets out.",
+  "crownMoves": "The crown moves on.",
+  "theMission": "The mission",
+  "missionWon": "Mission won",
+  "missionLost": "Mission lost",
+  "allLoyal": "Everyone stayed loyal.",
+  "betrayals": "{n, plural, =1{1 betrayal.} other{{n} betrayals.}}",
+  "@betrayals": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "oneBetrayalSurvived": "1 betrayal, but this mission needed two.",
+  "zafarPoints": "Mir Zafar points at",
+  "madanFound": "Mir Madan is found",
+  "madanFoundBody": "The traitors steal the win.",
+  "wrongGuess": "Wrong guess",
+  "wrongGuessBody": "Mir Madan escapes and Bengal is saved.",
+  "bengalSaved": "Bengal is saved",
+  "traitorsWin": "The traitors win",
+  "reasonMissions": "Three missions were lost.",
+  "reasonRejected": "Five teams in a row were rejected.",
+  "reasonFound": "Mir Zafar found Mir Madan.",
+  "reasonSafe": "Mir Zafar guessed wrong about Mir Madan.",
+  "youWon": "You won.",
+  "youLost": "You lost this one.",
+  "playAgain": "Play again",
+  "hostCanRestart": "The host can start another game.",
+  "abilityMirMadan": "You know the traitors, except Ray Durlov",
+  "abilityMohonlal": "One of the two you see is Mir Madan",
+  "abilityMirZafar": "Find Mir Madan at the end to steal the win",
+  "abilityGhosheti": "You appear as Mir Madan to Mohonlal",
+  "abilityRayDurlov": "Mir Madan cannot see you",
+  "abilityUmichad": "You and the other traitors don’t know each other",
+  "abilityLoyal": "Loyal to Bengal",
+  "knowsNothing": "You know no one’s side",
+  "watchAndListen": "Watch and listen",
+  "oneIsMadan": "One of these two is Mir Madan",
+  "fellowTraitors": "Your fellow traitors",
+  "theseAreTraitors": "These are traitors",
+  "nameOr": "{a} or {b}",
+  "@nameOr": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "helpGoal": "The goal",
+  "helpGoalBody": "Everyone gets a secret role. The loyal side wants three missions to succeed. The traitors want three to fail, without being caught.",
+  "helpRound": "Each round",
+  "helpPick": "The leader wears the crown and picks a team. Argue about it out loud.",
+  "helpVote": "Everyone votes on the team. More than half must approve, or the crown moves on. Five rejected teams in a row and the traitors win.",
+  "helpMission": "Each team member secretly plays Loyal or Betray. Only traitors can betray. The cards are mixed, so no one sees who played what.",
+  "helpResult": "One betrayal fails the mission. With seven or more players, the fourth mission takes two.",
+  "helpEnd": "The last guess",
+  "helpEndBody": "If the loyal side wins three missions, Mir Zafar names who he thinks is Mir Madan. If he is right, the traitors win after all. So Mir Madan must help without being noticed.",
+  "helpRoles": "The roles",
+  "helpRolesBody": "Mir Madan, Mohonlal, Mir Zafar and Ghosheti Begum are always in play. Ray Durlov joins with seven players and Umichad with ten.",
+  "helpSizes": "Players and teams",
+  "helpPlayers": "Players",
+  "helpLoyal": "Loyal",
+  "helpTraitors": "Traitors",
+  "helpMissionN": "Mission {n}",
+  "@helpMissionN": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sound": "Sound",
+  "soundHint": "With everyone in one room, one phone making sounds is usually enough.",
+  "soundHosting": "When hosting",
+  "soundAlways": "Always",
+  "soundOff": "Off",
+  "vibration": "Vibration",
+  "vibrationHint": "Buzzes when it’s your turn.",
+  "language": "Language",
+  "languagePhone": "Phone’s language",
+  "licenses": "Licences"
+}

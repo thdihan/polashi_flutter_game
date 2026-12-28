@@ -50,6 +50,8 @@ the traitors want three to fail.
 | `packages/polashi_session` | Hosting, joining, reconnecting and bots, as plain Dart |
 | `lib/design` | Colours, type and cards |
 | `lib/app`, `lib/features` | The app and its screens |
+| `lib/l10n` | Every text, in English and Bangla (`app_en.arb`, `app_bn.arb`) |
+| `tool` | The icon artwork and the script that makes the sounds |
 
 Run it with Flutter 3.50 or newer:
 
